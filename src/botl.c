@@ -11,10 +11,8 @@
 extern const char *const hu_stat[]; /* defined in eat.c */
 
 /* also used in insight.c */
-const char *const enc_stat[] = {
-    "",         "Burdened",  "Stressed",
-    "Strained", "Overtaxed", "Overloaded"
-};
+const char *const enc_stat[] = { "",         "Burdened",  "Stressed",
+                                 "Strained", "Overtaxed", "Overloaded" };
 
 staticfn const char *rank(void);
 staticfn void bot_via_windowport(void);
@@ -87,13 +85,12 @@ do_statusline1(void)
         Sprintf(nb = eos(nb), "%*s", i - j, " "); /* pad with spaces */
 
     Sprintf(nb = eos(nb), "St:%s Dx:%-1d Co:%-1d In:%-1d Wi:%-1d Ch:%-1d",
-            get_strength_str(),
-            ACURR(A_DEX), ACURR(A_CON), ACURR(A_INT), ACURR(A_WIS),
-            ACURR(A_CHA));
+            get_strength_str(), ACURR(A_DEX), ACURR(A_CON), ACURR(A_INT),
+            ACURR(A_WIS), ACURR(A_CHA));
     Sprintf(nb = eos(nb), "%s",
-            (u.ualign.type == A_CHAOTIC) ? "  Chaotic"
-              : (u.ualign.type == A_NEUTRAL) ? "  Neutral"
-                : "  Lawful");
+            (u.ualign.type == A_CHAOTIC)   ? "  Chaotic"
+            : (u.ualign.type == A_NEUTRAL) ? "  Neutral"
+                                           : "  Lawful");
 #ifdef SCORE_ON_BOTL
     if (flags.showscore)
         Sprintf(nb = eos(nb), " S:%ld", botl_score());
@@ -105,11 +102,11 @@ char *
 do_statusline2(void)
 {
     static char newbot2[BUFSZ], /* MAXCO: botl.h */
-         /* dungeon location (and gold), hero health (HP, PW, AC),
-            experience (HD if poly'd, else Exp level and maybe Exp points),
-            time (in moves), varying number of status conditions */
-         dloc[QBUFSZ], hlth[QBUFSZ], expr[QBUFSZ],
-         tmmv[QBUFSZ], cond[QBUFSZ], vers[QBUFSZ];
+        /* dungeon location (and gold), hero health (HP, PW, AC),
+           experience (HD if poly'd, else Exp level and maybe Exp points),
+           time (in moves), varying number of status conditions */
+        dloc[QBUFSZ], hlth[QBUFSZ], expr[QBUFSZ], tmmv[QBUFSZ], cond[QBUFSZ],
+        vers[QBUFSZ];
     char *nb;
     size_t dln, dx, hln, xln, tln, cln, vrn;
     int hp, hpmax, cap;
@@ -132,8 +129,9 @@ do_statusline2(void)
     if ((money = money_cnt(gi.invent)) < 0L)
         money = 0L; /* ought to issue impossible() and then discard gold */
     Sprintf(eos(dloc), "%s:%-2ld", /* strongest hero can lift ~300000 gold */
-            (iflags.in_dumplog || iflags.invis_goldsym) ? "$"
-              : encglyph(objnum_to_glyph(GOLD_PIECE)),
+            (iflags.in_dumplog || iflags.invis_goldsym)
+                ? "$"
+                : encglyph(objnum_to_glyph(GOLD_PIECE)),
             min(money, 999999L));
     dln = strlen(dloc);
     /* '$' encoded as \GXXXXNNNN is 9 chars longer than display will need */
@@ -144,9 +142,8 @@ do_statusline2(void)
     hpmax = Upolyd ? u.mhmax : u.uhpmax;
     if (hp < 0)
         hp = 0;
-    Sprintf(hlth, "HP:%d(%d) Pw:%d(%d) AC:%-2d",
-            min(hp, 9999), min(hpmax, 9999),
-            min(u.uen, 9999), min(u.uenmax, 9999), u.uac);
+    Sprintf(hlth, "HP:%d(%d) Pw:%d(%d) AC:%-2d", min(hp, 9999),
+            min(hpmax, 9999), min(u.uen, 9999), min(u.uenmax, 9999), u.uac);
     hln = strlen(hlth);
 
     /* experience */
@@ -260,8 +257,8 @@ bot(void)
         return;
     /* dosave() flags completion by setting u.uhp to -1; suppress_map_output()
        covers program_state.restoring and is used for status as well as map */
-    if (u.uhp != -1 && gy.youmonst.data
-        && iflags.status_updates && !suppress_map_output()) {
+    if (u.uhp != -1 && gy.youmonst.data && iflags.status_updates
+        && !suppress_map_output()) {
         if (VIA_WINDOWPORT()) {
             bot_via_windowport();
         } else {
@@ -328,8 +325,10 @@ rank_to_xlev(int rank)
      *  8 =>   30
      * We return the low end of each range.
      */
-    return (rank < 1) ? 1 : (rank < 2) ? 3
-           : (rank < 8) ? ((rank * 4) - 2) : 30;
+    return (rank < 1)   ? 1
+           : (rank < 2) ? 3
+           : (rank < 8) ? ((rank * 4) - 2)
+                        : 30;
 }
 
 const char *
@@ -368,10 +367,7 @@ rank(void)
 }
 
 int
-title_to_mon(
-    const char *str,
-    int *rank_indx,
-    int *title_length)
+title_to_mon(const char *str, int *rank_indx, int *title_length)
 {
     int i, j;
 
@@ -430,10 +426,9 @@ botl_score(void)
     /* don't include initial gold; don't impose penalty if it's all gone */
     if ((umoney -= u.umoney0) < 0L)
         umoney = 0L;
-    depthbonus = 50 * (deepest - 1)
-                 + (deepest > 30) ? 10000
-                   : (deepest > 20) ? 1000 * (deepest - 20)
-                     : 0;
+    depthbonus = 50 * (deepest - 1) + (deepest > 30) ? 10000
+                 : (deepest > 20)                    ? 1000 * (deepest - 20)
+                                                     : 0;
     /* neither umoney nor depthbonus can grow unusually big (gold due to
        weight); u.urexp might */
     return nowrap_add(u.urexp, umoney + depthbonus);
@@ -446,8 +441,8 @@ describe_level(
     char *buf, /* output buffer */
     int dflgs) /* 1: append trailing space; 2: include dungeon branch name */
 {
-    boolean addspace = (dflgs & 1) != 0,  /* (used to be unconditional) */
-            addbranch = (dflgs & 2) != 0; /* False: status, True: livelog */
+    boolean addspace = (dflgs & 1) != 0, /* (used to be unconditional) */
+        addbranch = (dflgs & 2) != 0;    /* False: status, True: livelog */
     int ret = 1;
 
     if (Is_knox(&u.uz)) {
@@ -508,8 +503,8 @@ staticfn void split_clridx(int, int *, int *);
 staticfn boolean is_ltgt_percentnumber(const char *);
 staticfn boolean has_ltgt_percentnumber(const char *);
 staticfn int splitsubfields(char *, char ***, int);
-staticfn boolean is_fld_arrayvalues(const char *, const char *const *,
-                                    int, int, int *);
+staticfn boolean is_fld_arrayvalues(const char *, const char *const *, int,
+                                    int, int *);
 staticfn int query_arrayvalue(const char *, const char *const *, int, int);
 staticfn void status_hilite_add_threshold(int, struct hilite_s *);
 staticfn boolean parse_status_hl2(char (*)[QBUFSZ], boolean);
@@ -540,19 +535,39 @@ staticfn void status_hilites_viewall(void);
 #define Is_Temp_Hilite(rule) ((rule) && (rule)->behavior == BL_TH_UPDOWN)
 
 /* pointers to current hilite rule and list of this field's defined rules */
-#define INIT_THRESH  , (struct hilite_s *) 0, (struct hilite_s *) 0
-#else /* !STATUS_HILITES */
+#define INIT_THRESH , (struct hilite_s *) 0, (struct hilite_s *) 0
+#else               /* !STATUS_HILITES */
 #define INIT_THRESH /*empty*/
 #endif
 
 #define INIT_BLSTAT(name, fmtstr, anytyp, wid, fld) \
-    { name, fmtstr, 0L, FALSE, FALSE, 0, anytyp,                        \
-      { (genericptr_t) 0 }, { (genericptr_t) 0 }, (char *) 0,           \
-      wid, -1, fld  INIT_THRESH }
+    { name,                                         \
+      fmtstr,                                       \
+      0L,                                           \
+      FALSE,                                        \
+      FALSE,                                        \
+      0,                                            \
+      anytyp,                                       \
+      { (genericptr_t) 0 },                         \
+      { (genericptr_t) 0 },                         \
+      (char *) 0,                                   \
+      wid,                                          \
+      -1,                                           \
+      fld INIT_THRESH }
 #define INIT_BLSTATP(name, fmtstr, anytyp, wid, maxfld, fld) \
-    { name, fmtstr, 0L, FALSE, TRUE, 0, anytyp,                         \
-      { (genericptr_t) 0 }, { (genericptr_t) 0 }, (char *) 0,           \
-      wid, maxfld, fld  INIT_THRESH }
+    { name,                                                  \
+      fmtstr,                                                \
+      0L,                                                    \
+      FALSE,                                                 \
+      TRUE,                                                  \
+      0,                                                     \
+      anytyp,                                                \
+      { (genericptr_t) 0 },                                  \
+      { (genericptr_t) 0 },                                  \
+      (char *) 0,                                            \
+      wid,                                                   \
+      maxfld,                                                \
+      fld INIT_THRESH }
 
 /* If entries are added to this, botl.h will require updating too.
    'max' value of BL_EXP gets special handling since the percentage
@@ -560,7 +575,7 @@ staticfn void status_hilites_viewall(void);
 static struct istat_s initblstats[MAXBLSTATS] = {
     INIT_BLSTAT("title", "%s", ANY_STR, MAXVALWIDTH, BL_TITLE),
     INIT_BLSTAT("strength", " St:%s", ANY_INT, 10, BL_STR),
-    INIT_BLSTAT("dexterity", " Dx:%s", ANY_INT,  10, BL_DX),
+    INIT_BLSTAT("dexterity", " Dx:%s", ANY_INT, 10, BL_DX),
     INIT_BLSTAT("constitution", " Co:%s", ANY_INT, 10, BL_CO),
     INIT_BLSTAT("intelligence", " In:%s", ANY_INT, 10, BL_IN),
     INIT_BLSTAT("wisdom", " Wi:%s", ANY_INT, 10, BL_WI),
@@ -596,32 +611,29 @@ static struct istat_s initblstats[MAXBLSTATS] = {
 #ifdef STATUS_HILITES
 
 static const struct condmap condition_aliases[] = {
-    { "strangled",      BL_MASK_STRNGL },
-    { "all",            BL_MASK_BAREH | BL_MASK_BLIND | BL_MASK_BUSY
-                        | BL_MASK_CONF | BL_MASK_DEAF | BL_MASK_ELF_IRON
-                        | BL_MASK_FLY | BL_MASK_FOODPOIS | BL_MASK_GLOWHANDS
-                        | BL_MASK_GRAB | BL_MASK_HALLU | BL_MASK_HELD
-                        | BL_MASK_ICY | BL_MASK_INLAVA | BL_MASK_LEV
-                        | BL_MASK_PARLYZ | BL_MASK_RIDE | BL_MASK_SLEEPING
-                        | BL_MASK_SLIME | BL_MASK_SLIPPERY | BL_MASK_STONE
-                        | BL_MASK_STRNGL | BL_MASK_STUN | BL_MASK_SUBMERGED
-                        | BL_MASK_TERMILL | BL_MASK_TETHERED
-                        | BL_MASK_TRAPPED | BL_MASK_UNCONSC
-                        | BL_MASK_WOUNDEDL | BL_MASK_HOLDING },
+    { "strangled", BL_MASK_STRNGL },
+    { "all", BL_MASK_BAREH | BL_MASK_BLIND | BL_MASK_BUSY | BL_MASK_CONF
+                 | BL_MASK_DEAF | BL_MASK_ELF_IRON | BL_MASK_FLY
+                 | BL_MASK_FOODPOIS | BL_MASK_GLOWHANDS | BL_MASK_GRAB
+                 | BL_MASK_HALLU | BL_MASK_HELD | BL_MASK_ICY | BL_MASK_INLAVA
+                 | BL_MASK_LEV | BL_MASK_PARLYZ | BL_MASK_RIDE
+                 | BL_MASK_SLEEPING | BL_MASK_SLIME | BL_MASK_SLIPPERY
+                 | BL_MASK_STONE | BL_MASK_STRNGL | BL_MASK_STUN
+                 | BL_MASK_SUBMERGED | BL_MASK_TERMILL | BL_MASK_TETHERED
+                 | BL_MASK_TRAPPED | BL_MASK_UNCONSC | BL_MASK_WOUNDEDL
+                 | BL_MASK_HOLDING | BL_MASK_ELBERETH },
     { "major_troubles", BL_MASK_FOODPOIS | BL_MASK_GRAB | BL_MASK_INLAVA
-                        | BL_MASK_SLIME | BL_MASK_STONE | BL_MASK_STRNGL
-                        | BL_MASK_TERMILL },
+                            | BL_MASK_SLIME | BL_MASK_STONE | BL_MASK_STRNGL
+                            | BL_MASK_TERMILL },
     { "minor_troubles", BL_MASK_BLIND | BL_MASK_CONF | BL_MASK_DEAF
-                        | BL_MASK_HALLU | BL_MASK_PARLYZ | BL_MASK_SUBMERGED
-                        | BL_MASK_STUN },
-    { "movement",       BL_MASK_LEV | BL_MASK_FLY | BL_MASK_RIDE },
-    { "opt_in",         BL_MASK_BAREH | BL_MASK_BUSY | BL_MASK_GLOWHANDS
-                        | BL_MASK_HELD | BL_MASK_ICY | BL_MASK_PARLYZ
-                        | BL_MASK_SLEEPING | BL_MASK_SLIPPERY
-                        | BL_MASK_SUBMERGED | BL_MASK_TETHERED
-                        | BL_MASK_TRAPPED
-                        | BL_MASK_UNCONSC | BL_MASK_WOUNDEDL
-                        | BL_MASK_HOLDING },
+                            | BL_MASK_HALLU | BL_MASK_PARLYZ
+                            | BL_MASK_SUBMERGED | BL_MASK_STUN },
+    { "movement", BL_MASK_LEV | BL_MASK_FLY | BL_MASK_RIDE },
+    { "opt_in", BL_MASK_BAREH | BL_MASK_BUSY | BL_MASK_GLOWHANDS
+                    | BL_MASK_HELD | BL_MASK_ICY | BL_MASK_PARLYZ
+                    | BL_MASK_SLEEPING | BL_MASK_SLIPPERY | BL_MASK_SUBMERGED
+                    | BL_MASK_TETHERED | BL_MASK_TRAPPED | BL_MASK_UNCONSC
+                    | BL_MASK_WOUNDEDL | BL_MASK_HOLDING },
 };
 
 #endif /* STATUS_HILITES */
@@ -629,71 +641,73 @@ static const struct condmap condition_aliases[] = {
 /* condition names and their abbreviations are used by windowport code */
 const struct conditions_t conditions[] = {
     /* ranking, mask, identifier, txt1, txt2, txt3 */
-    { 20, BL_MASK_BAREH,     bl_bareh,     { "Bare",     "Bar",   "Bh"  } },
-    { 10, BL_MASK_BLIND,     bl_blind,     { "Blind",    "Blnd",  "Bl"  } },
-    { 20, BL_MASK_BUSY,      bl_busy,      { "Busy",     "Bsy",   "By"  } },
-    { 10, BL_MASK_CONF,      bl_conf,      { "Conf",     "Cnf",   "Cf"  } },
-    { 10, BL_MASK_DEAF,      bl_deaf,      { "Deaf",     "Def",   "Df"  } },
-    { 15, BL_MASK_ELF_IRON,  bl_elf_iron,  { "Iron",     "Irn",   "Fe"  } },
-    { 10, BL_MASK_FLY,       bl_fly,       { "Fly",      "Fly",   "Fl"  } },
-    {  6, BL_MASK_FOODPOIS,  bl_foodpois,  { "FoodPois", "Fpois", "Poi" } },
-    { 20, BL_MASK_GLOWHANDS, bl_glowhands, { "Glow",     "Glo",   "Gl"  } },
-    {  2, BL_MASK_GRAB,      bl_grab,      { "Grab",     "Grb",   "Gr"  } },
-    { 10, BL_MASK_HALLU,     bl_hallu,     { "Hallu",    "Hal",   "Hl"  } },
-    { 20, BL_MASK_HELD,      bl_held,      { "Held",     "Hld",   "Hd"  } },
-    { 20, BL_MASK_ICY,       bl_icy,       { "Icy",      "Icy",   "Ic"  } },
-    {  8, BL_MASK_INLAVA,    bl_inlava,    { "Lava",     "Lav",   "La"  } },
-    { 10, BL_MASK_LEV,       bl_lev,       { "Lev",      "Lev",   "Lv"  } },
-    { 20, BL_MASK_PARLYZ,    bl_parlyz,    { "Parlyz",   "Para",  "Par" } },
-    { 10, BL_MASK_RIDE,      bl_ride,      { "Ride",     "Rid",   "Rd"  } },
-    { 20, BL_MASK_SLEEPING,  bl_sleeping,  { "Zzz",      "Zzz",   "Zz"  } },
-    {  6, BL_MASK_SLIME,     bl_slime,     { "Slime",    "Slim",  "Slm" } },
-    { 20, BL_MASK_SLIPPERY,  bl_slippery,  { "Slip",     "Sli",   "Sl"  } },
-    {  6, BL_MASK_STONE,     bl_stone,     { "Stone",    "Ston",  "Sto" } },
-    {  4, BL_MASK_STRNGL,    bl_strngl,    { "Strngl",   "Stngl", "Str" } },
-    { 10, BL_MASK_STUN,      bl_stun,      { "Stun",     "Stun",  "St"  } },
-    { 15, BL_MASK_SUBMERGED, bl_submerged, { "Sub",      "Sub",   "Sw"  } },
-    {  6, BL_MASK_TERMILL,   bl_termill,   { "TermIll",  "Ill",   "Ill" } },
-    { 20, BL_MASK_TETHERED,  bl_tethered,  { "Teth",     "Tth",   "Te"  } },
-    { 20, BL_MASK_TRAPPED,   bl_trapped,   { "Trap",     "Trp",   "Tr"  } },
-    { 20, BL_MASK_UNCONSC,   bl_unconsc,   { "Out",      "Out",   "KO"  } },
-    { 20, BL_MASK_WOUNDEDL,  bl_woundedl,  { "Legs",     "Leg",   "Lg"  } },
-    { 20, BL_MASK_HOLDING,   bl_holding,   { "UHold",    "UHld",  "UHd" } },
+    { 20, BL_MASK_BAREH, bl_bareh, { "Bare", "Bar", "Bh" } },
+    { 10, BL_MASK_BLIND, bl_blind, { "Blind", "Blnd", "Bl" } },
+    { 20, BL_MASK_BUSY, bl_busy, { "Busy", "Bsy", "By" } },
+    { 10, BL_MASK_CONF, bl_conf, { "Conf", "Cnf", "Cf" } },
+    { 10, BL_MASK_DEAF, bl_deaf, { "Deaf", "Def", "Df" } },
+    { 15, BL_MASK_ELF_IRON, bl_elf_iron, { "Iron", "Irn", "Fe" } },
+    { 10, BL_MASK_FLY, bl_fly, { "Fly", "Fly", "Fl" } },
+    { 6, BL_MASK_FOODPOIS, bl_foodpois, { "FoodPois", "Fpois", "Poi" } },
+    { 20, BL_MASK_GLOWHANDS, bl_glowhands, { "Glow", "Glo", "Gl" } },
+    { 2, BL_MASK_GRAB, bl_grab, { "Grab", "Grb", "Gr" } },
+    { 10, BL_MASK_HALLU, bl_hallu, { "Hallu", "Hal", "Hl" } },
+    { 20, BL_MASK_HELD, bl_held, { "Held", "Hld", "Hd" } },
+    { 20, BL_MASK_ICY, bl_icy, { "Icy", "Icy", "Ic" } },
+    { 8, BL_MASK_INLAVA, bl_inlava, { "Lava", "Lav", "La" } },
+    { 10, BL_MASK_LEV, bl_lev, { "Lev", "Lev", "Lv" } },
+    { 20, BL_MASK_PARLYZ, bl_parlyz, { "Parlyz", "Para", "Par" } },
+    { 10, BL_MASK_RIDE, bl_ride, { "Ride", "Rid", "Rd" } },
+    { 20, BL_MASK_SLEEPING, bl_sleeping, { "Zzz", "Zzz", "Zz" } },
+    { 6, BL_MASK_SLIME, bl_slime, { "Slime", "Slim", "Slm" } },
+    { 20, BL_MASK_SLIPPERY, bl_slippery, { "Slip", "Sli", "Sl" } },
+    { 6, BL_MASK_STONE, bl_stone, { "Stone", "Ston", "Sto" } },
+    { 4, BL_MASK_STRNGL, bl_strngl, { "Strngl", "Stngl", "Str" } },
+    { 10, BL_MASK_STUN, bl_stun, { "Stun", "Stun", "St" } },
+    { 15, BL_MASK_SUBMERGED, bl_submerged, { "Sub", "Sub", "Sw" } },
+    { 6, BL_MASK_TERMILL, bl_termill, { "TermIll", "Ill", "Ill" } },
+    { 20, BL_MASK_TETHERED, bl_tethered, { "Teth", "Tth", "Te" } },
+    { 20, BL_MASK_TRAPPED, bl_trapped, { "Trap", "Trp", "Tr" } },
+    { 20, BL_MASK_UNCONSC, bl_unconsc, { "Out", "Out", "KO" } },
+    { 20, BL_MASK_WOUNDEDL, bl_woundedl, { "Legs", "Leg", "Lg" } },
+    { 20, BL_MASK_HOLDING, bl_holding, { "UHold", "UHld", "UHd" } },
+    { 12, BL_MASK_ELBERETH, bl_elbereth, { "Elbereth", "Elbth", "El" } },
 };
 
 struct condtests_t condtests[CONDITION_COUNT] = {
     /* id, useropt, opt_in or out, enabled, configchoice, testresult;
        default value for enabled is !opt_in but can get changed via options */
-    { bl_bareh,     "barehanded",  opt_in,  FALSE, FALSE, FALSE },
-    { bl_blind,     "blind",       opt_out, TRUE,  FALSE, FALSE },
-    { bl_busy,      "busy",        opt_in,  FALSE, FALSE, FALSE },
-    { bl_conf,      "conf",        opt_out, TRUE,  FALSE, FALSE },
-    { bl_deaf,      "deaf",        opt_out, TRUE,  FALSE, FALSE },
-    { bl_elf_iron,  "iron",        opt_out, TRUE,  FALSE, FALSE },
-    { bl_fly,       "fly",         opt_out, TRUE,  FALSE, FALSE },
-    { bl_foodpois,  "foodPois",    opt_out, TRUE,  FALSE, FALSE },
-    { bl_glowhands, "glowhands",   opt_in,  FALSE, FALSE, FALSE },
-    { bl_grab,      "grab",        opt_out, TRUE,  FALSE, FALSE },
-    { bl_hallu,     "hallucinat",  opt_out, TRUE,  FALSE, FALSE },
-    { bl_held,      "held",        opt_in,  FALSE, FALSE, FALSE },
-    { bl_icy,       "ice",         opt_in,  FALSE, FALSE, FALSE },
-    { bl_inlava,    "lava",        opt_out, TRUE,  FALSE, FALSE },
-    { bl_lev,       "levitate",    opt_out, TRUE,  FALSE, FALSE },
-    { bl_parlyz,    "paralyzed",   opt_in,  FALSE, FALSE, FALSE },
-    { bl_ride,      "ride",        opt_out, TRUE,  FALSE, FALSE },
-    { bl_sleeping,  "sleep",       opt_in,  FALSE, FALSE, FALSE },
-    { bl_slime,     "slime",       opt_out, TRUE,  FALSE, FALSE },
-    { bl_slippery,  "slip",        opt_in,  FALSE, FALSE, FALSE },
-    { bl_stone,     "stone",       opt_out, TRUE,  FALSE, FALSE },
-    { bl_strngl,    "strngl",      opt_out, TRUE,  FALSE, FALSE },
-    { bl_stun,      "stun",        opt_out, TRUE,  FALSE, FALSE },
-    { bl_submerged, "submerged",   opt_in,  FALSE, FALSE, FALSE },
-    { bl_termill,   "termIll",     opt_out, TRUE,  FALSE, FALSE },
-    { bl_tethered,  "tethered",    opt_in,  FALSE, FALSE, FALSE },
-    { bl_trapped,   "trap",        opt_in,  FALSE, FALSE, FALSE },
-    { bl_unconsc,   "unconscious", opt_in,  FALSE, FALSE, FALSE },
-    { bl_woundedl,  "woundedlegs", opt_in,  FALSE, FALSE, FALSE },
-    { bl_holding,   "holding",     opt_in,  FALSE, FALSE, FALSE },
+    { bl_bareh, "barehanded", opt_in, FALSE, FALSE, FALSE },
+    { bl_blind, "blind", opt_out, TRUE, FALSE, FALSE },
+    { bl_busy, "busy", opt_in, FALSE, FALSE, FALSE },
+    { bl_conf, "conf", opt_out, TRUE, FALSE, FALSE },
+    { bl_deaf, "deaf", opt_out, TRUE, FALSE, FALSE },
+    { bl_elf_iron, "iron", opt_out, TRUE, FALSE, FALSE },
+    { bl_fly, "fly", opt_out, TRUE, FALSE, FALSE },
+    { bl_foodpois, "foodPois", opt_out, TRUE, FALSE, FALSE },
+    { bl_glowhands, "glowhands", opt_in, FALSE, FALSE, FALSE },
+    { bl_grab, "grab", opt_out, TRUE, FALSE, FALSE },
+    { bl_hallu, "hallucinat", opt_out, TRUE, FALSE, FALSE },
+    { bl_held, "held", opt_in, FALSE, FALSE, FALSE },
+    { bl_icy, "ice", opt_in, FALSE, FALSE, FALSE },
+    { bl_inlava, "lava", opt_out, TRUE, FALSE, FALSE },
+    { bl_lev, "levitate", opt_out, TRUE, FALSE, FALSE },
+    { bl_parlyz, "paralyzed", opt_in, FALSE, FALSE, FALSE },
+    { bl_ride, "ride", opt_out, TRUE, FALSE, FALSE },
+    { bl_sleeping, "sleep", opt_in, FALSE, FALSE, FALSE },
+    { bl_slime, "slime", opt_out, TRUE, FALSE, FALSE },
+    { bl_slippery, "slip", opt_in, FALSE, FALSE, FALSE },
+    { bl_stone, "stone", opt_out, TRUE, FALSE, FALSE },
+    { bl_strngl, "strngl", opt_out, TRUE, FALSE, FALSE },
+    { bl_stun, "stun", opt_out, TRUE, FALSE, FALSE },
+    { bl_submerged, "submerged", opt_in, FALSE, FALSE, FALSE },
+    { bl_termill, "termIll", opt_out, TRUE, FALSE, FALSE },
+    { bl_tethered, "tethered", opt_in, FALSE, FALSE, FALSE },
+    { bl_trapped, "trap", opt_in, FALSE, FALSE, FALSE },
+    { bl_unconsc, "unconscious", opt_in, FALSE, FALSE, FALSE },
+    { bl_woundedl, "woundedlegs", opt_in, FALSE, FALSE, FALSE },
+    { bl_holding, "holding", opt_in, FALSE, FALSE, FALSE },
+    { bl_elbereth, "elbereth", opt_out, TRUE, FALSE, FALSE },
 };
 /* condition indexing */
 int cond_idx[CONDITION_COUNT] = { 0 };
@@ -703,35 +717,35 @@ static boolean cache_avail[3] = { FALSE, FALSE, FALSE };
 static boolean cache_reslt[3] = { FALSE, FALSE, FALSE };
 static const char *cache_nomovemsg = NULL, *cache_multi_reason = NULL;
 
-#define cond_cache_prepA() \
-do {                                                        \
-    boolean clear_cache = FALSE, refresh_cache = FALSE;     \
+#define cond_cache_prepA()                                  \
+    do {                                                    \
+        boolean clear_cache = FALSE, refresh_cache = FALSE; \
                                                             \
-    if (gm.multi < 0) {                                     \
-        if (gn.nomovemsg || gm.multi_reason) {              \
-            if (cache_nomovemsg != gn.nomovemsg)            \
-                refresh_cache = TRUE;                       \
-            if (cache_multi_reason != gm.multi_reason)      \
-                refresh_cache = TRUE;                       \
+        if (gm.multi < 0) {                                 \
+            if (gn.nomovemsg || gm.multi_reason) {          \
+                if (cache_nomovemsg != gn.nomovemsg)        \
+                    refresh_cache = TRUE;                   \
+                if (cache_multi_reason != gm.multi_reason)  \
+                    refresh_cache = TRUE;                   \
+            } else {                                        \
+                clear_cache = TRUE;                         \
+            }                                               \
         } else {                                            \
             clear_cache = TRUE;                             \
         }                                                   \
-    } else {                                                \
-        clear_cache = TRUE;                                 \
-    }                                                       \
-    if (clear_cache) {                                      \
-        cache_nomovemsg = (const char *) 0;                 \
-        cache_multi_reason = (const char *) 0;              \
-    }                                                       \
-    if (refresh_cache) {                                    \
-        cache_nomovemsg = gn.nomovemsg;                     \
-        cache_multi_reason = gm.multi_reason;               \
-    }                                                       \
-    if (clear_cache || refresh_cache) {                     \
-        cache_reslt[0] = cache_avail[0] = FALSE;            \
-        cache_reslt[1] = cache_avail[1] = FALSE;            \
-    }                                                       \
-} while (0)
+        if (clear_cache) {                                  \
+            cache_nomovemsg = (const char *) 0;             \
+            cache_multi_reason = (const char *) 0;          \
+        }                                                   \
+        if (refresh_cache) {                                \
+            cache_nomovemsg = gn.nomovemsg;                 \
+            cache_multi_reason = gm.multi_reason;           \
+        }                                                   \
+        if (clear_cache || refresh_cache) {                 \
+            cache_reslt[0] = cache_avail[0] = FALSE;        \
+            cache_reslt[1] = cache_avail[1] = FALSE;        \
+        }                                                   \
+    } while (0)
 
 /* we don't put this next declaration in #ifdef STATUS_HILITES.
  * In the absence of STATUS_HILITES, each array
@@ -758,7 +772,7 @@ bot_via_windowport(void)
     gn.now_or_before_idx = idx;
 
     /* clear the "value set" indicators */
-    (void) memset((genericptr_t) gv.valset, 0, MAXBLSTATS * sizeof (boolean));
+    (void) memset((genericptr_t) gv.valset, 0, MAXBLSTATS * sizeof(boolean));
 
     /*
      * Note: min(x,9999) - we enforce the same maximum on hp, maxhp,
@@ -803,18 +817,17 @@ bot_via_windowport(void)
     gb.blstats[idx][BL_CH].a.a_int = ACURR(A_CHA);
 
     /* Alignment */
-    Strcpy(gb.blstats[idx][BL_ALIGN].val, (u.ualign.type == A_CHAOTIC)
-                                          ? "Chaotic"
-                                          : (u.ualign.type == A_NEUTRAL)
-                                               ? "Neutral"
-                                               : "Lawful");
+    Strcpy(gb.blstats[idx][BL_ALIGN].val,
+           (u.ualign.type == A_CHAOTIC)   ? "Chaotic"
+           : (u.ualign.type == A_NEUTRAL) ? "Neutral"
+                                          : "Lawful");
 
     /* Score */
     gb.blstats[idx][BL_SCORE].a.a_long =
 #ifdef SCORE_ON_BOTL
         flags.showscore ? botl_score() :
 #endif
-        0L;
+                        0L;
 
     /*  Hit points  */
     i = Upolyd ? u.mh : u.uhp;
@@ -851,8 +864,9 @@ bot_via_windowport(void)
      * sequence.
      */
     Sprintf(gb.blstats[idx][BL_GOLD].val, "%s:%ld",
-            (iflags.in_dumplog || iflags.invis_goldsym) ? "$"
-              : encglyph(objnum_to_glyph(GOLD_PIECE)),
+            (iflags.in_dumplog || iflags.invis_goldsym)
+                ? "$"
+                : encglyph(objnum_to_glyph(GOLD_PIECE)),
             gb.blstats[idx][BL_GOLD].a.a_long);
     gv.valset[BL_GOLD] = TRUE; /* indicate val already set */
 
@@ -866,7 +880,8 @@ bot_via_windowport(void)
     gb.blstats[idx][BL_AC].a.a_int = u.uac;
 
     /* Monster level (if Upolyd) */
-    gb.blstats[idx][BL_HD].a.a_int = Upolyd ? (int) mons[u.umonnum].mlevel : 0;
+    gb.blstats[idx][BL_HD].a.a_int =
+        Upolyd ? (int) mons[u.umonnum].mlevel : 0;
 
     /* Experience */
     gb.blstats[idx][BL_XP].a.a_int = u.ulevel;
@@ -927,22 +942,24 @@ bot_via_windowport(void)
      * configurations) should ameliorate that.]
      */
 
-#define test_if_enabled(c) if (condtests[(c)].enabled) condtests[(c)].test
+#define test_if_enabled(c)      \
+    if (condtests[(c)].enabled) \
+    condtests[(c)].test
 
     condtests[bl_foodpois].test = condtests[bl_termill].test = FALSE;
     if (Sick) {
         test_if_enabled(bl_foodpois) = (u.usick_type & SICK_VOMITABLE) != 0;
         test_if_enabled(bl_termill) = (u.usick_type & SICK_NONVOMITABLE) != 0;
     }
-    condtests[bl_inlava].test = condtests[bl_tethered].test
-        = condtests[bl_trapped].test = FALSE;
+    condtests[bl_inlava].test = condtests[bl_tethered].test =
+        condtests[bl_trapped].test = FALSE;
     if (u.utrap) {
         test_if_enabled(bl_inlava) = (u.utraptype == TT_LAVA);
         test_if_enabled(bl_tethered) = (u.utraptype == TT_BURIEDBALL);
         /* if in-lava or tethered is disabled and the condition applies,
            lump it in with trapped */
-        test_if_enabled(bl_trapped) = (!condtests[bl_inlava].test
-                                       && !condtests[bl_tethered].test);
+        test_if_enabled(bl_trapped) =
+            (!condtests[bl_inlava].test && !condtests[bl_tethered].test);
     }
     condtests[bl_grab].test = condtests[bl_held].test
 #if 0
@@ -971,37 +988,49 @@ bot_via_windowport(void)
             test_if_enabled(bl_held) = !condtests[bl_grab].test;
         }
     }
-    condtests[bl_blind].test     = (Blind) ? TRUE : FALSE;
-    condtests[bl_conf].test      = (Confusion) ? TRUE : FALSE;
-    condtests[bl_deaf].test      = (Deaf) ? TRUE : FALSE;
-    condtests[bl_fly].test       = (Flying) ? TRUE : FALSE;
+    condtests[bl_blind].test = (Blind) ? TRUE : FALSE;
+    condtests[bl_conf].test = (Confusion) ? TRUE : FALSE;
+    condtests[bl_deaf].test = (Deaf) ? TRUE : FALSE;
+    condtests[bl_fly].test = (Flying) ? TRUE : FALSE;
     condtests[bl_glowhands].test = (u.umconf) ? TRUE : FALSE;
-    condtests[bl_hallu].test     = (Hallucination) ? TRUE : FALSE;
-    condtests[bl_lev].test       = (Levitation) ? TRUE : FALSE;
-    condtests[bl_ride].test      = (u.usteed) ? TRUE : FALSE;
-    condtests[bl_slime].test     = (Slimed) ? TRUE : FALSE;
-    condtests[bl_stone].test     = (Stoned) ? TRUE : FALSE;
-    condtests[bl_strngl].test    = (Strangled) ? TRUE : FALSE;
-    condtests[bl_stun].test      = (Stunned) ? TRUE : FALSE;
+    condtests[bl_hallu].test = (Hallucination) ? TRUE : FALSE;
+    condtests[bl_lev].test = (Levitation) ? TRUE : FALSE;
+    condtests[bl_ride].test = (u.usteed) ? TRUE : FALSE;
+    condtests[bl_slime].test = (Slimed) ? TRUE : FALSE;
+    condtests[bl_stone].test = (Stoned) ? TRUE : FALSE;
+    condtests[bl_strngl].test = (Strangled) ? TRUE : FALSE;
+    condtests[bl_stun].test = (Stunned) ? TRUE : FALSE;
     condtests[bl_submerged].test = (Underwater) ? TRUE : FALSE;
     test_if_enabled(bl_elf_iron) = (FALSE);
-    test_if_enabled(bl_bareh)    = (!uarmg && !uwep);
-    test_if_enabled(bl_icy)      = (levl[u.ux][u.uy].typ == ICE);
+    test_if_enabled(bl_bareh) = (!uarmg && !uwep);
+    test_if_enabled(bl_icy) = (levl[u.ux][u.uy].typ == ICE);
     test_if_enabled(bl_slippery) = (Glib) ? TRUE : FALSE;
     test_if_enabled(bl_woundedl) = (Wounded_legs) ? TRUE : FALSE;
 
+    /* Elbereth: detect transition for real-time voice notification.
+     * sengr_at() uses case-insensitive matching and ignores headstones. */
+    if (condtests[bl_elbereth].enabled) {
+        boolean on_elbereth = (sengr_at("Elbereth", u.ux, u.uy, TRUE) != 0);
+        condtests[bl_elbereth].test = on_elbereth;
+        if (on_elbereth != gv.last_elbereth_state) {
+            /* state changed -- queue a voice announcement */
+            gv.pending_elbereth_msg = on_elbereth ? 1 : 2;
+            gv.last_elbereth_state = on_elbereth;
+        }
+    }
+
     if (gm.multi < 0) {
         cond_cache_prepA();
-        if (condtests[bl_unconsc].enabled
-            && cache_nomovemsg && !cache_avail[0]) {
-                cache_reslt[0] = (!u.usleep && unconscious());
-                cache_avail[0] = TRUE;
+        if (condtests[bl_unconsc].enabled && cache_nomovemsg
+            && !cache_avail[0]) {
+            cache_reslt[0] = (!u.usleep && unconscious());
+            cache_avail[0] = TRUE;
         }
-        if (condtests[bl_parlyz].enabled
-            && cache_multi_reason && !cache_avail[1]) {
-                cache_reslt[1] = (!strncmp(cache_multi_reason, "paralyzed", 9)
-                                 || !strncmp(cache_multi_reason, "frozen", 6));
-                cache_avail[1] = TRUE;
+        if (condtests[bl_parlyz].enabled && cache_multi_reason
+            && !cache_avail[1]) {
+            cache_reslt[1] = (!strncmp(cache_multi_reason, "paralyzed", 9)
+                              || !strncmp(cache_multi_reason, "frozen", 6));
+            cache_avail[1] = TRUE;
         }
         if (cache_avail[0] && cache_reslt[0]) {
             condtests[bl_unconsc].test = cache_reslt[0];
@@ -1018,12 +1047,12 @@ bot_via_windowport(void)
     }
 
 #define cond_setbit(c) \
-        gb.blstats[idx][BL_CONDITION].a.a_ulong |= conditions[(c)].mask
+    gb.blstats[idx][BL_CONDITION].a.a_ulong |= conditions[(c)].mask
 
     for (i = 0; i < CONDITION_COUNT; ++i) {
         if (condtests[i].enabled
-             /* && i != bl_holding  */ /* uncomment to suppress UHold */
-                && condtests[i].test)
+            /* && i != bl_holding  */ /* uncomment to suppress UHold */
+            && condtests[i].test)
             cond_setbit(i);
     }
 #undef cond_bitset
@@ -1047,8 +1076,8 @@ stat_update_time(void)
 
     eval_notify_windowport_field(fld, gv.valset, idx);
     if ((windowprocs.wincap2 & WC2_FLUSH_STATUS) != 0L)
-        status_update(BL_FLUSH, (genericptr_t) 0, 0, 0,
-                      NO_COLOR, (unsigned long *) 0);
+        status_update(BL_FLUSH, (genericptr_t) 0, 0, 0, NO_COLOR,
+                      (unsigned long *) 0);
     return;
 }
 
@@ -1071,8 +1100,8 @@ condopt(int idx, boolean *addr, boolean negated)
             cond_idx[i] = i;
             condtests[i].choice = condtests[i].enabled;
         }
-        qsort((genericptr_t) cond_idx, CONDITION_COUNT,
-              sizeof cond_idx[0], cond_cmp);
+        qsort((genericptr_t) cond_idx, CONDITION_COUNT, sizeof cond_idx[0],
+              cond_cmp);
     } else {
         /* (addr == &condtests[idx].choice) */
         condtests[idx].enabled = negated ? FALSE : TRUE;
@@ -1121,7 +1150,7 @@ parse_cond_option(boolean negated, char *opts)
             return 0;
         }
     }
-    return 1;  /* !0 indicates error */
+    return 1; /* !0 indicates error */
 }
 
 /* display a menu of all available status condition options and let player
@@ -1129,9 +1158,8 @@ parse_cond_option(boolean negated, char *opts)
 boolean
 cond_menu(void)
 {
-    static const char *const menutitle[2] = {
-        "alphabetically", "by ranking"
-    };
+    static const char *const menutitle[2] = { "alphabetically",
+                                              "by ranking" };
     int i, res, idx = 0;
     int sequence[CONDITION_COUNT];
     winid tmpwin;
@@ -1146,8 +1174,7 @@ cond_menu(void)
         for (i = 0; i < CONDITION_COUNT; ++i) {
             sequence[i] = i;
         }
-        qsort((genericptr_t) sequence, CONDITION_COUNT,
-              sizeof sequence[0],
+        qsort((genericptr_t) sequence, CONDITION_COUNT, sizeof sequence[0],
               (gc.condmenu_sortorder) ? cond_cmp : menualpha_cmp);
 
         tmpwin = create_nhwindow(NHW_MENU);
@@ -1158,8 +1185,8 @@ cond_menu(void)
         Sprintf(mbuf, "change sort order from \"%s\" to \"%s\"",
                 menutitle[gc.condmenu_sortorder],
                 menutitle[1 - gc.condmenu_sortorder]);
-        add_menu(tmpwin, &nul_glyphinfo, &any, 'S', 0, ATR_NONE,
-                 clr, mbuf, MENU_ITEMFLAGS_SKIPINVERT);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 'S', 0, ATR_NONE, clr, mbuf,
+                 MENU_ITEMFLAGS_SKIPINVERT);
         any = cg.zeroany;
         Sprintf(mbuf, "sorted %s", menutitle[gc.condmenu_sortorder]);
         add_menu_heading(tmpwin, mbuf);
@@ -1170,8 +1197,8 @@ cond_menu(void)
             any.a_int = idx + 2; /* avoid zero and the sort change pick */
             condtests[idx].choice = FALSE;
             add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr, mbuf,
-                     condtests[idx].enabled
-                        ? MENU_ITEMFLAGS_SELECTED : MENU_ITEMFLAGS_NONE);
+                     condtests[idx].enabled ? MENU_ITEMFLAGS_SELECTED
+                                            : MENU_ITEMFLAGS_NONE);
         }
 
         end_menu(tmpwin, "Choose status conditions to toggle");
@@ -1183,10 +1210,10 @@ cond_menu(void)
             for (i = 0; i < res; i++) {
                 idx = picks[i].item.a_int;
                 if (idx == 1) {
-                   /* sort change requested */
-                   gc.condmenu_sortorder = 1 - gc.condmenu_sortorder;
-                   showmenu = TRUE;
-                   break;       /* for loop */
+                    /* sort change requested */
+                    gc.condmenu_sortorder = 1 - gc.condmenu_sortorder;
+                    showmenu = TRUE;
+                    break; /* for loop */
                 } else {
                     idx -= 2;
                     condtests[idx].choice = TRUE;
@@ -1244,10 +1271,7 @@ opt_next_cond(int indx, char *outbuf)
 }
 
 staticfn boolean
-eval_notify_windowport_field(
-    int fld,
-    boolean *valsetlist,
-    int idx)
+eval_notify_windowport_field(int fld, boolean *valsetlist, int idx)
 {
     static int oldrndencode = 0;
     static nhsym oldgoldsym = 0;
@@ -1274,12 +1298,11 @@ eval_notify_windowport_field(
      *  means that percentages need to be kept up to date.
      *  [Affects exp_percent_changing() too.]
      */
-    if (((chg || gu.update_all || fld == BL_XP)
-         && curr->percent_matters
+    if (((chg || gu.update_all || fld == BL_XP) && curr->percent_matters
 #ifdef STATUS_HILITES
          && curr->thresholds
 #endif
-        )
+         )
         /* when 'hitpointbar' is On, percent matters even if HP
            hasn't changed and has no percentage rules (in case HPmax
            has changed when HP hasn't, where we ordinarily wouldn't
@@ -1287,7 +1310,7 @@ eval_notify_windowport_field(
         || (fld == BL_HP && iflags.wc2_hitpointbar)) {
         fldmax = curr->idxmax;
         pc = (fldmax == BL_EXP) ? exp_percentage()
-              : (fldmax >= 0 && fldmax < MAXBLSTATS)
+             : (fldmax >= 0 && fldmax < MAXBLSTATS)
                  ? percentage(curr, &gb.blstats[idx][fldmax])
                  : 0; /* bullet proofing; can't get here */
         if (pc != prev->percent_value)
@@ -1335,7 +1358,7 @@ eval_notify_windowport_field(
     }
 #endif
 
-   if (gu.update_all || chg || reset) {
+    if (gu.update_all || chg || reset) {
         if (!valsetlist[fld])
             (void) anything_to_s(curr->val, &curr->a, anytype);
 
@@ -1348,9 +1371,8 @@ eval_notify_windowport_field(
                 if (chg == 1 && fld == BL_XP)
                     chg = compare_blstats(prev, curr);
 
-                curr->hilite_rule = get_hilite(idx, fld,
-                                               (genericptr_t) &curr->a,
-                                               chg, pc, &color);
+                curr->hilite_rule = get_hilite(
+                    idx, fld, (genericptr_t) &curr->a, chg, pc, &color);
                 prev->hilite_rule = curr->hilite_rule;
                 if (chg == 2) {
                     color = NO_COLOR;
@@ -1358,12 +1380,12 @@ eval_notify_windowport_field(
                 }
             }
 #endif /* STATUS_HILITES */
-            status_update(fld, (genericptr_t) curr->val,
-                          chg, pc, color, (unsigned long *) 0);
+            status_update(fld, (genericptr_t) curr->val, chg, pc, color,
+                          (unsigned long *) 0);
         } else {
             /* Color for conditions is done through gc.cond_hilites[] */
-            status_update(fld, (genericptr_t) &curr->a.a_ulong,
-                          chg, pc, color, gc.cond_hilites);
+            status_update(fld, (genericptr_t) &curr->a.a_ulong, chg, pc,
+                          color, gc.cond_hilites);
         }
         curr->chg = prev->chg = TRUE;
         updated = TRUE;
@@ -1372,9 +1394,7 @@ eval_notify_windowport_field(
 }
 
 staticfn void
-evaluate_and_notify_windowport(
-    boolean *valsetlist,
-    int idx)
+evaluate_and_notify_windowport(boolean *valsetlist, int idx)
 {
     int i, fld, updated = 0;
 
@@ -1388,8 +1408,7 @@ evaluate_and_notify_windowport(
             || ((fld == BL_TIME) && !flags.time)
             || ((fld == BL_HD) && !Upolyd)
             || ((fld == BL_XP || i == BL_EXP) && Upolyd)
-            || ((fld == BL_VERS) && !flags.showvers)
-            ) {
+            || ((fld == BL_VERS) && !flags.showvers)) {
             continue;
         }
         if (eval_notify_windowport_field(fld, valsetlist, idx))
@@ -1419,12 +1438,12 @@ evaluate_and_notify_windowport(
      *
      */
     if (disp.botlx && (windowprocs.wincap2 & WC2_RESET_STATUS) != 0L)
-        status_update(BL_RESET, (genericptr_t) 0, 0, 0,
-                      NO_COLOR, (unsigned long *) 0);
+        status_update(BL_RESET, (genericptr_t) 0, 0, 0, NO_COLOR,
+                      (unsigned long *) 0);
     else if ((updated || disp.botlx)
              && (windowprocs.wincap2 & WC2_FLUSH_STATUS) != 0L)
-        status_update(BL_FLUSH, (genericptr_t) 0, 0, 0,
-                      NO_COLOR, (unsigned long *) 0);
+        status_update(BL_FLUSH, (genericptr_t) 0, 0, 0, NO_COLOR,
+                      (unsigned long *) 0);
 
     disp.botl = disp.botlx = disp.time_botl = FALSE;
     gu.update_all = FALSE;
@@ -1450,17 +1469,18 @@ status_initialize(
     }
     for (i = 0; i < MAXBLSTATS; ++i) {
         fld = initblstats[i].fld;
-        fldenabl = (fld == BL_SCORE) ? flags.showscore
+        fldenabl = (fld == BL_SCORE)  ? flags.showscore
                    : (fld == BL_TIME) ? flags.time
-                     : (fld == BL_EXP) ? (boolean) (flags.showexp && !Upolyd)
-                       : (fld == BL_XP) ? (boolean) !Upolyd
-                         : (fld == BL_HD) ? (boolean) Upolyd
-                           : (fld == BL_VERS) ? flags.showvers
-                             : TRUE;
+                   : (fld == BL_EXP)  ? (boolean) (flags.showexp && !Upolyd)
+                   : (fld == BL_XP)   ? (boolean) !Upolyd
+                   : (fld == BL_HD)   ? (boolean) Upolyd
+                   : (fld == BL_VERS) ? flags.showvers
+                                      : TRUE;
 
         fieldname = initblstats[i].fldname;
-        fieldfmt = (fld == BL_TITLE && iflags.wc2_hitpointbar) ? "%-30.30s"
-                   : initblstats[i].fldfmt;
+        fieldfmt = (fld == BL_TITLE && iflags.wc2_hitpointbar)
+                       ? "%-30.30s"
+                       : initblstats[i].fldfmt;
         status_enablefield(fld, fieldname, fieldfmt, fldenabl);
     }
     gu.update_all = TRUE;
@@ -1495,9 +1515,8 @@ status_finish(void)
                 next = temp->next;
                 free((genericptr_t) temp);
             }
-            gb.blstats[0][i].thresholds
-                = gb.blstats[1][i].thresholds
-                    = (struct hilite_s *) NULL;
+            gb.blstats[0][i].thresholds = gb.blstats[1][i].thresholds =
+                (struct hilite_s *) NULL;
         }
 #endif /* STATUS_HILITES */
     }
@@ -1522,8 +1541,8 @@ init_blstats(void)
             gb.blstats[i][j] = initblstats[j];
             gb.blstats[i][j].a = cg.zeroany;
             if (gb.blstats[i][j].valwidth) {
-                gb.blstats[i][j].val
-                    = (char *) alloc(gb.blstats[i][j].valwidth);
+                gb.blstats[i][j].val =
+                    (char *) alloc(gb.blstats[i][j].valwidth);
                 gb.blstats[i][j].val[0] = '\0';
             } else
                 gb.blstats[i][j].val = (char *) 0;
@@ -1567,52 +1586,59 @@ compare_blstats(struct istat_s *bl1, struct istat_s *bl2)
 
     anytype = bl1->anytype;
     if ((!bl1->a.a_void || !bl2->a.a_void)
-        && (anytype == ANY_IPTR || anytype == ANY_UPTR
-            || anytype == ANY_LPTR || anytype == ANY_ULPTR)) {
+        && (anytype == ANY_IPTR || anytype == ANY_UPTR || anytype == ANY_LPTR
+            || anytype == ANY_ULPTR)) {
         panic("compare_blstat: invalid pointer %s, %s",
               fmt_ptr((genericptr_t) bl1->a.a_void),
               fmt_ptr((genericptr_t) bl2->a.a_void));
     }
 
     fld = bl1->fld;
-    use_rawval = (fld == BL_HP || fld == BL_HPMAX
-                  || fld == BL_ENE || fld == BL_ENEMAX
-                  || fld == BL_GOLD);
+    use_rawval = (fld == BL_HP || fld == BL_HPMAX || fld == BL_ENE
+                  || fld == BL_ENEMAX || fld == BL_GOLD);
     a1 = use_rawval ? &bl1->rawval : &bl1->a;
     a2 = use_rawval ? &bl2->rawval : &bl2->a;
 
     switch (anytype) {
     case ANY_INT:
-        result = (a1->a_int < a2->a_int) ? 1
-                     : (a1->a_int > a2->a_int) ? -1 : 0;
+        result = (a1->a_int < a2->a_int)   ? 1
+                 : (a1->a_int > a2->a_int) ? -1
+                                           : 0;
         break;
     case ANY_IPTR:
-        result = (*a1->a_iptr < *a2->a_iptr) ? 1
-                     : (*a1->a_iptr > *a2->a_iptr) ? -1 : 0;
+        result = (*a1->a_iptr < *a2->a_iptr)   ? 1
+                 : (*a1->a_iptr > *a2->a_iptr) ? -1
+                                               : 0;
         break;
     case ANY_LONG:
-        result = (a1->a_long < a2->a_long) ? 1
-                     : (a1->a_long > a2->a_long) ? -1 : 0;
+        result = (a1->a_long < a2->a_long)   ? 1
+                 : (a1->a_long > a2->a_long) ? -1
+                                             : 0;
         break;
     case ANY_LPTR:
-        result = (*a1->a_lptr < *a2->a_lptr) ? 1
-                     : (*a1->a_lptr > *a2->a_lptr) ? -1 : 0;
+        result = (*a1->a_lptr < *a2->a_lptr)   ? 1
+                 : (*a1->a_lptr > *a2->a_lptr) ? -1
+                                               : 0;
         break;
     case ANY_UINT:
-        result = (a1->a_uint < a2->a_uint) ? 1
-                     : (a1->a_uint > a2->a_uint) ? -1 : 0;
+        result = (a1->a_uint < a2->a_uint)   ? 1
+                 : (a1->a_uint > a2->a_uint) ? -1
+                                             : 0;
         break;
     case ANY_UPTR:
-        result = (*a1->a_uptr < *a2->a_uptr) ? 1
-                     : (*a1->a_uptr > *a2->a_uptr) ? -1 : 0;
+        result = (*a1->a_uptr < *a2->a_uptr)   ? 1
+                 : (*a1->a_uptr > *a2->a_uptr) ? -1
+                                               : 0;
         break;
     case ANY_ULONG:
-        result = (a1->a_ulong < a2->a_ulong) ? 1
-                     : (a1->a_ulong > a2->a_ulong) ? -1 : 0;
+        result = (a1->a_ulong < a2->a_ulong)   ? 1
+                 : (a1->a_ulong > a2->a_ulong) ? -1
+                                               : 0;
         break;
     case ANY_ULPTR:
-        result = (*a1->a_ulptr < *a2->a_ulptr) ? 1
-                     : (*a1->a_ulptr > *a2->a_ulptr) ? -1 : 0;
+        result = (*a1->a_ulptr < *a2->a_ulptr)   ? 1
+                 : (*a1->a_ulptr > *a2->a_ulptr) ? -1
+                                                 : 0;
         break;
     case ANY_STR:
         result = sgn(strcmp(bl1->val, bl2->val));
@@ -1750,7 +1776,7 @@ percentage(struct istat_s *bl, struct istat_s *maxbl)
             result = ((100 * ival) / mval);
             break;
         case ANY_LONG:
-            lval  = bl->a.a_long;
+            lval = bl->a.a_long;
             result = (int) ((100L * lval) / maxbl->a.a_long);
             break;
         case ANY_UINT:
@@ -1858,8 +1884,8 @@ exp_percent_changing(void)
             a = cg.zeroany;
             a.a_int = (int) u.ulevel;
 #ifdef STATUS_HILITES
-            rule = get_hilite(gn.now_or_before_idx, BL_XP,
-                              (genericptr_t) &a, 0, pc, &color_dummy);
+            rule = get_hilite(gn.now_or_before_idx, BL_XP, (genericptr_t) &a,
+                              0, pc, &color_dummy);
             if (rule != curr->hilite_rule)
                 return TRUE; /* caller should set 'disp.botl' to True */
 #endif
@@ -1930,35 +1956,32 @@ repad_with_dashes(char *inoutbuf)
 static const struct fieldid_t {
     const char *fieldname;
     enum statusfields fldid;
-} fieldids_alias[] = {
-    { "characteristics",   BL_CHARACTERISTICS },
-    { "encumbrance",       BL_CAP },
-    { "experience-points", BL_EXP },
-    { "dx",       BL_DX },
-    { "co",       BL_CO },
-    { "con",      BL_CO },
-    { "points",   BL_SCORE },
-    { "cap",      BL_CAP },
-    { "pw",       BL_ENE },
-    { "pw-max",   BL_ENEMAX },
-    { "xl",       BL_XP },
-    { "xplvl",    BL_XP },
-    { "ac",       BL_AC },
-    { "hit-dice", BL_HD },
-    { "turns",    BL_TIME },
-    { "hp",       BL_HP },
-    { "hp-max",   BL_HPMAX },
-    { "dgn",      BL_LEVELDESC },
-    { "xp",       BL_EXP },
-    { "exp",      BL_EXP },
-    { "flags",    BL_CONDITION },
-    { NULL,       BL_FLUSH }
-};
+} fieldids_alias[] = { { "characteristics", BL_CHARACTERISTICS },
+                       { "encumbrance", BL_CAP },
+                       { "experience-points", BL_EXP },
+                       { "dx", BL_DX },
+                       { "co", BL_CO },
+                       { "con", BL_CO },
+                       { "points", BL_SCORE },
+                       { "cap", BL_CAP },
+                       { "pw", BL_ENE },
+                       { "pw-max", BL_ENEMAX },
+                       { "xl", BL_XP },
+                       { "xplvl", BL_XP },
+                       { "ac", BL_AC },
+                       { "hit-dice", BL_HD },
+                       { "turns", BL_TIME },
+                       { "hp", BL_HP },
+                       { "hp-max", BL_HPMAX },
+                       { "dgn", BL_LEVELDESC },
+                       { "xp", BL_EXP },
+                       { "exp", BL_EXP },
+                       { "flags", BL_CONDITION },
+                       { NULL, BL_FLUSH } };
 
 /* format arguments */
 static const char threshold_value[] = "hilite_status threshold ",
                   is_out_of_range[] = " is out of range";
-
 
 /* field name to bottom line index */
 staticfn enum statusfields
@@ -1976,8 +1999,8 @@ fldname_to_bl_indx(const char *name)
         if (!nmatches) {
             /* check aliases */
             for (i = 0; fieldids_alias[i].fieldname; i++)
-                if (fuzzymatch(fieldids_alias[i].fieldname, name,
-                               " -_", TRUE)) {
+                if (fuzzymatch(fieldids_alias[i].fieldname, name, " -_",
+                               TRUE)) {
                     fld = fieldids_alias[i].fldid;
                     nmatches++;
                 }
@@ -1992,7 +2015,6 @@ fldname_to_bl_indx(const char *name)
                     nmatches++;
                 }
         }
-
     }
     return (nmatches == 1) ? fld : BL_FLUSH;
 }
@@ -2081,8 +2103,8 @@ noneoftheabove(const char *hl_text)
 {
     if (fuzzymatch(hl_text, "none of the above", "\" -_", TRUE)
         || fuzzymatch(hl_text, "(polymorphed)", "\"()", TRUE)
-        || fuzzymatch(hl_text, "none of the above (polymorphed)",
-                      "\" -_()", TRUE))
+        || fuzzymatch(hl_text, "none of the above (polymorphed)", "\" -_()",
+                      TRUE))
         return TRUE;
     return FALSE;
 }
@@ -2105,11 +2127,8 @@ noneoftheabove(const char *hl_text)
  *     pointer to rule that applies; Null if no rule does.
  */
 staticfn struct hilite_s *
-get_hilite(
-    int idx, int fldidx,
-    genericptr_t vp,
-    int chg, int pc,
-    int *colorptr)
+get_hilite(int idx, int fldidx, genericptr_t vp, int chg, int pc,
+           int *colorptr)
 {
     struct hilite_s *hl, *rule = 0;
     anything *value = (anything *) vp;
@@ -2161,26 +2180,22 @@ get_hilite(
                     exactmatch = perc_or_abs = TRUE;
                 } else if (exactmatch) {
                     ; /* already found best fit, skip lt,ge,&c */
-                } else if (hl->rel == LT_VALUE
-                           && (pc < hl->value.a_int)
+                } else if (hl->rel == LT_VALUE && (pc < hl->value.a_int)
                            && (hl->value.a_int <= min_pc)) {
                     rule = hl;
                     min_pc = hl->value.a_int;
                     perc_or_abs = TRUE;
-                } else if (hl->rel == LE_VALUE
-                           && (pc <= hl->value.a_int)
+                } else if (hl->rel == LE_VALUE && (pc <= hl->value.a_int)
                            && (hl->value.a_int <= min_pc)) {
                     rule = hl;
                     min_pc = hl->value.a_int;
                     perc_or_abs = TRUE;
-                } else if (hl->rel == GT_VALUE
-                           && (pc > hl->value.a_int)
+                } else if (hl->rel == GT_VALUE && (pc > hl->value.a_int)
                            && (hl->value.a_int >= max_pc)) {
                     rule = hl;
                     max_pc = hl->value.a_int;
                     perc_or_abs = TRUE;
-                } else if (hl->rel == GE_VALUE
-                           && (pc >= hl->value.a_int)
+                } else if (hl->rel == GE_VALUE && (pc >= hl->value.a_int)
                            && (hl->value.a_int >= max_pc)) {
                     rule = hl;
                     max_pc = hl->value.a_int;
@@ -2286,8 +2301,8 @@ get_hilite(
                         exactmatch = TRUE;
                     } else if (exactmatch) {
                         ; /* already found best fit, skip "noneoftheabove" */
-                    } else if (fldidx == BL_TITLE
-                               && Upolyd && noneoftheabove(hl->textmatch)) {
+                    } else if (fldidx == BL_TITLE && Upolyd
+                               && noneoftheabove(hl->textmatch)) {
                         rule = hl;
                     }
                 }
@@ -2452,7 +2467,7 @@ splitsubfields(char *str, char ***sfarr, int maxsf)
             if (*c == '&' || *c == '+') {
                 *c = '\0';
                 subfields[sf] = st;
-                st = c+1;
+                st = c + 1;
                 sf++;
             }
             c++;
@@ -2471,11 +2486,8 @@ splitsubfields(char *str, char ***sfarr, int maxsf)
 }
 
 staticfn boolean
-is_fld_arrayvalues(
-    const char *str,
-    const char *const *arr,
-    int arrmin, int arrmax,
-    int *retidx)
+is_fld_arrayvalues(const char *str, const char *const *arr, int arrmin,
+                   int arrmax, int *retidx)
 {
     int i;
 
@@ -2488,10 +2500,8 @@ is_fld_arrayvalues(
 }
 
 staticfn int
-query_arrayvalue(
-    const char *querystr,
-    const char *const *arr,
-    int arrmin, int arrmax)
+query_arrayvalue(const char *querystr, const char *const *arr, int arrmin,
+                 int arrmax)
 {
     int i, res, ret = arrmin - 1;
     winid tmpwin;
@@ -2508,8 +2518,8 @@ query_arrayvalue(
             continue; /*... set to Null between Satiated and Hungry     */
         any = cg.zeroany;
         any.a_int = i + adj;
-        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                 clr, arr[i], MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr, arr[i],
+                 MENU_ITEMFLAGS_NONE);
     }
 
     end_menu(tmpwin, querystr);
@@ -2533,8 +2543,8 @@ status_hilite_add_threshold(int fld, struct hilite_s *hilite)
         return;
 
     /* alloc and initialize a new hilite_s struct */
-    new_hilite = (struct hilite_s *) alloc(sizeof (struct hilite_s));
-    *new_hilite = *hilite;   /* copy struct */
+    new_hilite = (struct hilite_s *) alloc(sizeof(struct hilite_s));
+    *new_hilite = *hilite; /* copy struct */
 
     new_hilite->set = TRUE;
     new_hilite->fld = fld;
@@ -2560,15 +2570,15 @@ parse_status_hl2(char (*s)[QBUFSZ], boolean from_configfile)
     static const char *const aligntxt[] = { "chaotic", "neutral", "lawful" };
     /* hu_stat[] from eat.c has trailing spaces which foul up comparisons;
        for the "not hungry" case, there's no text hence no way to highlight */
-    static const char *const hutxt[] = {
-        "Satiated", "", "Hungry", "Weak", "Fainting", "Fainted", "Starved"
-    };
+    static const char *const hutxt[] = { "Satiated", "",         "Hungry",
+                                         "Weak",     "Fainting", "Fainted",
+                                         "Starved" };
     char *tmp, *how;
     int sidx = 0, i = -1, dt = ANY_INVALID;
     int coloridx = -1, successes = 0;
     int disp_attrib = 0;
-    boolean percent, changed, numeric, down, up,
-            grt, lt, gte, le, eq, txtval, always, criticalhp;
+    boolean percent, changed, numeric, down, up, grt, lt, gte, le, eq, txtval,
+        always, criticalhp;
     const char *txt;
     enum statusfields fld = BL_FLUSH;
     struct hilite_s hilite;
@@ -2609,7 +2619,7 @@ parse_status_hl2(char (*s)[QBUFSZ], boolean from_configfile)
     ++sidx;
     while (s[sidx][0]) {
         char buf[BUFSZ], **subfields;
-        int sf = 0;     /* subfield count */
+        int sf = 0; /* subfield count */
         int kidx;
 
         txt = (const char *) 0;
@@ -2622,7 +2632,7 @@ parse_status_hl2(char (*s)[QBUFSZ], boolean from_configfile)
         if (!s[sidx][0])
             return TRUE;
 #endif
-        memset((genericptr_t) &hilite, 0, sizeof (struct hilite_s));
+        memset((genericptr_t) &hilite, 0, sizeof(struct hilite_s));
         hilite.set = FALSE; /* mark it "unset" */
         hilite.fld = fld;
 
@@ -2644,9 +2654,8 @@ parse_status_hl2(char (*s)[QBUFSZ], boolean from_configfile)
                 up = TRUE;
             changed = TRUE;
         } else if (fld == BL_CAP
-                   && is_fld_arrayvalues(s[sidx], enc_stat,
-                                         SLT_ENCUMBER, OVERLOADED + 1,
-                                         &kidx)) {
+                   && is_fld_arrayvalues(s[sidx], enc_stat, SLT_ENCUMBER,
+                                         OVERLOADED + 1, &kidx)) {
             txt = enc_stat[kidx];
             txtval = TRUE;
         } else if (fld == BL_ALIGN
@@ -2654,9 +2663,9 @@ parse_status_hl2(char (*s)[QBUFSZ], boolean from_configfile)
             txt = aligntxt[kidx];
             txtval = TRUE;
         } else if (fld == BL_HUNGER
-                   && is_fld_arrayvalues(s[sidx], hutxt,
-                                         SATIATED, STARVED + 1, &kidx)) {
-            txt = hu_stat[kidx];   /* store hu_stat[] val, not hutxt[] */
+                   && is_fld_arrayvalues(s[sidx], hutxt, SATIATED,
+                                         STARVED + 1, &kidx)) {
+            txt = hu_stat[kidx]; /* store hu_stat[] val, not hutxt[] */
             txtval = TRUE;
         } else if (!strcmpi(s[sidx], "changed")) {
             changed = TRUE;
@@ -2667,7 +2676,7 @@ parse_status_hl2(char (*s)[QBUFSZ], boolean from_configfile)
 
             tmp = s[sidx]; /* is_ltgt_() guarantees [<>]?=?[-+]?[0-9]+%? */
             if (strchr(tmp, '%'))
-               percent = TRUE;
+                percent = TRUE;
             if (*tmp == '<') {
                 if (tmp[1] == '=')
                     le = TRUE;
@@ -2691,19 +2700,24 @@ parse_status_hl2(char (*s)[QBUFSZ], boolean from_configfile)
             if (dt == ANY_INT
                 /* AC is the only field where negative values make sense but
                    accept >-1 for other fields; reject <0 for non-AC */
-                && (hilite.value.a_int
-                    < ((fld == BL_AC) ? -128 : grt ? -1 : lt ? 1 : 0)
-                /* percentages have another more comprehensive check below */
-                    || hilite.value.a_int > (percent ? (lt ? 101 : 100)
-                                                     : LARGEST_INT))) {
-                config_error_add("%s'%s%d%s'%s", threshold_value,
-                                 op, hilite.value.a_int, percent ? "%" : "",
+                && (hilite.value.a_int < ((fld == BL_AC) ? -128
+                                          : grt          ? -1
+                                          : lt           ? 1
+                                                         : 0)
+                    /* percentages have another more comprehensive check below
+                     */
+                    || hilite.value.a_int
+                           > (percent ? (lt ? 101 : 100) : LARGEST_INT))) {
+                config_error_add("%s'%s%d%s'%s", threshold_value, op,
+                                 hilite.value.a_int, percent ? "%" : "",
                                  is_out_of_range);
                 return FALSE;
             } else if (dt == ANY_LONG
-                       && hilite.value.a_long < (grt ? -1L : lt ? 1L : 0L)) {
-                config_error_add("%s'%s%ld'%s", threshold_value,
-                                 op, hilite.value.a_long, is_out_of_range);
+                       && hilite.value.a_long < (grt  ? -1L
+                                                 : lt ? 1L
+                                                      : 0L)) {
+                config_error_add("%s'%s%ld'%s", threshold_value, op,
+                                 hilite.value.a_long, is_out_of_range);
                 return FALSE;
             }
         } else if (initblstats[fld].anytype == ANY_STR) {
@@ -2711,8 +2725,9 @@ parse_status_hl2(char (*s)[QBUFSZ], boolean from_configfile)
             txtval = TRUE;
         } else {
             config_error_add(has_ltgt_percentnumber(s[sidx])
-                 ? "Wrong format '%s', expected a threshold number or percent"
-                 : "Unknown behavior '%s'",
+                                 ? "Wrong format '%s', expected a threshold "
+                                   "number or percent"
+                                 : "Unknown behavior '%s'",
                              s[sidx]);
             return FALSE;
         }
@@ -2726,7 +2741,7 @@ parse_status_hl2(char (*s)[QBUFSZ], boolean from_configfile)
             hilite.rel = GE_VALUE;
         else if (le)
             hilite.rel = LE_VALUE;
-        else if (eq  || percent || numeric || changed)
+        else if (eq || percent || numeric || changed)
             hilite.rel = EQ_VALUE;
         else if (txtval)
             hilite.rel = TXT_VALUE;
@@ -2747,21 +2762,20 @@ parse_status_hl2(char (*s)[QBUFSZ], boolean from_configfile)
             } else if ((hilite.value.a_int < -1)
                        || (hilite.value.a_int == -1
                            && hilite.value.a_int != GT_VALUE)
-                       || (hilite.value.a_int == 0
-                           && hilite.rel == LT_VALUE)
+                       || (hilite.value.a_int == 0 && hilite.rel == LT_VALUE)
                        || (hilite.value.a_int == 100
                            && hilite.rel == GT_VALUE)
                        || (hilite.value.a_int == 101
                            && hilite.value.a_int != LT_VALUE)
                        || (hilite.value.a_int > 101)) {
                 config_error_add(
-                           "hilite_status: invalid percentage value '%s%d%%'",
-                                 (hilite.rel == LT_VALUE) ? "<"
-                                   : (hilite.rel == LE_VALUE) ? "<="
-                                     : (hilite.rel == GT_VALUE) ? ">"
-                                       : (hilite.rel == GE_VALUE) ? ">="
-                                         : "=",
-                                 hilite.value.a_int);
+                    "hilite_status: invalid percentage value '%s%d%%'",
+                    (hilite.rel == LT_VALUE)   ? "<"
+                    : (hilite.rel == LE_VALUE) ? "<="
+                    : (hilite.rel == GT_VALUE) ? ">"
+                    : (hilite.rel == GE_VALUE) ? ">="
+                                               : "=",
+                    hilite.value.a_int);
                 return FALSE;
             }
         }
@@ -2852,7 +2866,7 @@ parse_status_hl2(char (*s)[QBUFSZ], boolean from_configfile)
 staticfn unsigned long
 query_conditions(void)
 {
-    int i,res;
+    int i, res;
     unsigned long ret = 0UL;
     winid tmpwin;
     anything any;
@@ -2865,8 +2879,8 @@ query_conditions(void)
     for (i = 0; i < SIZE(conditions); i++) {
         any = cg.zeroany;
         any.a_ulong = conditions[i].mask;
-        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                 clr, conditions[i].text[0], MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr,
+                 conditions[i].text[0], MENU_ITEMFLAGS_NONE);
     }
 
     end_menu(tmpwin, "Choose status conditions");
@@ -2888,7 +2902,6 @@ conditionbitmask2str(unsigned long ul)
     int i;
     boolean first = TRUE;
     const char *alias = (char *) 0;
-
 
     buf[0] = '\0';
     if (!ul)
@@ -3003,7 +3016,7 @@ parse_condition(char (*s)[QBUFSZ], int sidx)
         return FALSE;
     }
     while (s[sidx][0]) {
-        int sf = 0;     /* subfield count */
+        int sf = 0; /* subfield count */
         char buf[BUFSZ], **subfields;
 
         tmp = s[sidx];
@@ -3137,7 +3150,7 @@ hlattr2attrname(int attrib, char *buf, size_t bufsz)
             Strcat(attbuf, first++ ? "+inverse" : "inverse");
 
         k = strlen(attbuf);
-        if (k < (size_t)(bufsz - 1))
+        if (k < (size_t) (bufsz - 1))
             Strcpy(buf, attbuf);
         return buf;
     }
@@ -3158,11 +3171,8 @@ static struct _status_hilite_line_str *status_hilite_str = 0;
 static int status_hilite_str_id = 0;
 
 staticfn void
-status_hilite_linestr_add(
-    int fld,
-    struct hilite_s *hl,
-    unsigned long mask,
-    const char *str)
+status_hilite_linestr_add(int fld, struct hilite_s *hl, unsigned long mask,
+                          const char *str)
 {
     struct _status_hilite_line_str *tmp, *nxt;
 
@@ -3237,8 +3247,7 @@ status_hilite_linestr_gather_conditions(void)
         unsigned int clratr;
     } cond_maps[SIZE(conditions)];
 
-    (void) memset(cond_maps, 0,
-                  SIZE(conditions) * sizeof (struct _cond_map));
+    (void) memset(cond_maps, 0, SIZE(conditions) * sizeof(struct _cond_map));
 
     for (i = 0; i < SIZE(conditions); i++) {
         int clr = NO_COLOR;
@@ -3297,15 +3306,15 @@ status_hilite_linestr_gather_conditions(void)
                 char condbuf[BUFSZ];
                 char *tmpattr;
 
-                (void) strNsubst(strcpy(clrbuf, clr2colorname(clr)),
-                                 " ", "-", 0);
+                (void) strNsubst(strcpy(clrbuf, clr2colorname(clr)), " ", "-",
+                                 0);
                 tmpattr = hlattr2attrname(atr, attrbuf, BUFSZ);
                 if (tmpattr)
                     Sprintf(eos(clrbuf), "&%s", tmpattr);
                 Snprintf(condbuf, sizeof(condbuf), "condition/%s/%s",
                          conditionbitmask2str(cond_maps[i].bm), clrbuf);
-                status_hilite_linestr_add(BL_CONDITION, 0,
-                                          cond_maps[i].bm, condbuf);
+                status_hilite_linestr_add(BL_CONDITION, 0, cond_maps[i].bm,
+                                          condbuf);
             }
         }
 }
@@ -3329,7 +3338,6 @@ status_hilite_linestr_gather(void)
     status_hilite_linestr_gather_conditions();
 }
 
-
 staticfn char *
 status_hilite2str(struct hilite_s *hl)
 {
@@ -3346,12 +3354,12 @@ status_hilite2str(struct hilite_s *hl)
 
     behavebuf[0] = '\0';
     clrbuf[0] = '\0';
-    op = (hl->rel == LT_VALUE) ? "<"
-           : (hl->rel == LE_VALUE) ? "<="
-             : (hl->rel == GT_VALUE) ? ">"
-               : (hl->rel == GE_VALUE) ? ">="
-                 : (hl->rel == EQ_VALUE) ? "="
-                   : 0;
+    op = (hl->rel == LT_VALUE)   ? "<"
+         : (hl->rel == LE_VALUE) ? "<="
+         : (hl->rel == GT_VALUE) ? ">"
+         : (hl->rel == GE_VALUE) ? ">="
+         : (hl->rel == EQ_VALUE) ? "="
+                                 : 0;
 
     switch (hl->behavior) {
     case BL_TH_VAL_PERCENTAGE:
@@ -3432,8 +3440,8 @@ status_hilite_menu_choose_field(void)
 #endif
         any = cg.zeroany;
         any.a_int = (i + 1);
-        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                 clr, initblstats[i].fldname, MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr,
+                 initblstats[i].fldname, MENU_ITEMFLAGS_NONE);
     }
 
     end_menu(tmpwin, "Select a hilite field:");
@@ -3451,7 +3459,7 @@ staticfn int
 status_hilite_menu_choose_behavior(int fld)
 {
     winid tmpwin;
-    int res = 0, beh = BL_TH_NONE-1;
+    int res = 0, beh = BL_TH_NONE - 1;
     anything any;
     menu_item *picks = (menu_item *) 0;
     char buf[BUFSZ];
@@ -3471,16 +3479,16 @@ status_hilite_menu_choose_behavior(int fld)
         any = cg.zeroany;
         any.a_int = onlybeh = BL_TH_ALWAYS_HILITE;
         Sprintf(buf, "Always highlight %s", initblstats[fld].fldname);
-        add_menu(tmpwin, &nul_glyphinfo, &any, 'a', 0, ATR_NONE,
-                 clr, buf, MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 'a', 0, ATR_NONE, clr, buf,
+                 MENU_ITEMFLAGS_NONE);
         nopts++;
     }
 
     if (fld == BL_CONDITION) {
         any = cg.zeroany;
         any.a_int = onlybeh = BL_TH_CONDITION;
-        add_menu(tmpwin, &nul_glyphinfo, &any, 'b', 0, ATR_NONE,
-                 clr, "Bitmask of conditions", MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 'b', 0, ATR_NONE, clr,
+                 "Bitmask of conditions", MENU_ITEMFLAGS_NONE);
         nopts++;
     }
 
@@ -3488,8 +3496,8 @@ status_hilite_menu_choose_behavior(int fld)
         any = cg.zeroany;
         any.a_int = onlybeh = BL_TH_UPDOWN;
         Sprintf(buf, "%s value changes", initblstats[fld].fldname);
-        add_menu(tmpwin, &nul_glyphinfo, &any, 'c', 0, ATR_NONE,
-                 clr, buf, MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 'c', 0, ATR_NONE, clr, buf,
+                 MENU_ITEMFLAGS_NONE);
         nopts++;
     }
 
@@ -3497,41 +3505,40 @@ status_hilite_menu_choose_behavior(int fld)
         && (at == ANY_INT || at == ANY_LONG)) {
         any = cg.zeroany;
         any.a_int = onlybeh = BL_TH_VAL_ABSOLUTE;
-        add_menu(tmpwin, &nul_glyphinfo, &any, 'n', 0, ATR_NONE,
-                 clr, "Number threshold", MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 'n', 0, ATR_NONE, clr,
+                 "Number threshold", MENU_ITEMFLAGS_NONE);
         nopts++;
     }
 
     if (initblstats[fld].idxmax >= 0) {
         any = cg.zeroany;
         any.a_int = onlybeh = BL_TH_VAL_PERCENTAGE;
-        add_menu(tmpwin, &nul_glyphinfo, &any, 'p', 0, ATR_NONE,
-                 clr, "Percentage threshold", MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 'p', 0, ATR_NONE, clr,
+                 "Percentage threshold", MENU_ITEMFLAGS_NONE);
         nopts++;
     }
 
     if (fld == BL_HP) {
         any = cg.zeroany;
         any.a_int = onlybeh = BL_TH_CRITICALHP;
-        Sprintf(buf,  "Highlight critically low %s",
-                initblstats[fld].fldname);
-        add_menu(tmpwin, &nul_glyphinfo, &any, 'C', 0, ATR_NONE,
-                 clr, buf, MENU_ITEMFLAGS_NONE);
+        Sprintf(buf, "Highlight critically low %s", initblstats[fld].fldname);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 'C', 0, ATR_NONE, clr, buf,
+                 MENU_ITEMFLAGS_NONE);
         nopts++;
     }
 
-    if (initblstats[fld].anytype == ANY_STR
-        || fld == BL_CAP || fld == BL_HUNGER) {
+    if (initblstats[fld].anytype == ANY_STR || fld == BL_CAP
+        || fld == BL_HUNGER) {
         any = cg.zeroany;
         any.a_int = onlybeh = BL_TH_TEXTMATCH;
         Sprintf(buf, "%s text match", initblstats[fld].fldname);
-        add_menu(tmpwin, &nul_glyphinfo, &any, 't', 0, ATR_NONE,
-                 clr, buf, MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 't', 0, ATR_NONE, clr, buf,
+                 MENU_ITEMFLAGS_NONE);
         nopts++;
     }
 
-    Sprintf(buf, "Select %s field hilite behavior:",
-            initblstats[fld].fldname);
+    Sprintf(buf,
+            "Select %s field hilite behavior:", initblstats[fld].fldname);
     end_menu(tmpwin, buf);
 
     if (nopts > 1) {
@@ -3552,10 +3559,8 @@ status_hilite_menu_choose_behavior(int fld)
 }
 
 staticfn int
-status_hilite_menu_choose_updownboth(
-    int fld,
-    const char *str,
-    boolean ltok, boolean gtok)
+status_hilite_menu_choose_updownboth(int fld, const char *str, boolean ltok,
+                                     boolean gtok)
 {
     int res, ret = NO_LTEQGT;
     winid tmpwin;
@@ -3575,16 +3580,16 @@ status_hilite_menu_choose_updownboth(
             Sprintf(buf, "Value goes down");
         any = cg.zeroany;
         any.a_int = 10 + LT_VALUE;
-        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                 clr, buf, MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr, buf,
+                 MENU_ITEMFLAGS_NONE);
 
         if (str) {
-            Sprintf(buf, "%s or %s",
-                    str, (fld == BL_AC) ? "better (lower)" : "less");
+            Sprintf(buf, "%s or %s", str,
+                    (fld == BL_AC) ? "better (lower)" : "less");
             any = cg.zeroany;
             any.a_int = 10 + LE_VALUE;
-            add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                     clr, buf, MENU_ITEMFLAGS_NONE);
+            add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr, buf,
+                     MENU_ITEMFLAGS_NONE);
         }
     }
 
@@ -3594,17 +3599,17 @@ status_hilite_menu_choose_updownboth(
         Sprintf(buf, "Value changes");
     any = cg.zeroany;
     any.a_int = 10 + EQ_VALUE;
-    add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-             clr, buf, MENU_ITEMFLAGS_NONE);
+    add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr, buf,
+             MENU_ITEMFLAGS_NONE);
 
     if (gtok) {
         if (str) {
-            Sprintf(buf, "%s or %s",
-                    str, (fld == BL_AC) ? "worse (higher)" : "more");
+            Sprintf(buf, "%s or %s", str,
+                    (fld == BL_AC) ? "worse (higher)" : "more");
             any = cg.zeroany;
             any.a_int = 10 + GE_VALUE;
-            add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                     clr, buf, MENU_ITEMFLAGS_NONE);
+            add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr, buf,
+                     MENU_ITEMFLAGS_NONE);
         }
 
         if (str)
@@ -3614,8 +3619,8 @@ status_hilite_menu_choose_updownboth(
             Sprintf(buf, "Value goes up");
         any = cg.zeroany;
         any.a_int = 10 + GT_VALUE;
-        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr,
-                 buf, MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr, buf,
+                 MENU_ITEMFLAGS_NONE);
     }
     Sprintf(buf, "Select field %s value:", initblstats[fld].fldname);
     end_menu(tmpwin, buf);
@@ -3642,7 +3647,7 @@ status_hilite_menu_add(int origfld)
     char colorqry[BUFSZ];
     char attrqry[BUFSZ];
 
- choose_field:
+choose_field:
     fld = origfld;
     if (fld == BL_FLUSH) {
         fld = status_hilite_menu_choose_field();
@@ -3657,12 +3662,12 @@ status_hilite_menu_add(int origfld)
     colorqry[0] = '\0';
     attrqry[0] = '\0';
 
-    memset((genericptr_t) &hilite, 0, sizeof (struct hilite_s));
+    memset((genericptr_t) &hilite, 0, sizeof(struct hilite_s));
     hilite.next = (struct hilite_s *) 0;
     hilite.set = FALSE; /* mark it "unset" */
     hilite.fld = fld;
 
- choose_behavior:
+choose_behavior:
     behavior = status_hilite_menu_choose_behavior(fld);
 
     if (behavior == (BL_TH_NONE - 1)) {
@@ -3675,9 +3680,8 @@ status_hilite_menu_add(int origfld)
 
     hilite.behavior = behavior;
 
- choose_value:
-    if (behavior == BL_TH_VAL_PERCENTAGE
-        || behavior == BL_TH_VAL_ABSOLUTE) {
+choose_value:
+    if (behavior == BL_TH_VAL_PERCENTAGE || behavior == BL_TH_VAL_ABSOLUTE) {
         char inbuf[BUFSZ], buf[BUFSZ];
         anything aval;
         int val, dt;
@@ -3688,8 +3692,7 @@ status_hilite_menu_add(int origfld)
         lt_gt_eq = NO_LTEQGT; /* not set up yet */
         inbuf[0] = '\0';
         Sprintf(buf, "Enter %svalue for %s threshold:",
-                percent ? "percentage " : "",
-                initblstats[fld].fldname);
+                percent ? "percentage " : "", initblstats[fld].fldname);
         getlin(buf, inbuf);
         if (inbuf[0] == '\0' || inbuf[0] == '\033')
             goto choose_behavior;
@@ -3702,8 +3705,9 @@ status_hilite_menu_add(int origfld)
            or <=50% or >=50 or =50 */
         if (*inp == '>' || *inp == '<' || *inp == '=') {
             lt_gt_eq = (*inp == '>') ? ((inp[1] == '=') ? GE_VALUE : GT_VALUE)
-                     : (*inp == '<') ? ((inp[1] == '=') ? LE_VALUE : LT_VALUE)
-                       : EQ_VALUE;
+                       : (*inp == '<')
+                           ? ((inp[1] == '=') ? LE_VALUE : LT_VALUE)
+                           : EQ_VALUE;
             *inp++ = ' ';
             numstart++;
             if (lt_gt_eq == GE_VALUE || lt_gt_eq == LE_VALUE) {
@@ -3736,12 +3740,13 @@ status_hilite_menu_add(int origfld)
             pline("Is that an invisible number?");
             goto choose_value;
         }
-        op = (lt_gt_eq == LT_VALUE) ? "<"
-               : (lt_gt_eq == LE_VALUE) ? "<="
-                 : (lt_gt_eq == GT_VALUE) ? ">"
-                   : (lt_gt_eq == GE_VALUE) ? ">="
-                     : (lt_gt_eq == EQ_VALUE) ? "="
-                       : ""; /* didn't specify lt_gt_eq with number */
+        op = (lt_gt_eq == LT_VALUE)   ? "<"
+             : (lt_gt_eq == LE_VALUE) ? "<="
+             : (lt_gt_eq == GT_VALUE) ? ">"
+             : (lt_gt_eq == GE_VALUE) ? ">="
+             : (lt_gt_eq == EQ_VALUE)
+                 ? "="
+                 : ""; /* didn't specify lt_gt_eq with number */
 
         aval = cg.zeroany;
         dt = percent ? ANY_INT : initblstats[fld].anytype;
@@ -3771,52 +3776,53 @@ status_hilite_menu_add(int origfld)
             if (!strchr(numstart, '%'))
                 Strcat(numstart, "%");
 
-        /* reject negative values except for AC and >-1; reject 0 for < */
+            /* reject negative values except for AC and >-1; reject 0 for < */
         } else if (dt == ANY_INT
-                   && (aval.a_int < ((fld == BL_AC) ? -128
+                   && (aval.a_int < ((fld == BL_AC)           ? -128
                                      : (lt_gt_eq == GT_VALUE) ? -1
-                                       : (lt_gt_eq == LT_VALUE) ? 1 : 0))) {
-            pline("%s'%s%d'%s", threshold_value,
-                  op, aval.a_int, is_out_of_range);
+                                     : (lt_gt_eq == LT_VALUE) ? 1
+                                                              : 0))) {
+            pline("%s'%s%d'%s", threshold_value, op, aval.a_int,
+                  is_out_of_range);
             goto choose_value;
         } else if (dt == ANY_LONG
-                   && (aval.a_long < ((lt_gt_eq == GT_VALUE) ? -1L
-                                      : (lt_gt_eq == LT_VALUE) ? 1L : 0L))) {
-            pline("%s'%s%ld'%s", threshold_value,
-                  op, aval.a_long, is_out_of_range);
+                   && (aval.a_long < ((lt_gt_eq == GT_VALUE)   ? -1L
+                                      : (lt_gt_eq == LT_VALUE) ? 1L
+                                                               : 0L))) {
+            pline("%s'%s%ld'%s", threshold_value, op, aval.a_long,
+                  is_out_of_range);
             goto choose_value;
         }
 
         if (lt_gt_eq == NO_LTEQGT) {
-            boolean ltok = ((dt == ANY_INT)
-                            ? (aval.a_int > 0 || fld == BL_AC)
-                            : (aval.a_long > 0L)),
+            boolean ltok = ((dt == ANY_INT) ? (aval.a_int > 0 || fld == BL_AC)
+                                            : (aval.a_long > 0L)),
                     gtok = (!percent || aval.a_long < 100);
 
-            lt_gt_eq = status_hilite_menu_choose_updownboth(fld, inbuf,
-                                                            ltok, gtok);
+            lt_gt_eq =
+                status_hilite_menu_choose_updownboth(fld, inbuf, ltok, gtok);
             if (lt_gt_eq == NO_LTEQGT)
                 goto choose_value;
         }
 
         Sprintf(colorqry, "Choose a color for when %s is %s%s%s:",
                 initblstats[fld].fldname,
-                (lt_gt_eq == LT_VALUE) ? "less than "
-                  : (lt_gt_eq == GT_VALUE) ? "more than "
-                    : "",
+                (lt_gt_eq == LT_VALUE)   ? "less than "
+                : (lt_gt_eq == GT_VALUE) ? "more than "
+                                         : "",
                 numstart,
-                (lt_gt_eq == LE_VALUE) ? " or less"
-                  : (lt_gt_eq == GE_VALUE) ? " or more"
-                    : "");
+                (lt_gt_eq == LE_VALUE)   ? " or less"
+                : (lt_gt_eq == GE_VALUE) ? " or more"
+                                         : "");
         Sprintf(attrqry, "Choose attribute for when %s is %s%s%s:",
                 initblstats[fld].fldname,
-                (lt_gt_eq == LT_VALUE) ? "less than "
-                  : (lt_gt_eq == GT_VALUE) ? "more than "
-                    : "",
+                (lt_gt_eq == LT_VALUE)   ? "less than "
+                : (lt_gt_eq == GT_VALUE) ? "more than "
+                                         : "",
                 numstart,
-                (lt_gt_eq == LE_VALUE) ? " or less"
-                  : (lt_gt_eq == GE_VALUE) ? " or more"
-                    : "");
+                (lt_gt_eq == LE_VALUE)   ? " or less"
+                : (lt_gt_eq == GE_VALUE) ? " or more"
+                                         : "");
 
         hilite.rel = lt_gt_eq;
         hilite.value = aval;
@@ -3837,16 +3843,16 @@ status_hilite_menu_add(int origfld)
                single choice, skip it altogether and just use 'changed' */
             lt_gt_eq = EQ_VALUE;
         }
-        Sprintf(colorqry, "Choose a color for when %s %s:",
-                initblstats[fld].fldname,
-                (lt_gt_eq == EQ_VALUE) ? "changes"
-                  : (lt_gt_eq == LT_VALUE) ? "decreases"
-                    : "increases");
-        Sprintf(attrqry, "Choose attribute for when %s %s:",
-                initblstats[fld].fldname,
-                (lt_gt_eq == EQ_VALUE) ? "changes"
-                  : (lt_gt_eq == LT_VALUE) ? "decreases"
-                    : "increases");
+        Sprintf(colorqry,
+                "Choose a color for when %s %s:", initblstats[fld].fldname,
+                (lt_gt_eq == EQ_VALUE)   ? "changes"
+                : (lt_gt_eq == LT_VALUE) ? "decreases"
+                                         : "increases");
+        Sprintf(attrqry,
+                "Choose attribute for when %s %s:", initblstats[fld].fldname,
+                (lt_gt_eq == EQ_VALUE)   ? "changes"
+                : (lt_gt_eq == LT_VALUE) ? "decreases"
+                                         : "increases");
         hilite.rel = lt_gt_eq;
     } else if (behavior == BL_TH_CONDITION) {
         cond = query_conditions();
@@ -3855,25 +3861,24 @@ status_hilite_menu_add(int origfld)
                 goto choose_field;
             return FALSE;
         }
-        Snprintf(colorqry, sizeof(colorqry),
-                "Choose a color for conditions %s:",
-                conditionbitmask2str(cond));
+        Snprintf(
+            colorqry, sizeof(colorqry),
+            "Choose a color for conditions %s:", conditionbitmask2str(cond));
         Snprintf(attrqry, sizeof(attrqry),
-                "Choose attribute for conditions %s:",
-                conditionbitmask2str(cond));
+                 "Choose attribute for conditions %s:",
+                 conditionbitmask2str(cond));
     } else if (behavior == BL_TH_TEXTMATCH) {
         char qry_buf[BUFSZ];
 
         Sprintf(qry_buf, "%s %s text value to match:",
-                (fld == BL_CAP
-                 || fld == BL_ALIGN
-                 || fld == BL_HUNGER
-                 || fld == BL_TITLE) ? "Choose" : "Enter",
+                (fld == BL_CAP || fld == BL_ALIGN || fld == BL_HUNGER
+                 || fld == BL_TITLE)
+                    ? "Choose"
+                    : "Enter",
                 initblstats[fld].fldname);
         if (fld == BL_CAP) {
-            int rv = query_arrayvalue(qry_buf,
-                                      enc_stat,
-                                      SLT_ENCUMBER, OVERLOADED + 1);
+            int rv = query_arrayvalue(qry_buf, enc_stat, SLT_ENCUMBER,
+                                      OVERLOADED + 1);
 
             if (rv < SLT_ENCUMBER)
                 goto choose_behavior;
@@ -3881,11 +3886,9 @@ status_hilite_menu_add(int origfld)
             hilite.rel = TXT_VALUE;
             Strcpy(hilite.textmatch, enc_stat[rv]);
         } else if (fld == BL_ALIGN) {
-            static const char *const aligntxt[] = {
-                "chaotic", "neutral", "lawful"
-            };
-            int rv = query_arrayvalue(qry_buf,
-                                      aligntxt, 0, 2 + 1);
+            static const char *const aligntxt[] = { "chaotic", "neutral",
+                                                    "lawful" };
+            int rv = query_arrayvalue(qry_buf, aligntxt, 0, 2 + 1);
 
             if (rv < 0)
                 goto choose_behavior;
@@ -3893,10 +3896,10 @@ status_hilite_menu_add(int origfld)
             hilite.rel = TXT_VALUE;
             Strcpy(hilite.textmatch, aligntxt[rv]);
         } else if (fld == BL_HUNGER) {
-            static const char *const hutxt[] = {
-                "Satiated", (char *) 0, "Hungry", "Weak",
-                "Fainting", "Fainted", "Starved"
-            };
+            static const char *const hutxt[] = { "Satiated", (char *) 0,
+                                                 "Hungry",   "Weak",
+                                                 "Fainting", "Fainted",
+                                                 "Starved" };
             int rv = query_arrayvalue(qry_buf, hutxt, SATIATED, STARVED + 1);
 
             if (rv < SATIATED)
@@ -3914,8 +3917,8 @@ status_hilite_menu_add(int origfld)
                 if (gu.urole.rank[i].f) {
                     Sprintf(fbuf, "\"%s\"", gu.urole.rank[i].f);
                     Snprintf(obuf, sizeof obuf, "%s or %s",
-                            flags.female ? fbuf : mbuf,
-                            flags.female ? mbuf : fbuf);
+                             flags.female ? fbuf : mbuf,
+                             flags.female ? mbuf : fbuf);
                 } else {
                     fbuf[0] = obuf[0] = '\0';
                 }
@@ -3969,7 +3972,7 @@ status_hilite_menu_add(int origfld)
                 initblstats[fld].fldname);
     }
 
- choose_color:
+choose_color:
     clr = query_color(colorqry, NO_COLOR);
     if (clr == -1) {
         if (behavior != BL_TH_ALWAYS_HILITE)
@@ -4011,8 +4014,8 @@ status_hilite_menu_add(int origfld)
         tmpattr = hlattr2attrname(atr, attrbuf, BUFSZ);
         if (tmpattr)
             Sprintf(eos(clrbuf), "&%s", tmpattr);
-        pline("Added hilite condition/%s/%s",
-              conditionbitmask2str(cond), clrbuf);
+        pline("Added hilite condition/%s/%s", conditionbitmask2str(cond),
+              clrbuf);
     } else {
         char *p, *q;
 
@@ -4074,13 +4077,13 @@ status_hilite_remove(int id)
                     hlprev->next = hl->next;
                 } else {
                     gb.blstats[0][fld].thresholds = hl->next;
-                    gb.blstats[1][fld].thresholds
-                        = gb.blstats[0][fld].thresholds;
+                    gb.blstats[1][fld].thresholds =
+                        gb.blstats[0][fld].thresholds;
                 }
                 if (gb.blstats[0][fld].hilite_rule == hl) {
-                    gb.blstats[0][fld].hilite_rule
-                        = gb.blstats[1][fld].hilite_rule
-                        = (struct hilite_s *) 0;
+                    gb.blstats[0][fld].hilite_rule =
+                        gb.blstats[1][fld].hilite_rule =
+                            (struct hilite_s *) 0;
                     gb.blstats[0][fld].time = gb.blstats[1][fld].time = 0L;
                 }
                 free((genericptr_t) hl);
@@ -4123,8 +4126,8 @@ status_hilite_menu_fld(int fld)
             if (hlstr->fld == fld) {
                 any = cg.zeroany;
                 any.a_int = hlstr->id;
-                add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                         clr, hlstr->str, MENU_ITEMFLAGS_NONE);
+                add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr,
+                         hlstr->str, MENU_ITEMFLAGS_NONE);
             }
             hlstr = hlstr->next;
         }
@@ -4155,8 +4158,8 @@ status_hilite_menu_fld(int fld)
     {
         any = cg.zeroany;
         any.a_int = -2;
-        add_menu(tmpwin, &nul_glyphinfo, &any, 'Z', 0, ATR_NONE,
-                 clr, "Add new hilites", MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 'Z', 0, ATR_NONE, clr,
+                 "Add new hilites", MENU_ITEMFLAGS_NONE);
     }
 
     Sprintf(buf, "Current %s hilites:", initblstats[fld].fldname);
@@ -4244,7 +4247,7 @@ status_hilite_menu(void)
     int countall;
     int clr = NO_COLOR;
 
- shlmenu_redo:
+shlmenu_redo:
     redo = FALSE;
 
     tmpwin = create_nhwindow(NHW_MENU);
@@ -4255,9 +4258,8 @@ status_hilite_menu(void)
     if (countall) {
         any = cg.zeroany;
         any.a_int = -1;
-        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                 clr, "View all hilites in config format",
-                 MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr,
+                 "View all hilites in config format", MENU_ITEMFLAGS_NONE);
 
         add_menu_str(tmpwin, "");
     }
@@ -4281,8 +4283,8 @@ status_hilite_menu(void)
         Sprintf(buf, "%-18s", initblstats[i].fldname);
         if (count)
             Sprintf(eos(buf), " (%d defined)", count);
-        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                 clr, buf, MENU_ITEMFLAGS_NONE);
+        add_menu(tmpwin, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr, buf,
+                 MENU_ITEMFLAGS_NONE);
     }
 
     end_menu(tmpwin, "Status hilites:");

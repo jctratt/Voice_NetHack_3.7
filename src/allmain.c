@@ -69,12 +69,12 @@ moveloop_preamble(boolean resuming)
         change_luck(-1);
     }
 
-    if (!resuming) { /* new game */
+    if (!resuming) {                            /* new game */
         program_state.beyond_savefile_load = 1; /* for TTY_PERM_INVENT */
         svc.context.rndencode = rnd(9000);
         set_wear((struct obj *) 0); /* for side-effects of starting gear */
         reset_justpicked(gi.invent);
-        (void) pickup(1);      /* autopickup at initial location */
+        (void) pickup(1); /* autopickup at initial location */
         /* only matters if someday a character is able to start with
            clairvoyance (wizard with cornuthaum perhaps?); without this,
            first "random" occurrence would always kick in on turn 1 */
@@ -84,8 +84,8 @@ moveloop_preamble(boolean resuming)
         u.umovement = NORMAL_SPEED;
         initrack();
     }
-    disp.botlx = TRUE; /* for STATUS_HILITES */
-    if (resuming) { /* restoring old game */
+    disp.botlx = TRUE;            /* for STATUS_HILITES */
+    if (resuming) {               /* restoring old game */
         read_engr_at(u.ux, u.uy); /* subset of pickup() */
         fix_shop_damage();
     }
@@ -213,11 +213,10 @@ moveloop_core(void)
                 /* occasionally add another monster; since this takes
                    place after movement has been allotted, the new
                    monster effectively loses its first turn */
-                if (!rn2(u.uevent.udemigod ? 25
+                if (!rn2(u.uevent.udemigod                           ? 25
                          : (depth(&u.uz) > depth(&stronghold_level)) ? 50
-                         : 70))
-                    (void) makemon((struct permonst *) 0, 0, 0,
-                                   NO_MM_FLAGS);
+                                                                     : 70))
+                    (void) makemon((struct permonst *) 0, 0, 0, NO_MM_FLAGS);
 
                 u_calc_moveamt(mvl_wtcap);
                 settrack();
@@ -269,8 +268,8 @@ moveloop_core(void)
                     /* for the moment at least, you're in tiptop shape */
                     mvl_wtcap = UNENCUMBERED;
                 } else if (!Upolyd ? (u.uhp < u.uhpmax)
-                           : (u.mh < u.mhmax
-                              || gy.youmonst.data->mlet == S_EEL)) {
+                                   : (u.mh < u.mhmax
+                                      || gy.youmonst.data->mlet == S_EEL)) {
                     /* maybe heal */
                     regen_hp(mvl_wtcap);
                 }
@@ -278,7 +277,7 @@ moveloop_core(void)
                 /* moving around while encumbered is hard work */
                 if (mvl_wtcap > MOD_ENCUMBER && u.umoved) {
                     if (!(mvl_wtcap < EXT_ENCUMBER ? svm.moves % 30
-                          : svm.moves % 10)) {
+                                                   : svm.moves % 10)) {
                         overexert_hp();
                     }
                 }
@@ -348,9 +347,10 @@ moveloop_core(void)
                         u.udg_cnt = rn1(200, 50);
                     }
                 }
-/* XXX This should be recoded to use something like regions - a list of
- * things that are active and need to be handled that is dynamically
- * maintained and not a list of special cases. */
+                /* XXX This should be recoded to use something like regions -
+                 * a list of things that are active and need to be handled
+                 * that is dynamically maintained and not a list of special
+                 * cases. */
                 /* vision will be updated as bubbles move */
                 if (Is_waterlevel(&u.uz) || Is_airlevel(&u.uz))
                     movebubbles();
@@ -431,7 +431,8 @@ moveloop_core(void)
             see_traps();
             if (u.uswallow)
                 swallowed(0);
-        } else if (Unblind_telepat || Warning || Warn_of_mon
+        } else if (Unblind_telepat || Warning
+                   || Warn_of_mon
                    /* this is needed for the case where you saw a monster
                       due to being next to it while it's in a gas cloud
                       and then you moved away; it should no longer be seen
@@ -450,6 +451,20 @@ moveloop_core(void)
         curs_on_u();
     }
 
+#ifdef VOICE_ENABLED
+    /* Announce Elbereth state transitions in real-time.
+     * This fires inside the inner loop so it works even when the hero
+     * is paralyzed, frozen, or running -- whenever Elbereth erodes or
+     * is created beneath the hero's feet during the current turn. */
+    if (gv.pending_elbereth_msg) {
+        if (gv.pending_elbereth_msg == 1)
+            handle_voice_output("You feel safer.");
+        else
+            handle_voice_output("You feel vulnerable.");
+        gv.pending_elbereth_msg = 0;
+    }
+#endif /* VOICE_ENABLED */
+
     m_everyturn_effect(&gy.youmonst);
 
     svc.context.move = 1;
@@ -467,9 +482,9 @@ moveloop_core(void)
         }
         if (!mvl_abort_lev && (*go.occupation)() == 0)
 #else
-            if ((*go.occupation)() == 0)
+        if ((*go.occupation)() == 0)
 #endif
-                go.occupation = 0;
+            go.occupation = 0;
         if (
 #if defined(MICRO) || defined(WIN32)
             mvl_abort_lev ||
@@ -519,8 +534,8 @@ moveloop_core(void)
         vision_recalc(0); /* vision! */
     /* when running in non-tport mode, this gets done through domove() */
     if ((!svc.context.run || flags.runmode == RUN_TPORT)
-        && (gm.multi && (!svc.context.travel ? !(gm.multi % 7)
-                        : !(svm.moves % 7L)))) {
+        && (gm.multi
+            && (!svc.context.travel ? !(gm.multi % 7) : !(svm.moves % 7L)))) {
         if (flags.time && svc.context.run)
             disp.botl = TRUE;
         /* [should this be flush_screen() instead?] */
@@ -546,8 +561,8 @@ maybe_do_tutorial(void)
     if (ask_do_tutorial()) {
         assign_level(&u.ucamefrom, &u.uz);
         iflags.nofollowers = TRUE;
-        schedule_goto(&sp->dlevel, UTOTYPE_NONE,
-                      "Entering the tutorial.", (char *) 0);
+        schedule_goto(&sp->dlevel, UTOTYPE_NONE, "Entering the tutorial.",
+                      (char *) 0);
         deferred_goto();
         vision_recalc(0);
         docrt();
@@ -573,9 +588,10 @@ regen_pw(int wtcap)
 {
     if (u.uen < u.uenmax
         && ((wtcap < MOD_ENCUMBER
-             && (!(svm.moves % ((MAXULEV + 8 - u.ulevel)
-                              * (Role_if(PM_WIZARD) ? 3 : 4)
-                              / 6)))) || Energy_regeneration)) {
+             && (!(svm.moves
+                   % ((MAXULEV + 8 - u.ulevel) * (Role_if(PM_WIZARD) ? 3 : 4)
+                      / 6))))
+            || Energy_regeneration)) {
         int upper = (int) (ACURR(A_WIS) + ACURR(A_INT)) / 15 + 1;
 
         u.uen += rn1(upper, 1);
@@ -600,9 +616,8 @@ regen_hp(int wtcap)
     if (Upolyd) {
         if (u.mh < 1) { /* shouldn't happen... */
             rehumanize();
-        } else if (gy.youmonst.data->mlet == S_EEL
-                   && !is_pool(u.ux, u.uy) && !Is_waterlevel(&u.uz)
-                   && !Breathless) {
+        } else if (gy.youmonst.data->mlet == S_EEL && !is_pool(u.ux, u.uy)
+                   && !Is_waterlevel(&u.uz) && !Breathless) {
             /* eel out of water loses hp, similar to monster eels;
                as hp gets lower, rate of further loss slows down */
             if (u.mh > 1 && !Regeneration && rn2(u.mh) > rn2(8)
@@ -618,14 +633,14 @@ regen_hp(int wtcap)
             reached_full = (u.mh == u.mhmax);
         }
 
-    /* !Upolyd */
+        /* !Upolyd */
     } else {
         /* [when this code was in-line within moveloop(), there was
            no !Upolyd check here, so poly'd hero recovered lost u.uhp
            once u.mh reached u.mhmax; that may have been convenient
            for the player, but it didn't make sense for gameplay...] */
         if (u.uhp < u.uhpmax && (encumbrance_ok || U_CAN_REGEN())) {
-            heal = (u.ulevel + (int)ACURR(A_CON)) > rn2(100);
+            heal = (u.ulevel + (int) ACURR(A_CON)) > rn2(100);
 
             if (U_CAN_REGEN())
                 heal += 1;
@@ -729,7 +744,7 @@ init_sound_disp_gamewindows(void)
     if (iflags.perm_invent_pending)
         check_perm_invent_again();
 #endif
- }
+}
 
 void
 newgame(void)
@@ -739,7 +754,7 @@ newgame(void)
     /* make sure welcome messages are given before noticing monsters */
     notice_mon_off();
     disp.botlx = TRUE;
-    svc.context.ident = 2;  /* id 1 is reserved for gy.youmonst */
+    svc.context.ident = 2; /* id 1 is reserved for gy.youmonst */
     svc.context.warnlevel = 1;
     svc.context.next_attrib_check = 600L; /* arbitrary first setting */
     svc.context.tribute.enabled = TRUE;   /* turn on 3.6 tributes    */
@@ -761,7 +776,7 @@ newgame(void)
                        * any artifacts */
     u_init();
 
-    l_nhcore_init();  /* create a Lua state that lasts until end of game */
+    l_nhcore_init(); /* create a Lua state that lasts until end of game */
     reset_glyphmap(gm_newgame);
 #ifndef NO_SIGNAL
     (void) signal(SIGINT, (SIG_RET_TYPE) done1);
@@ -837,9 +852,9 @@ welcome(boolean new_game) /* false => restoring an old game */
     if (new_game || u.ualignbase[A_ORIGINAL] != u.ualignbase[A_CURRENT])
         Sprintf(eos(buf), " %s", align_str(u.ualignbase[A_ORIGINAL]));
     if (!gu.urole.name.f
-        && (new_game
-            ? (gu.urole.allow & ROLE_GENDMASK) == (ROLE_MALE | ROLE_FEMALE)
-            : currentgend != flags.initgend))
+        && (new_game ? (gu.urole.allow & ROLE_GENDMASK)
+                           == (ROLE_MALE | ROLE_FEMALE)
+                     : currentgend != flags.initgend))
         Sprintf(eos(buf), " %s", genders[currentgend].adj);
     Sprintf(eos(buf), " %s %s", gu.urace.adj,
             (currentgend && gu.urole.name.f) ? gu.urole.name.f
@@ -851,8 +866,8 @@ welcome(boolean new_game) /* false => restoring an old game */
 
     if (new_game) {
         /* guarantee that 'major' event category is never empty */
-        livelog_printf(LL_ACHIEVE, "%s the%s entered the dungeon",
-                       svp.plname, buf);
+        livelog_printf(LL_ACHIEVE, "%s the%s entered the dungeon", svp.plname,
+                       buf);
     } else {
         /* if restoring in Gehennom, give same hot/smoky message as when
            first entering it */
@@ -892,7 +907,7 @@ do_positionbar(void)
             *p++ = (stway->up ? '<' : '>');
             *p++ = (char) x;
         }
-     }
+    }
 
     /* hero location */
     if (u.ux) {
@@ -966,7 +981,7 @@ argcheck(int argc, char *argv[], enum earlyarg e_arg)
     const char *dashdash = "";
 
     for (idx = 0; idx < SIZE(earlyopts); idx++) {
-        if (earlyopts[idx].e == e_arg){
+        if (earlyopts[idx].e == e_arg) {
             break;
         }
     }
@@ -994,7 +1009,7 @@ argcheck(int argc, char *argv[], enum earlyarg e_arg)
 
         if (!extended_opt)
             extended_opt = strchr(userea, '=');
-        switch(e_arg) {
+        switch (e_arg) {
         case ARG_DEBUG:
             if (extended_opt) {
                 extended_opt++;
@@ -1006,8 +1021,8 @@ argcheck(int argc, char *argv[], enum earlyarg e_arg)
 
             if (extended_opt) {
                 extended_opt++;
-                    /* Deprecated in favor of "copy" - remove no later
-                       than  next major version */
+                /* Deprecated in favor of "copy" - remove no later
+                   than  next major version */
                 if (match_optname(extended_opt, "paste", 5, FALSE)) {
                     insert_into_pastebuf = TRUE;
                 } else if (match_optname(extended_opt, "copy", 4, FALSE)) {
@@ -1057,8 +1072,8 @@ argcheck(int argc, char *argv[], enum earlyarg e_arg)
                 extended_opt++;
                 return windows_early_options(extended_opt);
             }
-        FALLTHROUGH;
-        /*FALLTHRU*/
+            FALLTHROUGH;
+            /*FALLTHRU*/
 #endif
         default:
             break;
@@ -1092,7 +1107,6 @@ debug_fields(const char *opts)
     }
     if (strlen(opts) > BUFSZ / 2)
         return;
-
 
     /* strip leading and trailing white space */
     while (isspace((uchar) *opts))
@@ -1209,7 +1223,6 @@ static struct enum_dump arti_enum_dump[] = {
 
 #undef DUMP_ENUMS
 
-
 #ifndef NODUMPENUMS
 
 staticfn void
@@ -1229,29 +1242,28 @@ dump_enums(void)
         NUM_ENUM_DUMPS
     };
 
-#define dump_om(om) { om, #om }
+#define dump_om(om) \
+    {               \
+        om, #om     \
+    }
     static const struct enum_dump omdump[] = {
-        dump_om(LAST_GENERIC),
-        dump_om(OBJCLASS_HACK),
-        dump_om(FIRST_OBJECT),
-        dump_om(FIRST_AMULET),
-        dump_om(LAST_AMULET),
-        dump_om(FIRST_SPELL),
-        dump_om(LAST_SPELL),
-        dump_om(MAXSPELL),
-        dump_om(FIRST_REAL_GEM),
-        dump_om(LAST_REAL_GEM),
-        dump_om(FIRST_GLASS_GEM),
-        dump_om(LAST_GLASS_GEM),
-        dump_om(NUM_REAL_GEMS),
-        dump_om(NUM_GLASS_GEMS),
+        dump_om(LAST_GENERIC),    dump_om(OBJCLASS_HACK),
+        dump_om(FIRST_OBJECT),    dump_om(FIRST_AMULET),
+        dump_om(LAST_AMULET),     dump_om(FIRST_SPELL),
+        dump_om(LAST_SPELL),      dump_om(MAXSPELL),
+        dump_om(FIRST_REAL_GEM),  dump_om(LAST_REAL_GEM),
+        dump_om(FIRST_GLASS_GEM), dump_om(LAST_GLASS_GEM),
+        dump_om(NUM_REAL_GEMS),   dump_om(NUM_GLASS_GEMS),
         dump_om(MAX_GLYPH),
     };
 #undef dump_om
 
     static const struct enum_dump *const ed[NUM_ENUM_DUMPS] = {
-        monsdump, objdump, omdump,
-        defsym_cmap_dump, defsym_mon_syms_dump,
+        monsdump,
+        objdump,
+        omdump,
+        defsym_cmap_dump,
+        defsym_mon_syms_dump,
         defsym_mon_defchars_dump,
         objclass_defchars_dump,
         objclass_classes_dump,
@@ -1263,7 +1275,7 @@ dump_enums(void)
         const char *const title;
         const char *const pfx;
         int unprefixed_count;
-        int dumpflgs;  /* 0 = dump numerically only, 1 = add 'char' comment */
+        int dumpflgs; /* 0 = dump numerically only, 1 = add 'char' comment */
         int szd;
     } edmp[NUM_ENUM_DUMPS] = {
         { "monnums", "PM_", UNPREFIXED_COUNT, 0, SIZE(monsdump) },
@@ -1282,25 +1294,24 @@ dump_enums(void)
     int i, j, nmwidth;
     char comment[BUFSZ];
 
-    for (i = 0; i < NUM_ENUM_DUMPS; ++ i) {
+    for (i = 0; i < NUM_ENUM_DUMPS; ++i) {
         raw_printf("enum %s = {", edmp[i].title);
         for (j = 0; j < edmp[i].szd; ++j) {
             nmprefix = (j >= edmp[i].szd - edmp[i].unprefixed_count)
-                           ? "" : edmp[i].pfx; /* "" or "PM_" */
+                           ? ""
+                           : edmp[i].pfx;          /* "" or "PM_" */
             nmwidth = 27 - (int) strlen(nmprefix); /* 27 or 24 */
             if (edmp[i].dumpflgs > 0) {
-                Snprintf(comment, sizeof comment,
-                         "    /* '%c' */",
+                Snprintf(comment, sizeof comment, "    /* '%c' */",
                          (ed[i][j].val >= 32 && ed[i][j].val <= 126)
-                         ? ed[i][j].val : ' ');
+                             ? ed[i][j].val
+                             : ' ');
             } else {
                 comment[0] = '\0';
             }
-            raw_printf("    %s%*s = %3d,%s",
-                       nmprefix, -nmwidth,
-                       ed[i][j].nm, ed[i][j].val,
-                       comment);
-       }
+            raw_printf("    %s%*s = %3d,%s", nmprefix, -nmwidth, ed[i][j].nm,
+                       ed[i][j].val, comment);
+        }
         raw_print("};");
         raw_print("");
     }

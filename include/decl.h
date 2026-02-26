@@ -10,7 +10,7 @@
 extern const char *c_obj_colors[];
 
 /* lua callback queue names */
-extern const char * const nhcb_name[];
+extern const char *const nhcb_name[];
 extern int nhcb_counts[];
 
 extern NEARDATA const struct c_color_names c_color_names;
@@ -106,9 +106,9 @@ extern NEARDATA winid WIN_STATUS;
 extern NEARDATA winid WIN_MAP, WIN_INVEN;
 
 #ifndef TCAP_H
-extern struct tc_gbl_data {   /* also declared in tcap.h */
-    char *tc_AS, *tc_AE; /* graphics start and end (tty font swapping) */
-    int tc_LI, tc_CO;    /* lines and columns */
+extern struct tc_gbl_data { /* also declared in tcap.h */
+    char *tc_AS, *tc_AE;    /* graphics start and end (tty font swapping) */
+    int tc_LI, tc_CO;       /* lines and columns */
 } tc_gbl_data;
 #define AS gt.tc_gbl_data.tc_AS
 #define AE gt.tc_gbl_data.tc_AE
@@ -121,9 +121,9 @@ extern const char *ARGV0;
 #endif
 
 struct display_hints {
-    boolean botl;            /* partially redo status line */
-    boolean botlx;           /* print an entirely new bottom line */
-    boolean time_botl;       /* context.botl for 'time' (moves) only */
+    boolean botl;      /* partially redo status line */
+    boolean botlx;     /* print an entirely new bottom line */
+    boolean time_botl; /* context.botl for 'time' (moves) only */
 };
 extern struct display_hints disp;
 
@@ -164,7 +164,7 @@ struct instance_globals_a {
 #endif
 
     /* pickup.c */
-    int A_first_hint; /* menustyle:Full plus 'A' response + !paranoid:A */
+    int A_first_hint;  /* menustyle:Full plus 'A' response + !paranoid:A */
     int A_second_hint; /* menustyle:Full plus 'A' response + paranoid:A */
     boolean abort_looting;
 
@@ -184,7 +184,6 @@ struct instance_globals_a {
 };
 
 struct instance_globals_b {
-
     /* botl.c */
     struct istat_s blstats[2][MAXBLSTATS];
     boolean blinit;
@@ -193,7 +192,7 @@ struct instance_globals_b {
 #endif
 
     /* decl.c */
-    coord bhitpos; /* place where throw or zap hits or stops */
+    coord bhitpos;        /* place where throw or zap hits or stops */
     struct obj *billobjs; /* objects not yet paid for */
 
     /* files.c */
@@ -221,7 +220,6 @@ struct instance_globals_b {
 };
 
 struct instance_globals_c {
-
     struct _cmd_queue *command_queue[NUM_CQS];
 
     /* botl.c */
@@ -242,7 +240,7 @@ struct instance_globals_c {
     int cmd_key; /* parse() / rhack() */
     cmdcount_nht command_count;
     /* some objects need special handling during destruction or placement */
-    struct obj *current_wand;  /* wand currently zapped/applied */
+    struct obj *current_wand; /* wand currently zapped/applied */
 #ifdef DEF_PAGER
     const char *catmore; /* external pager; from getenv() or DEF_PAGER */
 #endif
@@ -251,15 +249,15 @@ struct instance_globals_c {
     char catname[PL_PSIZ];
 
     /* end.c */
-    char *crash_email;  // email for crash reports
-    char *crash_name;   // human name for crash reports
-    int crash_urlmax;   // maximum length for the url of a crash report
+    char *crash_email; // email for crash reports
+    char *crash_name;  // human name for crash reports
+    int crash_urlmax;  // maximum length for the url of a crash report
 
     /* symbols.c */
     int currentgraphics;
 
     /* files.c */
-    char *cmdline_rcfile;  /* set in unixmain.c, used in options.c */
+    char *cmdline_rcfile; /* set in unixmain.c, used in options.c */
     char *config_section_chosen;
     char *config_section_current;
     boolean chosen_symset_start;
@@ -273,7 +271,7 @@ struct instance_globals_c {
     int core_invent_state;
 
     /* options.c */
-    char *cmdline_windowsys; /* set in unixmain.c */
+    char *cmdline_windowsys;              /* set in unixmain.c */
     struct menucoloring *color_colorings; /* alternate set of menu colors */
 
     /* pickup.c */
@@ -300,22 +298,21 @@ struct instance_globals_c {
 };
 
 struct instance_globals_d {
-
     /* decl.c */
     int doorindex;
     long done_money;
     long domove_attempting;
     long domove_succeeded;
-#define DOMOVE_WALK         0x00000001
-#define DOMOVE_RUSH         0x00000002
+#define DOMOVE_WALK 0x00000001
+#define DOMOVE_RUSH 0x00000002
     boolean defer_see_monsters;
 
     /* dig.c */
     boolean did_dig_msg;
 
     /* do.c */
-    char *dfr_pre_msg;  /* pline() before level change */
-    char *dfr_post_msg; /* pline() after level change */
+    char *dfr_pre_msg;    /* pline() before level change */
+    char *dfr_post_msg;   /* pline() after level change */
     int did_nothing_flag; /* to augment the no-rest-next-to-monster message */
 
     /* dog.c */
@@ -345,7 +342,6 @@ struct instance_globals_d {
 };
 
 struct instance_globals_e {
-
     /* cmd.c */
     winid en_win;
     boolean en_via_menu;
@@ -358,14 +354,13 @@ struct instance_globals_e {
     struct bubble *ebubbles;
 
     /* new stuff */
-    int early_raw_messages;   /* if raw_prints occurred early prior
-                                 to gb.beyond_savefile_load */
+    int early_raw_messages; /* if raw_prints occurred early prior
+                               to gb.beyond_savefile_load */
 
     boolean havestate;
 };
 
 struct instance_globals_f {
-
     /* decl.c */
     struct trap *ftrap;
     char *fqn_prefix[PREFIX_COUNT];
@@ -389,7 +384,6 @@ struct instance_globals_f {
 };
 
 struct instance_globals_g {
-
     /* display.c */
     gbuf_entry gbuf[ROWNO][COLNO];
     coordxy gbuf_start[ROWNO];
@@ -401,9 +395,9 @@ struct instance_globals_g {
     int gloc_filter_floodfill_match_glyph;
 
     /* dog.c */
-    xint16 gtyp;  /* type of dog's current goal */
-    coordxy gx; /* x position of dog's current goal */
-    coordxy gy; /* y position of dog's current goal */
+    xint16 gtyp; /* type of dog's current goal */
+    coordxy gx;  /* x position of dog's current goal */
+    coordxy gy;  /* y position of dog's current goal */
 
     /* dokick.c */
     const char *gate_str;
@@ -436,12 +430,11 @@ struct instance_globals_g {
 };
 
 struct instance_globals_h {
-
     /* decl.c */
     const char *hname; /* name of the game (argv[0] of main) */
 #if defined(MICRO) || defined(WIN32)
     char hackdir[PATHLEN]; /* where rumors, help, record are */
-#endif /* MICRO || WIN32 */
+#endif                     /* MICRO || WIN32 */
     long hero_seq; /* 'moves*8 + n' where n is updated each hero move during
                     * the current turn */
 
@@ -456,7 +449,6 @@ struct instance_globals_h {
 };
 
 struct instance_globals_i {
-
     /* decl.c */
     int in_doagain;
     boolean in_mklev;
@@ -489,7 +481,6 @@ struct instance_globals_i {
 };
 
 struct instance_globals_j {
-
     /* apply.c */
     int jumping_is_magic; /* current jump result of magic */
 
@@ -497,11 +488,10 @@ struct instance_globals_j {
 };
 
 struct instance_globals_k {
-
     coord kickedloc; /* location hero just kicked */
 
     /* decl.c */
-    struct obj *kickedobj;     /* object in flight due to kicking */
+    struct obj *kickedobj; /* object in flight due to kicking */
 
     /* read.c */
     boolean known;
@@ -510,7 +500,6 @@ struct instance_globals_k {
 };
 
 struct instance_globals_l {
-
     /* cmd.c */
     cmdcount_nht last_command_count;
 
@@ -520,14 +509,14 @@ struct instance_globals_l {
 #endif
 #ifdef MICRO
     char levels[PATHLEN]; /* where levels are */
-#endif /* MICRO */
+#endif                    /* MICRO */
 
     /* files.c */
     int lockptr;
     char lock[LOCKNAMESIZE];
 
     /* invent.c */
-    int lastinvnr;  /* 0 ... 51 (never saved&restored) */
+    int lastinvnr; /* 0 ... 51 (never saved&restored) */
 
     /* light.c */
     light_source *light_base;
@@ -575,7 +564,6 @@ struct instance_globals_l {
 };
 
 struct instance_globals_m {
-
     /* apply.c */
     int mkot_trap_warn_count;
 
@@ -587,7 +575,8 @@ struct instance_globals_m {
     const char *multi_reason;
     char multireasonbuf[QBUFSZ]; /* note: smaller than usual [BUFSZ] */
     /* for xname handling of multiple shot missile volleys:
-       number of shots, index of current one, validity check, shoot vs throw */
+       number of shots, index of current one, validity check, shoot vs throw
+     */
     struct multishot m_shot;
     boolean mrg_to_wielded; /* weapon picked is merged with wielded one */
     struct menucoloring *menu_colorings;
@@ -616,8 +605,8 @@ struct instance_globals_m {
     boolean mkcorpstat_norevive; /* for trolls */
 
     /* mthrowu.c */
-    int mesg_given; /* for m_throw()/thitu() 'miss' message */
-    struct monst *mtarget;  /* monster being shot by another monster */
+    int mesg_given;        /* for m_throw()/thitu() 'miss' message */
+    struct monst *mtarget; /* monster being shot by another monster */
     struct monst *marcher; /* monster that is shooting */
 
     /* muse.c */
@@ -641,9 +630,8 @@ struct instance_globals_m {
 };
 
 struct instance_globals_n {
-
     /* botl.c */
-    int now_or_before_idx;   /* 0..1 for array[2][] first index */
+    int now_or_before_idx; /* 0..1 for array[2][] first index */
 
     /* decl.c */
     const char *nomovemsg;
@@ -690,7 +678,6 @@ struct instance_globals_n {
 };
 
 struct instance_globals_o {
-
     struct obj *objs_deleted;
 
     /* dbridge.c */
@@ -699,12 +686,12 @@ struct instance_globals_o {
     /* decl.c */
     int (*occupation)(void);
     int occtime;
-    int otg_temp; /* used by object_to_glyph() [otg] */
+    int otg_temp;         /* used by object_to_glyph() [otg] */
     struct obj *otg_otmp; /* used by obj_is_piletop() */
-    const char *occtxt; /* defined when occupation != NULL */
+    const char *occtxt;   /* defined when occupation != NULL */
 
     /* symbols.c */
-    nhsym ov_primary_syms[SYM_MAX];   /* loaded primary symbols          */
+    nhsym ov_primary_syms[SYM_MAX]; /* loaded primary symbols          */
     nhsym ov_rogue_syms[SYM_MAX];   /* loaded rogue symbols           */
 
     /* invent.c */
@@ -748,22 +735,21 @@ struct instance_globals_o {
 };
 
 struct instance_globals_p {
-
     /* apply.c */
     int polearm_range_min;
     int polearm_range_max;
 
     /* decl.c */
     int plnamelen; /* length of plname[] if that came from getlogin() */
-    char pl_race; /* character's race */
+    char pl_race;  /* character's race */
     struct plinemsg_type *plinemsg_types;
 
     /* dog.c */
-    int petname_used; /* user preferred pet name has been used */
+    int petname_used;   /* user preferred pet name has been used */
     char preferred_pet; /* '\0', 'c', 'd', 'n' (none) */
 
     /* symbols.c */
-    nhsym primary_syms[SYM_MAX];   /* loaded primary symbols          */
+    nhsym primary_syms[SYM_MAX]; /* loaded primary symbols          */
 
     /* invent.c */
     int perm_invent_toggling_direction;
@@ -791,21 +777,19 @@ struct instance_globals_p {
     struct obj *propellor;
 
     /* zap.c */
-    int  poly_zapped;
+    int poly_zapped;
 
     /* new stuff */
     boolean havestate;
 };
 
 struct instance_globals_q {
-
     boolean havestate;
 };
 
 struct instance_globals_r {
-
     /* symbols.c */
-    nhsym rogue_syms[SYM_MAX];   /* loaded rogue symbols           */
+    nhsym rogue_syms[SYM_MAX]; /* loaded rogue symbols           */
 
     /* extralev.c */
     struct rogueroom r[3][3];
@@ -831,7 +815,6 @@ struct instance_globals_r {
 };
 
 struct instance_globals_s {
-
     /* artifact.c */
     int spec_dbon_applies; /* coordinate effects from spec_dbon() with
                               messages in artifact_hit() */
@@ -848,12 +831,12 @@ struct instance_globals_s {
     /* symbols.c */
     struct symsetentry symset[NUM_GRAPHICS];
     /* adds UNICODESET */
-    struct symset_customization
-        sym_customizations[NUM_GRAPHICS + 1][custom_count];
+    struct symset_customization sym_customizations[NUM_GRAPHICS + 1]
+                                                  [custom_count];
     nhsym showsyms[SYM_MAX]; /* symbols to be displayed */
 
     /* files.c */
-    int symset_count;             /* for pick-list building only */
+    int symset_count; /* for pick-list building only */
     int symset_which_set;
     /* SAVESIZE, BONESSIZE, LOCKNAMESIZE are defined in "fnamesiz.h" */
     char SAVEF[SAVESIZE]; /* relative path of save file from playground */
@@ -871,9 +854,9 @@ struct instance_globals_s {
     boolean somebody_can_move;
 
     /* options.c */
-    struct symsetentry *symset_list; /* files.c will populate this with
-                                      * list of available sets */
-    boolean save_menucolors; /* copy of iflags.use_menu_colors */
+    struct symsetentry *symset_list;     /* files.c will populate this with
+                                          * list of available sets */
+    boolean save_menucolors;             /* copy of iflags.use_menu_colors */
     struct menucoloring *save_colorings; /* copy of gm.menu_colorings */
     boolean simple_options_help;
 
@@ -883,7 +866,7 @@ struct instance_globals_s {
 
     /* pline.c */
 #ifdef DUMPLOG_CORE
-    unsigned saved_pline_index;  /* slot in saved_plines[] to use next */
+    unsigned saved_pline_index; /* slot in saved_plines[] to use next */
     char *saved_plines[DUMPLOG_MSG_COUNT];
 #endif
 
@@ -912,16 +895,16 @@ struct instance_globals_s {
 };
 
 struct instance_globals_t {
-
     /* apply.c */
     struct trapinfo trapinfo;
 
     /* decl.c */
-    schar tbx;  /* mthrowu: target x */
-    schar tby;  /* mthrowu: target y */
+    schar tbx; /* mthrowu: target x */
+    schar tby; /* mthrowu: target y */
     char toplines[TBUFSZ];
-    struct obj *thrownobj;     /* object in flight due to throwing */
-    /* Windowing stuff that's really tty oriented, but present for all ports */
+    struct obj *thrownobj; /* object in flight due to throwing */
+    /* Windowing stuff that's really tty oriented, but present for all ports
+     */
     struct tc_gbl_data tc_gbl_data; /* AS,AE, LI,CO */
 
     /* hack.c */
@@ -962,7 +945,6 @@ struct instance_globals_t {
 };
 
 struct instance_globals_u {
-
     /* botl.c */
     boolean update_all;
 
@@ -981,7 +963,6 @@ struct instance_globals_u {
 };
 
 struct instance_globals_v {
-
     /* botl.c */
     boolean valset[MAXBLSTATS];
 
@@ -1005,10 +986,15 @@ struct instance_globals_v {
     char valid_menu_classes[MAXOCLASSES + 1 + 4 + 1];
 
     /* vision.c */
-    seenV **viz_array;   /* used in cansee() and couldsee() macros */
-    coordxy *viz_rmin;   /* min could see indices */
-    coordxy *viz_rmax;   /* max could see indices */
+    seenV **viz_array; /* used in cansee() and couldsee() macros */
+    coordxy *viz_rmin; /* min could see indices */
+    coordxy *viz_rmax; /* max could see indices */
     boolean vision_full_recalc;
+
+    /* botl.c - Elbereth status tracking for voice announcements.
+     * These are transient (re-derived each turn); no save/restore needed. */
+    boolean last_elbereth_state; /* was Elbereth underfoot last bot() call? */
+    int pending_elbereth_msg;    /* 0=none, 1="safer", 2="vulnerable" */
 
     /* new stuff */
     struct sound_voice voice;
@@ -1017,7 +1003,6 @@ struct instance_globals_v {
 };
 
 struct instance_globals_w {
-
     /* decl.c */
     int warn_obj_cnt; /* count of monsters meeting criteria */
     long wailmsg;
@@ -1038,14 +1023,13 @@ struct instance_globals_w {
     struct trap *wportal;
 
     /* new */
-    struct win_settings wsettings;      /* wintype.h */
-    long were_changes;                  /* were.c, allmain.c */
+    struct win_settings wsettings; /* wintype.h */
+    long were_changes;             /* were.c, allmain.c */
 
     boolean havestate;
 };
 
 struct instance_globals_x {
-
     /* decl.c */
     int x_maze_max;
 
@@ -1065,7 +1049,6 @@ struct instance_globals_x {
 };
 
 struct instance_globals_y {
-
     /* decl.c */
     int y_maze_max;
     struct monst youmonst;
@@ -1082,7 +1065,6 @@ struct instance_globals_y {
 };
 
 struct instance_globals_z {
-
     /* mon.c */
     boolean zombify;
 
@@ -1117,7 +1099,7 @@ struct instance_globals_saved_d {
     struct dgn_topology dungeon_topology;
     /* decl.c */
     dest_area dndest;
-    coord *doors; /* array of door locations */
+    coord *doors;    /* array of door locations */
     int doors_alloc; /* doors-array allocated size */
     /* o_init.c */
     short disco[NUM_OBJECTS];
@@ -1146,7 +1128,7 @@ struct instance_globals_saved_k {
 struct instance_globals_saved_l {
     /* decl.c */
     schar lastseentyp[COLNO][ROWNO]; /* last seen/touched dungeon typ */
-    dlevel_t level; /* level map */
+    dlevel_t level;                  /* level map */
     struct linfo level_info[MAXLINFO];
 };
 
@@ -1265,10 +1247,10 @@ extern struct instance_globals_saved_y svy;
 extern struct sinfo program_state; /* flags describing game's current state */
 
 struct const_globals {
-    const struct obj zeroobj;      /* used to zero out a struct obj */
-    const struct monst zeromonst;  /* used to zero out a struct monst */
-    const anything zeroany;        /* used to zero out union any */
-    const NhRect zeroNhRect;       /* used to zero out NhRect */
+    const struct obj zeroobj;     /* used to zero out a struct obj */
+    const struct monst zeromonst; /* used to zero out a struct monst */
+    const anything zeroany;       /* used to zero out union any */
+    const NhRect zeroNhRect;      /* used to zero out NhRect */
 };
 
 extern const struct const_globals cg;
