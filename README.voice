@@ -38,5 +38,21 @@ VOICE_FORCE=^You hear a%b+slow%b+chugging=>chug chug chug.
 - `VOICE_EXCEPTION`: A PCRE2 regex. If the game message matches this regex, the voice engine will silently skip speaking it.
 - `VOICE_FORCE`: A PCRE2 regex mapping. Use `=>` to separate the regex from the spoken word. If a game message matches the regex, the voice engine will only say the string provided on the right side of the `=>`.
 
+## PR: Elbereth Status & Real-time Voice Notifications
+
+This update introduces a dedicated status line condition for Elbereth engravings and a real-time voice announcement system that triggers as soon as the hero's "safer" state changes.
+
+### Elbereth Status Line
+When the hero is standing on a valid Elbereth engraving, the status bar now displays `Elbereth` (or `Elb` / `El` depending on width). This is implemented via the 3.7 condition mask system (`BL_MASK_ELBERETH`). It can be toggled via the `elbereth` condition option.
+
+### Real-time Voice Trigger
+Unlike standard messages that wait for player input, Elbereth status transitions are announced immediately:
+- **"You feel safer."**: Spoken the moment you step onto or create a valid Elbereth engraving.
+- **"You feel vulnerable."**: Spoken the moment the engraving erodes or you leave the tile.
+
+The trigger is integrated into the inner `moveloop_core` loop (`src/allmain.c`). This ensures that if you are **frozen, paralyzed, or running**, and the engraving erodes mid-turn (e.g., due to a monster attack or accidental walk-over), the voice engine will notify you immediately of your vulnerability before the turn cycle ends.
+
 ## Architecture Details
 The voice engine parses messages inside `src/pline.c` and processes regex validations against them. Spoken audio is launched synchronously via `system()`. This blocks NetHack's main loop and forces gameplay to pause while the narrator speaks, which aids accessibility by ensuring you don't accidentally perform actions before hearing what has happened. The keyboard buffer (typeahead) is natively flushed on all platforms immediately after the narrator finishes, silently discarding any keystrokes you made during the speech. No persistent background daemon is required.
+
+Status-based voice events (like Elbereth) use a transient flag in `instance_globals_v` (`gv`) which is processed immediately after the status bar update (`bot()`) inside the main execution loop.
