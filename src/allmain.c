@@ -451,19 +451,21 @@ moveloop_core(void)
         curs_on_u();
     }
 
-#ifdef VOICE_ENABLED
     /* Announce Elbereth state transitions in real-time.
      * This fires inside the inner loop so it works even when the hero
      * is paralyzed, frozen, or running -- whenever Elbereth erodes or
      * is created beneath the hero's feet during the current turn. */
-    if (gv.pending_elbereth_msg) {
-        if (gv.pending_elbereth_msg == 1)
-            handle_voice_output("You feel safer.");
+    boolean on_elbereth = (sengr_at("Elbereth", u.ux, u.uy, TRUE) != 0);
+    if (on_elbereth != gv.last_elbereth_state) {
+        if (on_elbereth)
+            pline("You feel safer.");
         else
-            handle_voice_output("You feel vulnerable.");
-        gv.pending_elbereth_msg = 0;
+            pline("You feel vulnerable.");
+        gv.last_elbereth_state = on_elbereth;
+        /* Force a status update so the bar reflects the new state visually
+         * without delay */
+        disp.botl = TRUE;
     }
-#endif /* VOICE_ENABLED */
 
     m_everyturn_effect(&gy.youmonst);
 

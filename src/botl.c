@@ -1007,16 +1007,10 @@ bot_via_windowport(void)
     test_if_enabled(bl_slippery) = (Glib) ? TRUE : FALSE;
     test_if_enabled(bl_woundedl) = (Wounded_legs) ? TRUE : FALSE;
 
-    /* Elbereth: detect transition for real-time voice notification.
-     * sengr_at() uses case-insensitive matching and ignores headstones. */
+    /* Elbereth condition test for the statusbar */
     if (condtests[bl_elbereth].enabled) {
-        boolean on_elbereth = (sengr_at("Elbereth", u.ux, u.uy, TRUE) != 0);
-        condtests[bl_elbereth].test = on_elbereth;
-        if (on_elbereth != gv.last_elbereth_state) {
-            /* state changed -- queue a voice announcement */
-            gv.pending_elbereth_msg = on_elbereth ? 1 : 2;
-            gv.last_elbereth_state = on_elbereth;
-        }
+        condtests[bl_elbereth].test =
+            (sengr_at("Elbereth", u.ux, u.uy, TRUE) != 0);
     }
 
     if (gm.multi < 0) {
