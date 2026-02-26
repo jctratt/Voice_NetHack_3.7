@@ -803,9 +803,9 @@ static int optfn_##a(int, int, boolean, char *, char *);
            (char *)0)
     NHOPTC(vary_msgcount, Advanced, 20, opt_in, set_gameview,
                 No, Yes, No, No, NoAlias, "show more old messages at a time")
-    NHOPTB(verbose, Advanced, 0, opt_out, set_in_game,
+    NHOPTB(verbose, Behavior, 0, opt_out, set_in_game,
            On, Yes, No, No, NoAlias, &flags.verbose, Term_False,
-           (char *)0)
+           "print more commentary")
 #ifdef VOICE_ENABLED
     NHOPTB(voice_enabled, Advanced, 0, opt_out, set_in_game,
            Off, Yes, No, No, NoAlias, &flags.voice_enabled, Term_False,

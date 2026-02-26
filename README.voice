@@ -56,3 +56,16 @@ The trigger is integrated into the inner `moveloop_core` loop (`src/allmain.c`).
 The voice engine parses messages inside `src/pline.c` and processes regex validations against them. Spoken audio is launched synchronously via `system()`. This blocks NetHack's main loop and forces gameplay to pause while the narrator speaks, which aids accessibility by ensuring you don't accidentally perform actions before hearing what has happened. The keyboard buffer (typeahead) is natively flushed on all platforms immediately after the narrator finishes, silently discarding any keystrokes you made during the speech. No persistent background daemon is required.
 
 Status-based engine notifications (like Elbereth) are evaluated directly inside the main execution loop, yielding a `pline()` message which properly interrupts the hero's running/multi-turn actions. The voice engine intercepts this printed message natively, ensuring real-time accessibility without display lag.
+
+## Options Management
+
+To improve accessibility and avoid configuration conflicts, several options-related changes have been made:
+
+### Command Refactoring
+- **`#optionsbasic`**: The simple options menu (formerly `#options`) has been renamed to avoid prefix-matching conflicts.
+- **`#optionsfull`**: The full configuration menu. 
+  - To access either, type `#options` and press Enter. NetHack will now provide a menu to choose between the **Basic** and **Full** versions, rather than defaulting to the basic one.
+
+### Verbose Feedback
+- **`OPTIONS=verbose`**: This option has been moved to the **Behavior** category and given a formal description. This makes it visible and toggleable within the simple `#optionsbasic` menu (bound to the `O` key).
+- **Functionality**: When `verbose` is enabled, the game will provide visual (and auditory via voice) feedback for Elbereth transitions ("safer"/"vulnerable") and failures ("Your hands were too shaky"). With `verbose` disabled, only the status bar indicator updates.

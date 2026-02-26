@@ -1149,8 +1149,9 @@ doengrave(void)
                                         (excludes ' ' and DEL) */
     }
 #ifdef VOICE_ENABLED
-    if (strstri(ebuf_copy, "Elbereth") && !strstri(de->ebuf, "Elbereth")) {
-        handle_voice_output("Your hands were too shaky.");
+    if (flags.verbose && strstri(ebuf_copy, "Elbereth")
+        && !strstri(de->ebuf, "Elbereth")) {
+        pline("Your hands were too shaky.");
     }
 #endif
 

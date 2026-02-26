@@ -92,7 +92,7 @@ extern int dowield(void);            /**/
 extern int dowieldquiver(void);      /**/
 extern int dozap(void);              /**/
 extern int doorganize(void);         /**/
-#endif /* DUMB */
+#endif                               /* DUMB */
 
 staticfn int dosuspend_core(void);
 staticfn int dosh_core(void);
@@ -502,8 +502,7 @@ doextcmd(void)
             return ECMD_OK;
         if (iflags.menu_requested && !accept_menu_prefix(&extcmdlist[idx])) {
             pline("'%s' prefix has no effect for the %s command.",
-                  visctrl(cmd_from_func(do_reqmenu)),
-                  extcmdlist[idx].ef_txt);
+                  visctrl(cmd_from_func(do_reqmenu)), extcmdlist[idx].ef_txt);
             iflags.menu_requested = FALSE;
         }
         /* tell rhack() what command is actually executing */
@@ -567,7 +566,7 @@ doextlist(void)
     int menumode = 0, menushown[2], onelist = 0;
     boolean redisplay = TRUE, search = FALSE;
     static const char *const headings[] = { "Extended commands",
-                                      "Debugging Extended Commands" };
+                                            "Debugging Extended Commands" };
     int clr = NO_COLOR;
 
     searchbuf[0] = '\0';
@@ -593,9 +592,8 @@ doextlist(void)
                actual list of extended commands shown via separator lines;
                having ':' as an explicit selector overrides the default
                menu behavior for it; we retain 's' as a group accelerator */
-            add_menu(menuwin, &nul_glyphinfo, &any, ':', 's', ATR_NONE,
-                     clr, "Search extended commands",
-                     MENU_ITEMFLAGS_NONE);
+            add_menu(menuwin, &nul_glyphinfo, &any, ':', 's', ATR_NONE, clr,
+                     "Search extended commands", MENU_ITEMFLAGS_NONE);
         } else {
             Strcpy(buf, "Switch back from search");
             if (strlen(buf) + strlen(searchbuf) + strlen(" (\"\")") < QBUFSZ)
@@ -606,14 +604,16 @@ doextlist(void)
                also want to hide it from general menu use) because it won't
                work for interfaces which support ':' to search; use as a
                general menu command takes precedence over group accelerator */
-            add_menu(menuwin, &nul_glyphinfo, &any, 's', ':', ATR_NONE,
-                     clr, buf, MENU_ITEMFLAGS_NONE);
+            add_menu(menuwin, &nul_glyphinfo, &any, 's', ':', ATR_NONE, clr,
+                     buf, MENU_ITEMFLAGS_NONE);
         }
         if (wizard) {
             any.a_int = 4;
             add_menu(menuwin, &nul_glyphinfo, &any, 'z', 0, ATR_NONE, clr,
-          onelist ? "Switch to showing debugging commands in separate section"
-       : "Switch to showing all alphabetically, including debugging commands",
+                     onelist ? "Switch to showing debugging commands in "
+                               "separate section"
+                             : "Switch to showing all alphabetically, "
+                               "including debugging commands",
                      MENU_ITEMFLAGS_NONE);
         }
         add_menu_str(menuwin, "");
@@ -690,7 +690,7 @@ doextlist(void)
         if (n > 0) {
             switch (selected[0].item.a_int) {
             case 1: /* 'a': toggle show/hide non-autocomplete */
-                menumode = 1 - menumode;  /* toggle 0 -> 1, 1 -> 0 */
+                menumode = 1 - menumode; /* toggle 0 -> 1, 1 -> 0 */
                 redisplay = TRUE;
                 break;
             case 2: /* ':' when not searching yet: enable search */
@@ -704,7 +704,7 @@ doextlist(void)
             case 4: /* 'z': toggle showing wizard mode commands separately */
                 search = FALSE;
                 searchbuf[0] = '\0';
-                onelist = 1 - onelist;  /* toggle 0 -> 1, 1 -> 0 */
+                onelist = 1 - onelist; /* toggle 0 -> 1, 1 -> 0 */
                 redisplay = TRUE;
                 break;
             }
@@ -769,7 +769,7 @@ extcmd_via_menu(void)
         any = cg.zeroany;
         /* populate choices */
         for (efp = extcmdlist; efp->ef_txt; efp++) {
-            if ((efp->flags & (CMD_NOT_AVAILABLE|INTERNALCMD))
+            if ((efp->flags & (CMD_NOT_AVAILABLE | INTERNALCMD))
                 || !(efp->flags & AUTOCOMPLETE)
                 || (!wizard && (efp->flags & WIZMODECMD)))
                 continue;
@@ -779,8 +779,8 @@ extcmd_via_menu(void)
                     biggest = len;
                 if (++i > MAX_EXT_CMD) {
 #if (NH_DEVEL_STATUS != NH_STATUS_RELEASED)
-                    impossible(
-      "Exceeded %d extended commands in doextcmd() menu; 'extmenu' disabled.",
+                    impossible("Exceeded %d extended commands in doextcmd() "
+                               "menu; 'extmenu' disabled.",
                                MAX_EXT_CMD);
 #endif /* NH_DEVEL_STATUS != NH_STATUS_RELEASED */
                     iflags.extmenu = FALSE;
@@ -791,7 +791,7 @@ extcmd_via_menu(void)
         choices[i] = (struct ext_func_tab *) 0;
         nchoices = i;
         /* if we're down to one, we have our selection so get out of here */
-        if (nchoices  <= 1) {
+        if (nchoices <= 1) {
             ret = (nchoices == 1) ? (int) (choices[0] - extcmdlist) : -1;
             break;
         }
@@ -822,8 +822,8 @@ extcmd_via_menu(void)
                     /* flush extended cmds for that letter already in buf */
                     Sprintf(buf, fmtstr, prompt);
                     any.a_char = prevaccelerator;
-                    add_menu(win, &nul_glyphinfo, &any, any.a_char,
-                             0, ATR_NONE, clr, buf, MENU_ITEMFLAGS_NONE);
+                    add_menu(win, &nul_glyphinfo, &any, any.a_char, 0,
+                             ATR_NONE, clr, buf, MENU_ITEMFLAGS_NONE);
                     acount = 0;
                     if (!(accelerator != prevaccelerator || one_per_line))
                         wastoolong = TRUE;
@@ -846,8 +846,8 @@ extcmd_via_menu(void)
             /* flush buf */
             Sprintf(buf, fmtstr, prompt);
             any.a_char = prevaccelerator;
-            add_menu(win, &nul_glyphinfo, &any, any.a_char, 0,
-                     ATR_NONE, clr, buf, MENU_ITEMFLAGS_NONE);
+            add_menu(win, &nul_glyphinfo, &any, any.a_char, 0, ATR_NONE, clr,
+                     buf, MENU_ITEMFLAGS_NONE);
         }
         Snprintf(prompt, sizeof(prompt), "Extended Command: %s", cbuf);
         end_menu(win, prompt);
@@ -890,8 +890,8 @@ domonability(void)
     char c = '\0';
 
     if (might_hide && webmaker(uptr)) {
-        c = yn_function("Hide [h] or spin a web [s]?",
-                        hidespinchars, 'q', TRUE);
+        c = yn_function("Hide [h] or spin a web [s]?", hidespinchars, 'q',
+                        TRUE);
         if (c == 'q' || c == '\033')
             return ECMD_OK;
     }
@@ -957,8 +957,8 @@ enter_explore_mode(void)
                 You("cannot access explore mode.");
                 return ECMD_OK;
             } else {
-                pline(
-                 "Note: normally you wouldn't be allowed into explore mode.");
+                pline("Note: normally you wouldn't be allowed into explore "
+                      "mode.");
                 /* keep going */
             }
         }
@@ -1012,24 +1012,24 @@ makemap_prepost(boolean pre, boolean wiztower)
         /* reset interrupted digging if it was taking place on this level */
         if (on_level(&svc.context.digging.level, &u.uz))
             (void) memset((genericptr_t) &svc.context.digging, 0,
-                          sizeof (struct dig_info));
+                          sizeof(struct dig_info));
         /* reset cached targets */
         iflags.travelcc.x = iflags.travelcc.y = 0; /* travel destination */
         svc.context.polearm.hitmon = (struct monst *) 0; /* polearm target */
         /* escape from trap */
         reset_utrap(FALSE);
         check_special_room(TRUE); /* room exit */
-        (void) memset((genericptr_t) &svd.dndest, 0, sizeof (dest_area));
-        (void) memset((genericptr_t) &svu.updest, 0, sizeof (dest_area));
+        (void) memset((genericptr_t) &svd.dndest, 0, sizeof(dest_area));
+        (void) memset((genericptr_t) &svu.updest, 0, sizeof(dest_area));
         u.ustuck = (struct monst *) 0;
         u.uswallow = u.uswldtim = 0;
-        set_uinwater(0); /* u.uinwater = 0 */
+        set_uinwater(0);   /* u.uinwater = 0 */
         u.uundetected = 0; /* not hidden, even if means are available */
-        dmonsfree(); /* purge dead monsters from 'fmon' */
+        dmonsfree();       /* purge dead monsters from 'fmon' */
         dobjsfree();
 
         /* discard current level; "saving" is used to release dynamic data */
-        zero_nhfile(&tmpnhfp);  /* also sets fd to -1 as desired */
+        zero_nhfile(&tmpnhfp); /* also sets fd to -1 as desired */
         tmpnhfp.mode = FREEING;
         savelev(&tmpnhfp, ledger_no(&u.uz));
     } else {
@@ -1054,7 +1054,7 @@ makemap_prepost(boolean pre, boolean wiztower)
         }
         docrt();
         flush_screen(1);
-        deliver_splev_message(); /* level entry */
+        deliver_splev_message();   /* level entry */
         check_special_room(FALSE); /* room entry */
 #ifdef INSURANCE
         save_currentstate();
@@ -1122,26 +1122,24 @@ doterrain(void)
              "known map without monsters, objects, and traps",
              MENU_ITEMFLAGS_SELECTED);
     any.a_int = 2;
-    add_menu(men, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-             clr, "known map without monsters and objects",
-             MENU_ITEMFLAGS_NONE);
+    add_menu(men, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr,
+             "known map without monsters and objects", MENU_ITEMFLAGS_NONE);
     any.a_int = 3;
-    add_menu(men, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-             clr, "known map without monsters",
-             MENU_ITEMFLAGS_NONE);
+    add_menu(men, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr,
+             "known map without monsters", MENU_ITEMFLAGS_NONE);
     if (discover || wizard) {
         any.a_int = 4;
-        add_menu(men, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                 clr, "full map without monsters, objects, and traps",
+        add_menu(men, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr,
+                 "full map without monsters, objects, and traps",
                  MENU_ITEMFLAGS_NONE);
         if (wizard) {
             any.a_int = 5;
-            add_menu(men, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                     clr, "internal levl[][].typ codes in base-36",
+            add_menu(men, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr,
+                     "internal levl[][].typ codes in base-36",
                      MENU_ITEMFLAGS_NONE);
             any.a_int = 6;
-            add_menu(men, &nul_glyphinfo, &any, 0, 0, ATR_NONE,
-                     clr, "legend of base-36 levl[][].typ codes",
+            add_menu(men, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr,
+                     "legend of base-36 levl[][].typ codes",
                      MENU_ITEMFLAGS_NONE);
         }
     }
@@ -1197,7 +1195,7 @@ u_have_seen_whole_selection(struct selectionvar *sel)
 
     for (x = rect.lx; x <= rect.hx; x++)
         for (y = rect.ly; y <= rect.hy; y++)
-            if (isok(x,y) && selection_getpoint(x, y, sel)
+            if (isok(x, y) && selection_getpoint(x, y, sel)
                 && glyph_at(x, y) == GLYPH_UNEXPLORED)
                 return FALSE;
 
@@ -1215,21 +1213,21 @@ u_have_seen_bounds_selection(struct selectionvar *sel)
 
     for (x = rect.lx; x <= rect.hx; x++) {
         y = rect.ly;
-        if (isok(x,y) && selection_getpoint(x, y, sel)
+        if (isok(x, y) && selection_getpoint(x, y, sel)
             && glyph_at(x, y) == GLYPH_UNEXPLORED)
             return FALSE;
         y = rect.hy;
-        if (isok(x,y) && selection_getpoint(x, y, sel)
+        if (isok(x, y) && selection_getpoint(x, y, sel)
             && glyph_at(x, y) == GLYPH_UNEXPLORED)
             return FALSE;
     }
     for (y = rect.ly; y <= rect.hy; y++) {
         x = rect.lx;
-        if (isok(x,y) && selection_getpoint(x, y, sel)
+        if (isok(x, y) && selection_getpoint(x, y, sel)
             && glyph_at(x, y) == GLYPH_UNEXPLORED)
             return FALSE;
         x = rect.hx;
-        if (isok(x,y) && selection_getpoint(x, y, sel)
+        if (isok(x, y) && selection_getpoint(x, y, sel)
             && glyph_at(x, y) == GLYPH_UNEXPLORED)
             return FALSE;
     }
@@ -1248,7 +1246,7 @@ u_can_see_whole_selection(struct selectionvar *sel)
 
     for (x = rect.lx; x <= rect.hx; x++)
         for (y = rect.ly; y <= rect.hy; y++)
-            if (isok(x,y) && selection_getpoint(x, y, sel) && !cansee(x, y))
+            if (isok(x, y) && selection_getpoint(x, y, sel) && !cansee(x, y))
                 return FALSE;
 
     return TRUE;
@@ -1260,9 +1258,9 @@ dolookaround_floodfill_findroom(coordxy x, coordxy y)
 {
     schar typ = levl[x][y].typ;
 
-    if (IS_STWALL(typ) || IS_DOOR(typ) || IS_TREE(typ)
-        || IS_WATERWALL(typ) || typ == LAVAWALL || typ == IRONBARS
-        || typ == SCORR || typ == SDOOR || typ == DRAWBRIDGE_UP)
+    if (IS_STWALL(typ) || IS_DOOR(typ) || IS_TREE(typ) || IS_WATERWALL(typ)
+        || typ == LAVAWALL || typ == IRONBARS || typ == SCORR || typ == SDOOR
+        || typ == DRAWBRIDGE_UP)
         return FALSE;
     return TRUE;
 }
@@ -1286,17 +1284,16 @@ lookaround_known_room(coordxy x, coordxy y)
 
         You("%s %s %s.",
             u_at(x, y) && u_in && u_can_see_whole_selection(sel) ? "are in"
-            : (u_at(x, y)) ? "remember this as" : "remember that as",
+            : (u_at(x, y)) ? "remember this as"
+                           : "remember that as",
             an(selection_size_description(sel, qbuf)),
             rmno >= 0 ? "room" : "area");
     } else if (u_have_seen_bounds_selection(sel)) {
-        You("guess %s to be %s %s.",
-            u_at(x, y) ? "this" : "that",
+        You("guess %s to be %s %s.", u_at(x, y) ? "this" : "that",
             an(selection_size_description(sel, qbuf)),
             rmno >= 0 ? "room" : "area");
     } else {
-        You("can't guess the size of %s area.",
-            u_at(x, y) ? "this" : "that");
+        You("can't guess the size of %s area.", u_at(x, y) ? "this" : "that");
     }
     selection_free(sel, TRUE);
 }
@@ -1337,11 +1334,10 @@ dolookaround(void)
     for (y = 0; y < ROWNO; y++)
         for (x = 1; x < COLNO; x++) {
             int glyph, mapsym;
-            boolean iscorr = (corr_next2u
-                              && (glyph = glyph_at(x, y)) >= 0
+            boolean iscorr = (corr_next2u && (glyph = glyph_at(x, y)) >= 0
                               && glyph_is_cmap(glyph)
                               && ((mapsym = glyph_to_cmap(glyph)) == S_corr
-                                   || mapsym == S_litcorr));
+                                  || mapsym == S_litcorr));
 
             if (!u_at(x, y)
                 && (gather_locs_interesting(x, y, GLOC_INTERESTING)
@@ -1646,392 +1642,362 @@ do_repeat(void)
    or control keystroke generally should not be; there are a few exceptions
    such as ^O/#overview and C/N/#name */
 struct ext_func_tab extcmdlist[] = {
-    { '#',    "#", "enter and perform an extended command",
-              doextcmd, IFBURIED | GENERALCMD | CMD_M_PREFIX, NULL },
-    { M('?'), "?", "list all extended commands",
-              doextlist, IFBURIED | AUTOCOMPLETE | GENERALCMD | CMD_M_PREFIX,
-              NULL },
-    { M('a'), "adjust", "adjust inventory letters",
-              doorganize, IFBURIED | AUTOCOMPLETE, NULL },
-    { M('A'), "annotate", "name current level",
-              donamelevel, IFBURIED | AUTOCOMPLETE | GENERALCMD, NULL },
-    { 'a',    "apply", "apply (use) a tool (pick-axe, key, lamp...)",
-              doapply, CMD_M_PREFIX, NULL },
-    { C('x'), "attributes", "show your attributes",
-              doattributes, IFBURIED, NULL },
-    { '@',    "autopickup", "toggle the 'autopickup' option on/off",
-              dotogglepickup, IFBURIED, NULL },
+    { '#', "#", "enter and perform an extended command", doextcmd,
+      IFBURIED | GENERALCMD | CMD_M_PREFIX, NULL },
+    { M('?'), "?", "list all extended commands", doextlist,
+      IFBURIED | AUTOCOMPLETE | GENERALCMD | CMD_M_PREFIX, NULL },
+    { M('a'), "adjust", "adjust inventory letters", doorganize,
+      IFBURIED | AUTOCOMPLETE, NULL },
+    { M('A'), "annotate", "name current level", donamelevel,
+      IFBURIED | AUTOCOMPLETE | GENERALCMD, NULL },
+    { 'a', "apply", "apply (use) a tool (pick-axe, key, lamp...)", doapply,
+      CMD_M_PREFIX, NULL },
+    { C('x'), "attributes", "show your attributes", doattributes, IFBURIED,
+      NULL },
+    { '@', "autopickup", "toggle the 'autopickup' option on/off",
+      dotogglepickup, IFBURIED, NULL },
 #ifdef CRASHREPORT
-    { '\0',   "bugreport", "file a bug report",
-              dobugreport, GENERALCMD | NOFUZZERCMD, NULL },
+    { '\0', "bugreport", "file a bug report", dobugreport,
+      GENERALCMD | NOFUZZERCMD, NULL },
 #endif
-    { 'C',    "call", "name a monster, specific object, or type of object",
-              docallcmd, IFBURIED, NULL },
-    { 'Z',    "cast", "zap (cast) a spell",
-              docast, IFBURIED, NULL },
-    { M('c'), "chat", "talk to someone",
-              dotalk, IFBURIED | AUTOCOMPLETE, NULL },
-    { '\0',   "chronicle", "show journal of major events",
-              do_gamelog, IFBURIED | AUTOCOMPLETE | GENERALCMD, NULL },
-    { 'c',    "close", "close a door",
-              doclose, 0, NULL },
+    { 'C', "call", "name a monster, specific object, or type of object",
+      docallcmd, IFBURIED, NULL },
+    { 'Z', "cast", "zap (cast) a spell", docast, IFBURIED, NULL },
+    { M('c'), "chat", "talk to someone", dotalk, IFBURIED | AUTOCOMPLETE,
+      NULL },
+    { '\0', "chronicle", "show journal of major events", do_gamelog,
+      IFBURIED | AUTOCOMPLETE | GENERALCMD, NULL },
+    { 'c', "close", "close a door", doclose, 0, NULL },
     { M('C'), "conduct", "list voluntary challenges you have maintained",
-              doconduct, IFBURIED | AUTOCOMPLETE | GENERALCMD, NULL },
-    { '\0',   "debugfuzzer", "start the fuzz tester",
-              wiz_fuzzer, IFBURIED | WIZMODECMD | NOFUZZERCMD, NULL },
-    { M('d'), "dip", "dip an object into something",
-              dodip, AUTOCOMPLETE | CMD_M_PREFIX, NULL },
-    { '>',    "down", "go down a staircase",
-              /* allows 'm' prefix (for move without autopickup) but not the
-                 g/G/F movement modifiers; not flagged as MOVEMENTCMD because
-                 that would suppress it from dokeylist output */
-              dodown, CMD_M_PREFIX, NULL },
-    { 'd',    "drop", "drop an item",
-              dodrop, 0, NULL },
-    { 'D',    "droptype", "drop specific item types",
-              doddrop, 0, NULL },
-    { 'e',    "eat", "eat something",
-              doeat, CMD_M_PREFIX, NULL },
-    { 'E',    "engrave", "engrave writing on the floor",
-              doengrave, 0, NULL },
+      doconduct, IFBURIED | AUTOCOMPLETE | GENERALCMD, NULL },
+    { '\0', "debugfuzzer", "start the fuzz tester", wiz_fuzzer,
+      IFBURIED | WIZMODECMD | NOFUZZERCMD, NULL },
+    { M('d'), "dip", "dip an object into something", dodip,
+      AUTOCOMPLETE | CMD_M_PREFIX, NULL },
+    { '>', "down", "go down a staircase",
+      /* allows 'm' prefix (for move without autopickup) but not the
+         g/G/F movement modifiers; not flagged as MOVEMENTCMD because
+         that would suppress it from dokeylist output */
+      dodown, CMD_M_PREFIX, NULL },
+    { 'd', "drop", "drop an item", dodrop, 0, NULL },
+    { 'D', "droptype", "drop specific item types", doddrop, 0, NULL },
+    { 'e', "eat", "eat something", doeat, CMD_M_PREFIX, NULL },
+    { 'E', "engrave", "engrave writing on the floor", doengrave, 0, NULL },
     { M('e'), "enhance", "advance or check weapon and spell skills",
-              enhance_weapon_skill, IFBURIED | AUTOCOMPLETE, NULL },
+      enhance_weapon_skill, IFBURIED | AUTOCOMPLETE, NULL },
     /* #exploremode should be flagged AUTOCOMPETE but that would negatively
        impact frequently used #enhance by making #e become ambiguous */
     { M('X'), "exploremode", "enter explore (discovery) mode",
-              enter_explore_mode, IFBURIED | GENERALCMD | NOFUZZERCMD, NULL },
-    { 'F',    "fight", "prefix: force fight even if you don't see a monster",
-              do_fight, PREFIXCMD, NULL },
-    { 'f',    "fire", "fire ammunition from quiver",
-              dofire, 0, NULL },
-    { M('f'), "force", "force a lock",
-              doforce, AUTOCOMPLETE, NULL },
+      enter_explore_mode, IFBURIED | GENERALCMD | NOFUZZERCMD, NULL },
+    { 'F', "fight", "prefix: force fight even if you don't see a monster",
+      do_fight, PREFIXCMD, NULL },
+    { 'f', "fire", "fire ammunition from quiver", dofire, 0, NULL },
+    { M('f'), "force", "force a lock", doforce, AUTOCOMPLETE, NULL },
     { M('g'), "genocided",
-              "list monsters that have been genocided or become extinct",
-              dogenocided,
-              IFBURIED | AUTOCOMPLETE | GENERALCMD | CMD_M_PREFIX, NULL },
-    { ';',    "glance", "show what type of thing a map symbol corresponds to",
-              doquickwhatis, IFBURIED | GENERALCMD, NULL },
-    { '?',    "help", "give a help message",
-              dohelp, IFBURIED | GENERALCMD, NULL },
-    { '\0',   "herecmdmenu", "show menu of commands you can do here",
-              doherecmdmenu, IFBURIED | AUTOCOMPLETE | GENERALCMD, NULL },
-    { 'V',    "history", "show long version and game history",
-              dohistory, IFBURIED | GENERALCMD, NULL },
-    { 'i',    "inventory", "show your inventory",
-              ddoinv, IFBURIED, NULL },
-    { 'I',    "inventtype", "show inventory of one specific item class",
-              dotypeinv, IFBURIED, NULL },
-    { M('i'), "invoke", "invoke an object's special powers",
-              doinvoke, IFBURIED | AUTOCOMPLETE, NULL },
-    { M('j'), "jump", "jump to another location",
-              dojump, AUTOCOMPLETE, NULL },
-    { C('d'), "kick", "kick something",
-              dokick, 0, NULL },
-    { '\\',   "known", "show what object types have been discovered",
-              dodiscovered, IFBURIED | GENERALCMD | CMD_M_PREFIX, NULL },
-    { '`',    "knownclass", "show discovered types for one class of objects",
-              doclassdisco, IFBURIED | GENERALCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "levelchange", "change experience level",
-              wiz_level_change, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { '\0',   "lightsources", "show mobile light sources",
-              wiz_light_sources, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { ':',    "look", "look at what is here",
-              dolook, IFBURIED, NULL },
-    { '\0',   "lookaround", "describe what you can see",
-              dolookaround, IFBURIED | GENERALCMD, NULL },
-    { M('l'), "loot", "loot a box on the floor",
-              doloot, AUTOCOMPLETE | CMD_M_PREFIX, NULL },
-    { '\0',   "migratemons",
+      "list monsters that have been genocided or become extinct", dogenocided,
+      IFBURIED | AUTOCOMPLETE | GENERALCMD | CMD_M_PREFIX, NULL },
+    { ';', "glance", "show what type of thing a map symbol corresponds to",
+      doquickwhatis, IFBURIED | GENERALCMD, NULL },
+    { '?', "help", "give a help message", dohelp, IFBURIED | GENERALCMD,
+      NULL },
+    { '\0', "herecmdmenu", "show menu of commands you can do here",
+      doherecmdmenu, IFBURIED | AUTOCOMPLETE | GENERALCMD, NULL },
+    { 'V', "history", "show long version and game history", dohistory,
+      IFBURIED | GENERALCMD, NULL },
+    { 'i', "inventory", "show your inventory", ddoinv, IFBURIED, NULL },
+    { 'I', "inventtype", "show inventory of one specific item class",
+      dotypeinv, IFBURIED, NULL },
+    { M('i'), "invoke", "invoke an object's special powers", doinvoke,
+      IFBURIED | AUTOCOMPLETE, NULL },
+    { M('j'), "jump", "jump to another location", dojump, AUTOCOMPLETE,
+      NULL },
+    { C('d'), "kick", "kick something", dokick, 0, NULL },
+    { '\\', "known", "show what object types have been discovered",
+      dodiscovered, IFBURIED | GENERALCMD | CMD_M_PREFIX, NULL },
+    { '`', "knownclass", "show discovered types for one class of objects",
+      doclassdisco, IFBURIED | GENERALCMD | CMD_M_PREFIX, NULL },
+    { '\0', "levelchange", "change experience level", wiz_level_change,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { '\0', "lightsources", "show mobile light sources", wiz_light_sources,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { ':', "look", "look at what is here", dolook, IFBURIED, NULL },
+    { '\0', "lookaround", "describe what you can see", dolookaround,
+      IFBURIED | GENERALCMD, NULL },
+    { M('l'), "loot", "loot a box on the floor", doloot,
+      AUTOCOMPLETE | CMD_M_PREFIX, NULL },
+    { '\0', "migratemons",
 #ifdef DEBUG_MIGRATING_MONS
-              "show migrating monsters and migrate N random ones",
+      "show migrating monsters and migrate N random ones",
 #else
-              "show migrating monsters",
+      "show migrating monsters",
 #endif
-              wiz_migrate_mons, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { M('m'), "monster", "use monster's special ability",
-              domonability, IFBURIED | AUTOCOMPLETE, NULL },
+      wiz_migrate_mons, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { M('m'), "monster", "use monster's special ability", domonability,
+      IFBURIED | AUTOCOMPLETE, NULL },
     { M('n'), "name", "same as call; name a monster or object or object type",
-              docallcmd, IFBURIED | AUTOCOMPLETE, NULL },
-    { M('o'), "offer", "offer a sacrifice to the gods",
-              dosacrifice, AUTOCOMPLETE | CMD_M_PREFIX, NULL },
-    { 'o',    "open", "open a door",
-              doopen, 0, NULL },
-    /* 'm #options' runs doset() */
-    { 'O',    "options", "show option settings",
-              doset_simple, IFBURIED | GENERALCMD | CMD_M_PREFIX, NULL },
+      docallcmd, IFBURIED | AUTOCOMPLETE, NULL },
+    { M('o'), "offer", "offer a sacrifice to the gods", dosacrifice,
+      AUTOCOMPLETE | CMD_M_PREFIX, NULL },
+    { 'o', "open", "open a door", doopen, 0, NULL },
+    /* 'm #optionsbasic' runs doset_simple() */
+    { 'O', "optionsbasic", "show basic option settings", doset_simple,
+      IFBURIED | GENERALCMD | CMD_M_PREFIX, NULL },
     /* 'm #optionsfull' runs doset_simple() */
-    { '\0',   "optionsfull", "show all option settings, possibly change them",
-              doset, IFBURIED | GENERALCMD | CMD_M_PREFIX, NULL },
+    { '\0', "optionsfull", "show all option settings, possibly change them",
+      doset, IFBURIED | GENERALCMD | CMD_M_PREFIX, NULL },
     /* #overview used to need autocomplete and has retained that even
        after being assigned to ^O [old wizard mode ^O is now #wizwhere];
        'm' prefix displays overview as a menu where player can choose a
        level to supply with an annotation */
     { C('o'), "overview", "show a summary of the explored dungeon",
-              dooverview,
-              IFBURIED | AUTOCOMPLETE | GENERALCMD | CMD_M_PREFIX, NULL },
+      dooverview, IFBURIED | AUTOCOMPLETE | GENERALCMD | CMD_M_PREFIX, NULL },
     /* [should #panic actually autocomplete?] */
-    { '\0',   "panic", "test panic routine (fatal to game)",
-              wiz_panic, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { 'p',    "pay", "pay your shopping bill",
-              dopay, CMD_M_PREFIX, NULL },
-    { '|',    "perminv", "scroll persistent inventory display",
-              doperminv, IFBURIED | GENERALCMD | NOFUZZERCMD, NULL },
-    { ',',    "pickup", "pick up things at the current location",
-              dopickup, CMD_M_PREFIX, NULL },
-    { '\0',   "polyself", "polymorph self",
-              wiz_polyself, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { M('p'), "pray", "pray to the gods for help",
-              dopray, IFBURIED | AUTOCOMPLETE, NULL },
-    { C('p'), "prevmsg", "view recent game messages",
-              doprev_message, IFBURIED | GENERALCMD | CMD_INSANE, NULL },
-    { 'P',    "puton", "put on an accessory (ring, amulet, etc)",
-              doputon, 0, NULL },
-    { 'q',    "quaff", "quaff (drink) something",
-              dodrink, CMD_M_PREFIX, NULL },
-    { '\0',   "quit", "exit without saving current game",
-              done2, IFBURIED | AUTOCOMPLETE | GENERALCMD | NOFUZZERCMD,
-              NULL },
-    { 'Q',    "quiver", "select ammunition for quiver",
-              dowieldquiver, 0, NULL },
-    { 'r',    "read", "read a scroll or spellbook",
-              doread, 0, NULL },
-    { C('r'), "redraw", "redraw screen",
-              doredraw, IFBURIED | GENERALCMD | CMD_INSANE, NULL },
-    { 'R',    "remove", "remove an accessory (ring, amulet, etc)",
-              doremring, 0, NULL },
-    { C('a'), "repeat", "repeat a previous command",
-              do_repeat, IFBURIED | GENERALCMD, NULL },
+    { '\0', "panic", "test panic routine (fatal to game)", wiz_panic,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { 'p', "pay", "pay your shopping bill", dopay, CMD_M_PREFIX, NULL },
+    { '|', "perminv", "scroll persistent inventory display", doperminv,
+      IFBURIED | GENERALCMD | NOFUZZERCMD, NULL },
+    { ',', "pickup", "pick up things at the current location", dopickup,
+      CMD_M_PREFIX, NULL },
+    { '\0', "polyself", "polymorph self", wiz_polyself,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { M('p'), "pray", "pray to the gods for help", dopray,
+      IFBURIED | AUTOCOMPLETE, NULL },
+    { C('p'), "prevmsg", "view recent game messages", doprev_message,
+      IFBURIED | GENERALCMD | CMD_INSANE, NULL },
+    { 'P', "puton", "put on an accessory (ring, amulet, etc)", doputon, 0,
+      NULL },
+    { 'q', "quaff", "quaff (drink) something", dodrink, CMD_M_PREFIX, NULL },
+    { '\0', "quit", "exit without saving current game", done2,
+      IFBURIED | AUTOCOMPLETE | GENERALCMD | NOFUZZERCMD, NULL },
+    { 'Q', "quiver", "select ammunition for quiver", dowieldquiver, 0, NULL },
+    { 'r', "read", "read a scroll or spellbook", doread, 0, NULL },
+    { C('r'), "redraw", "redraw screen", doredraw,
+      IFBURIED | GENERALCMD | CMD_INSANE, NULL },
+    { 'R', "remove", "remove an accessory (ring, amulet, etc)", doremring, 0,
+      NULL },
+    { C('a'), "repeat", "repeat a previous command", do_repeat,
+      IFBURIED | GENERALCMD, NULL },
     /* "modify command" is a vague description for use as no-autopickup,
        no-attack movement as well as miscellaneous non-movement things;
        key2extcmddesc() constructs a more explicit two line description
        for display by the '&' command and expects to find "prefix:" as
        the start of the text here */
-    { 'm',    "reqmenu", "prefix: request menu or modify command",
-              do_reqmenu, PREFIXCMD, NULL },
+    { 'm', "reqmenu", "prefix: request menu or modify command", do_reqmenu,
+      PREFIXCMD, NULL },
     { C('_'), "retravel", "travel to previously selected travel location",
-              dotravel_target, 0, NULL },
-    { M('R'), "ride", "mount or dismount a saddled steed",
-              doride, AUTOCOMPLETE, NULL },
-    { M('r'), "rub", "rub a lamp or a stone",
-              dorub, AUTOCOMPLETE, NULL },
-    { 'G',    "run", "prefix: run until something interesting is seen",
-              do_run, PREFIXCMD, NULL },
-    { 'g',    "rush", "prefix: rush until something interesting is seen",
-              do_rush, PREFIXCMD, NULL },
-    { 'S',    "save", "save the game and exit",
-              dosave, IFBURIED | GENERALCMD | NOFUZZERCMD, NULL },
-    { '\0',   "saveoptions", "save the game configuration",
-              do_write_config_file,
-              IFBURIED | GENERALCMD | NOFUZZERCMD, NULL },
-    { 's',    "search", "search for traps and secret doors",
-              dosearch, IFBURIED | CMD_M_PREFIX, "searching" },
-    { '*',    "seeall", "show all equipment in use",
-              doprinuse, IFBURIED | CMD_M_PREFIX, NULL },
-    { AMULET_SYM, "seeamulet", "show the amulet currently worn",
-              dopramulet, IFBURIED | CMD_M_PREFIX, NULL },
-    { ARMOR_SYM, "seearmor", "show the armor currently worn",
-              doprarm, IFBURIED | CMD_M_PREFIX, NULL },
-    { RING_SYM, "seerings", "show the ring(s) currently worn",
-              doprring, IFBURIED | CMD_M_PREFIX, NULL },
-    { TOOL_SYM, "seetools", "show the tools currently in use",
-              doprtool, IFBURIED | CMD_M_PREFIX, NULL },
-    { WEAPON_SYM, "seeweapon", "show the weapon currently wielded",
-              doprwep, IFBURIED | CMD_M_PREFIX, NULL },
-    { '!',    "shell",
-              "leave game to enter a sub-shell ('exit' to come back)",
-              dosh_core, (IFBURIED | GENERALCMD | NOFUZZERCMD
+      dotravel_target, 0, NULL },
+    { M('R'), "ride", "mount or dismount a saddled steed", doride,
+      AUTOCOMPLETE, NULL },
+    { M('r'), "rub", "rub a lamp or a stone", dorub, AUTOCOMPLETE, NULL },
+    { 'G', "run", "prefix: run until something interesting is seen", do_run,
+      PREFIXCMD, NULL },
+    { 'g', "rush", "prefix: rush until something interesting is seen",
+      do_rush, PREFIXCMD, NULL },
+    { 'S', "save", "save the game and exit", dosave,
+      IFBURIED | GENERALCMD | NOFUZZERCMD, NULL },
+    { '\0', "saveoptions", "save the game configuration",
+      do_write_config_file, IFBURIED | GENERALCMD | NOFUZZERCMD, NULL },
+    { 's', "search", "search for traps and secret doors", dosearch,
+      IFBURIED | CMD_M_PREFIX, "searching" },
+    { '*', "seeall", "show all equipment in use", doprinuse,
+      IFBURIED | CMD_M_PREFIX, NULL },
+    { AMULET_SYM, "seeamulet", "show the amulet currently worn", dopramulet,
+      IFBURIED | CMD_M_PREFIX, NULL },
+    { ARMOR_SYM, "seearmor", "show the armor currently worn", doprarm,
+      IFBURIED | CMD_M_PREFIX, NULL },
+    { RING_SYM, "seerings", "show the ring(s) currently worn", doprring,
+      IFBURIED | CMD_M_PREFIX, NULL },
+    { TOOL_SYM, "seetools", "show the tools currently in use", doprtool,
+      IFBURIED | CMD_M_PREFIX, NULL },
+    { WEAPON_SYM, "seeweapon", "show the weapon currently wielded", doprwep,
+      IFBURIED | CMD_M_PREFIX, NULL },
+    { '!', "shell", "leave game to enter a sub-shell ('exit' to come back)",
+      dosh_core,
+      (IFBURIED | GENERALCMD | NOFUZZERCMD
 #ifndef SHELL
-                        | CMD_NOT_AVAILABLE
+       | CMD_NOT_AVAILABLE
 #endif /* SHELL */
-                        ), NULL },
+       ),
+      NULL },
     /* $ is like ),=,&c but is not included with *, so not called "seegold" */
     { GOLD_SYM, "showgold", "show gold, possibly shop credit or debt",
-              doprgold, IFBURIED | CMD_M_PREFIX, NULL },
-    { SPBOOK_SYM, "showspells", "list and reorder known spells",
-              dovspell, IFBURIED, NULL },
-    { '^',    "showtrap", "describe an adjacent, discovered trap",
-              doidtrap, IFBURIED, NULL },
-    { M('s'), "sit", "sit down",
-              dosit, AUTOCOMPLETE, NULL },
-    { '\0',   "stats", "show memory statistics",
-              wiz_show_stats, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+      doprgold, IFBURIED | CMD_M_PREFIX, NULL },
+    { SPBOOK_SYM, "showspells", "list and reorder known spells", dovspell,
+      IFBURIED, NULL },
+    { '^', "showtrap", "describe an adjacent, discovered trap", doidtrap,
+      IFBURIED, NULL },
+    { M('s'), "sit", "sit down", dosit, AUTOCOMPLETE, NULL },
+    { '\0', "stats", "show memory statistics", wiz_show_stats,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
     { C('z'), "suspend", "push game to background ('fg' to come back)",
-              dosuspend_core, (IFBURIED | GENERALCMD | NOFUZZERCMD
+      dosuspend_core,
+      (IFBURIED | GENERALCMD | NOFUZZERCMD
 #ifndef SUSPEND
-                               | CMD_NOT_AVAILABLE
+       | CMD_NOT_AVAILABLE
 #endif /* SUSPEND */
-                               ), NULL },
-    { 'x',    "swap", "swap wielded and secondary weapons",
-              doswapweapon, 0, NULL },
-    { 'T',    "takeoff", "take off one piece of armor",
-              dotakeoff, 0, NULL },
-    { 'A',    "takeoffall", "remove all armor",
-              doddoremarm, 0, NULL },
-    { C('t'), "teleport", "teleport around the level",
-              dotelecmd, IFBURIED | CMD_M_PREFIX, NULL },
+       ),
+      NULL },
+    { 'x', "swap", "swap wielded and secondary weapons", doswapweapon, 0,
+      NULL },
+    { 'T', "takeoff", "take off one piece of armor", dotakeoff, 0, NULL },
+    { 'A', "takeoffall", "remove all armor", doddoremarm, 0, NULL },
+    { C('t'), "teleport", "teleport around the level", dotelecmd,
+      IFBURIED | CMD_M_PREFIX, NULL },
     /* \177 == <del> aka <delete> aka <rubout>; some terminals have an
        option to swap it with <backspace> so if there's a key labeled
        <delete> it may or may not actually invoke the #terrain command */
     { '\177', "terrain",
-              "view map without monsters or objects obstructing it",
-              doterrain, IFBURIED | AUTOCOMPLETE, NULL },
-    { '\0',   "therecmdmenu",
-              "menu of commands you can do from here to adjacent spot",
-              dotherecmdmenu, AUTOCOMPLETE | GENERALCMD | MOUSECMD, NULL },
-    { 't',    "throw", "throw something",
-              dothrow, 0, NULL },
-    { '\0',   "timeout", "look at timeout queue and hero's timed intrinsics",
-              wiz_timeout_queue, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { M('T'), "tip", "empty a container",
-              dotip, AUTOCOMPLETE | CMD_M_PREFIX, NULL },
-    { '_',    "travel", "travel to a specific location on the map",
-              dotravel, CMD_M_PREFIX, NULL },
-    { M('t'), "turn", "turn undead away",
-              doturn, IFBURIED | AUTOCOMPLETE, NULL },
-    { 'X',    "twoweapon", "toggle two-weapon combat",
-              dotwoweapon, 0, NULL },
-    { M('u'), "untrap", "untrap something",
-              dountrap, AUTOCOMPLETE, NULL },
-    { '<',    "up", "go up a staircase",
-              /* (see comment for dodown() above */
-              doup, CMD_M_PREFIX, NULL },
-    { M('V'), "vanquished", "list vanquished monsters",
-              dovanquished,
-              IFBURIED | AUTOCOMPLETE | GENERALCMD | CMD_M_PREFIX, NULL },
+      "view map without monsters or objects obstructing it", doterrain,
+      IFBURIED | AUTOCOMPLETE, NULL },
+    { '\0', "therecmdmenu",
+      "menu of commands you can do from here to adjacent spot",
+      dotherecmdmenu, AUTOCOMPLETE | GENERALCMD | MOUSECMD, NULL },
+    { 't', "throw", "throw something", dothrow, 0, NULL },
+    { '\0', "timeout", "look at timeout queue and hero's timed intrinsics",
+      wiz_timeout_queue, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { M('T'), "tip", "empty a container", dotip, AUTOCOMPLETE | CMD_M_PREFIX,
+      NULL },
+    { '_', "travel", "travel to a specific location on the map", dotravel,
+      CMD_M_PREFIX, NULL },
+    { M('t'), "turn", "turn undead away", doturn, IFBURIED | AUTOCOMPLETE,
+      NULL },
+    { 'X', "twoweapon", "toggle two-weapon combat", dotwoweapon, 0, NULL },
+    { M('u'), "untrap", "untrap something", dountrap, AUTOCOMPLETE, NULL },
+    { '<', "up", "go up a staircase",
+      /* (see comment for dodown() above */
+      doup, CMD_M_PREFIX, NULL },
+    { M('V'), "vanquished", "list vanquished monsters", dovanquished,
+      IFBURIED | AUTOCOMPLETE | GENERALCMD | CMD_M_PREFIX, NULL },
     { M('v'), "version",
-              "list compile time options for this version of NetHack",
-              doextversion, IFBURIED | AUTOCOMPLETE | GENERALCMD, NULL },
-    { 'v',    "versionshort", "show version and date+time program was built",
-              doversion, IFBURIED | GENERALCMD, NULL },
-    { '\0',   "vision", "show vision array",
-              wiz_show_vision, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { '.',    "wait", "rest one move while doing nothing",
-              donull, IFBURIED | CMD_M_PREFIX, "waiting" },
-    { 'W',    "wear", "wear a piece of armor",
-              dowear, 0, NULL },
-    { '&',    "whatdoes", "tell what a command does",
-              dowhatdoes, IFBURIED, NULL },
-    { '/',    "whatis", "show what type of thing a symbol corresponds to",
-              dowhatis, IFBURIED | GENERALCMD, NULL },
-    { 'w',    "wield", "wield (put in use) a weapon",
-              dowield, 0, NULL },
-    { M('w'), "wipe", "wipe off your face",
-              dowipe, AUTOCOMPLETE, NULL },
-    { '\0',   "wizborn", "show stats of monsters created",
-              doborn, IFBURIED | WIZMODECMD, NULL },
+      "list compile time options for this version of NetHack", doextversion,
+      IFBURIED | AUTOCOMPLETE | GENERALCMD, NULL },
+    { 'v', "versionshort", "show version and date+time program was built",
+      doversion, IFBURIED | GENERALCMD, NULL },
+    { '\0', "vision", "show vision array", wiz_show_vision,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { '.', "wait", "rest one move while doing nothing", donull,
+      IFBURIED | CMD_M_PREFIX, "waiting" },
+    { 'W', "wear", "wear a piece of armor", dowear, 0, NULL },
+    { '&', "whatdoes", "tell what a command does", dowhatdoes, IFBURIED,
+      NULL },
+    { '/', "whatis", "show what type of thing a symbol corresponds to",
+      dowhatis, IFBURIED | GENERALCMD, NULL },
+    { 'w', "wield", "wield (put in use) a weapon", dowield, 0, NULL },
+    { M('w'), "wipe", "wipe off your face", dowipe, AUTOCOMPLETE, NULL },
+    { '\0', "wizborn", "show stats of monsters created", doborn,
+      IFBURIED | WIZMODECMD, NULL },
 #ifdef DEBUG
-    { '\0',   "wizbury", "bury objs under and around you",
-              wiz_debug_cmd_bury, IFBURIED | AUTOCOMPLETE | WIZMODECMD,
-              NULL },
+    { '\0', "wizbury", "bury objs under and around you", wiz_debug_cmd_bury,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
 #endif
-    { '\0',   "wizcast", "cast any spell",
-              dowizcast, IFBURIED | WIZMODECMD, NULL },
-    { '\0',   "wizcustom", "show customized glyphs",
-              wiz_custom, IFBURIED | WIZMODECMD | NOFUZZERCMD, NULL },
+    { '\0', "wizcast", "cast any spell", dowizcast, IFBURIED | WIZMODECMD,
+      NULL },
+    { '\0', "wizcustom", "show customized glyphs", wiz_custom,
+      IFBURIED | WIZMODECMD | NOFUZZERCMD, NULL },
     { C('e'), "wizdetect", "reveal hidden things within a small radius",
-              wiz_detect, IFBURIED | WIZMODECMD, NULL },
+      wiz_detect, IFBURIED | WIZMODECMD, NULL },
 #if (NH_DEVEL_STATUS != NH_STATUS_RELEASED) || defined(DEBUG)
-    { '\0',   "wizdispmacros", "validate the display macro ranges",
-              wiz_display_macros, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { '\0', "wizdispmacros", "validate the display macro ranges",
+      wiz_display_macros, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
 #endif
-    { '\0',   "wizfliplevel", "flip the level",
-              wiz_flip_level, IFBURIED | WIZMODECMD, NULL },
-    { C('g'), "wizgenesis", "create a monster",
-              wiz_genesis, IFBURIED | WIZMODECMD, NULL },
-    { C('i'), "wizidentify", "identify all items in inventory",
-              wiz_identify, IFBURIED | WIZMODECMD, NULL },
-    { '\0',   "wizintrinsic", "set an intrinsic",
-              wiz_intrinsic, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { '\0',   "wizkill", "slay a monster",
-              wiz_kill, (IFBURIED | AUTOCOMPLETE | WIZMODECMD
-                         | CMD_M_PREFIX | NOFUZZERCMD), NULL },
-    { C('v'), "wizlevelport", "teleport to another level",
-              wiz_level_tele, IFBURIED | WIZMODECMD | CMD_M_PREFIX, NULL },
-    { '\0',   "wizloaddes", "load and execute a des-file lua script",
-              wiz_load_splua, IFBURIED | WIZMODECMD | NOFUZZERCMD, NULL },
-    { '\0',   "wizloadlua", "load and execute a lua script",
-              wiz_load_lua, IFBURIED | WIZMODECMD | NOFUZZERCMD, NULL },
-    { '\0',   "wizmakemap", "recreate the current level",
-              wiz_makemap, IFBURIED | WIZMODECMD, NULL },
-    { C('f'), "wizmap", "map the level",
-              wiz_map, IFBURIED | WIZMODECMD, NULL },
+    { '\0', "wizfliplevel", "flip the level", wiz_flip_level,
+      IFBURIED | WIZMODECMD, NULL },
+    { C('g'), "wizgenesis", "create a monster", wiz_genesis,
+      IFBURIED | WIZMODECMD, NULL },
+    { C('i'), "wizidentify", "identify all items in inventory", wiz_identify,
+      IFBURIED | WIZMODECMD, NULL },
+    { '\0', "wizintrinsic", "set an intrinsic", wiz_intrinsic,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { '\0', "wizkill", "slay a monster", wiz_kill,
+      (IFBURIED | AUTOCOMPLETE | WIZMODECMD | CMD_M_PREFIX | NOFUZZERCMD),
+      NULL },
+    { C('v'), "wizlevelport", "teleport to another level", wiz_level_tele,
+      IFBURIED | WIZMODECMD | CMD_M_PREFIX, NULL },
+    { '\0', "wizloaddes", "load and execute a des-file lua script",
+      wiz_load_splua, IFBURIED | WIZMODECMD | NOFUZZERCMD, NULL },
+    { '\0', "wizloadlua", "load and execute a lua script", wiz_load_lua,
+      IFBURIED | WIZMODECMD | NOFUZZERCMD, NULL },
+    { '\0', "wizmakemap", "recreate the current level", wiz_makemap,
+      IFBURIED | WIZMODECMD, NULL },
+    { C('f'), "wizmap", "map the level", wiz_map, IFBURIED | WIZMODECMD,
+      NULL },
 #if (NH_DEVEL_STATUS != NH_STATUS_RELEASED) || defined(DEBUG)
-    { '\0',   "wizmondiff", "validate the difficulty ratings of monsters",
-              wiz_mon_diff, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { '\0', "wizmondiff", "validate the difficulty ratings of monsters",
+      wiz_mon_diff, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
 #endif
-    { '\0',   "wizrumorcheck", "verify rumor boundaries",
-              wiz_rumor_check, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { '\0',   "wizseenv", "show map locations' seen vectors",
-              wiz_show_seenv, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { '\0',   "wizsmell", "smell monster",
-              wiz_smell, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { '\0',   "wiztelekinesis", "telekinesis",
-              wiz_telekinesis, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { '\0',   "wizwhere", "show locations of special levels",
-              wiz_where, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { C('w'), "wizwish", "wish for something",
-              wiz_wish, IFBURIED | WIZMODECMD, NULL },
-    { '\0',   "wmode", "show wall modes",
-              wiz_show_wmodes, IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
-    { 'z',    "zap", "zap a wand",
-              dozap, 0, NULL },
+    { '\0', "wizrumorcheck", "verify rumor boundaries", wiz_rumor_check,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { '\0', "wizseenv", "show map locations' seen vectors", wiz_show_seenv,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { '\0', "wizsmell", "smell monster", wiz_smell,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { '\0', "wiztelekinesis", "telekinesis", wiz_telekinesis,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { '\0', "wizwhere", "show locations of special levels", wiz_where,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { C('w'), "wizwish", "wish for something", wiz_wish,
+      IFBURIED | WIZMODECMD, NULL },
+    { '\0', "wmode", "show wall modes", wiz_show_wmodes,
+      IFBURIED | AUTOCOMPLETE | WIZMODECMD, NULL },
+    { 'z', "zap", "zap a wand", dozap, 0, NULL },
     /* movement commands will be bound by reset_commands() */
     /* move or attack; accept m/g/G/F prefixes */
-    { '\0',   "movewest", "move west (screen left)",
-              do_move_west, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
-    { '\0',   "movenorthwest", "move northwest (screen upper left)",
-              do_move_northwest, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
-    { '\0',   "movenorth", "move north (screen up)",
-              do_move_north, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
-    { '\0',   "movenortheast", "move northeast (screen upper right)",
-              do_move_northeast, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
-    { '\0',   "moveeast", "move east (screen right)",
-              do_move_east, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
-    { '\0',   "movesoutheast", "move southeast (screen lower right)",
-              do_move_southeast, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
-    { '\0',   "movesouth", "move south (screen down)",
-              do_move_south, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
-    { '\0',   "movesouthwest", "move southwest (screen lower left)",
-              do_move_southwest, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
+    { '\0', "movewest", "move west (screen left)", do_move_west,
+      MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
+    { '\0', "movenorthwest", "move northwest (screen upper left)",
+      do_move_northwest, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
+    { '\0', "movenorth", "move north (screen up)", do_move_north,
+      MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
+    { '\0', "movenortheast", "move northeast (screen upper right)",
+      do_move_northeast, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
+    { '\0', "moveeast", "move east (screen right)", do_move_east,
+      MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
+    { '\0', "movesoutheast", "move southeast (screen lower right)",
+      do_move_southeast, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
+    { '\0', "movesouth", "move south (screen down)", do_move_south,
+      MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
+    { '\0', "movesouthwest", "move southwest (screen lower left)",
+      do_move_southwest, MOVEMENTCMD | CMD_MOVE_PREFIXES, NULL },
     /* rush; accept m prefix but not g/G/F */
-    { '\0',   "rushwest", "rush west (screen left)",
-              do_rush_west, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "rushnorthwest", "rush northwest (screen upper left)",
-              do_rush_northwest, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "rushnorth", "rush north (screen up)",
-              do_rush_north, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "rushnortheast", "rush northeast (screen upper right)",
-              do_rush_northeast, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "rusheast", "rush east (screen right)",
-              do_rush_east, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "rushsoutheast", "rush southeast (screen lower right)",
-              do_rush_southeast, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "rushsouth", "rush south (screen down)",
-              do_rush_south, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "rushsouthwest", "rush southwest (screen lower left)",
-              do_rush_southwest, MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "rushwest", "rush west (screen left)", do_rush_west,
+      MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "rushnorthwest", "rush northwest (screen upper left)",
+      do_rush_northwest, MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "rushnorth", "rush north (screen up)", do_rush_north,
+      MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "rushnortheast", "rush northeast (screen upper right)",
+      do_rush_northeast, MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "rusheast", "rush east (screen right)", do_rush_east,
+      MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "rushsoutheast", "rush southeast (screen lower right)",
+      do_rush_southeast, MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "rushsouth", "rush south (screen down)", do_rush_south,
+      MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "rushsouthwest", "rush southwest (screen lower left)",
+      do_rush_southwest, MOVEMENTCMD | CMD_M_PREFIX, NULL },
     /* run; accept m prefix but not g/G/F */
-    { '\0',   "runwest", "run west (screen left)",
-              do_run_west, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "runnorthwest", "run northwest (screen upper left)",
-              do_run_northwest, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "runnorth", "run north (screen up)",
-              do_run_north, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "runnortheast", "run northeast (screen upper right)",
-              do_run_northeast, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "runeast", "run east (screen right)",
-              do_run_east, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "runsoutheast", "run southeast (screen lower right)",
-              do_run_southeast, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "runsouth", "run south (screen down)",
-              do_run_south, MOVEMENTCMD | CMD_M_PREFIX, NULL },
-    { '\0',   "runsouthwest", "run southwest (screen lower left)",
-              do_run_southwest, MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "runwest", "run west (screen left)", do_run_west,
+      MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "runnorthwest", "run northwest (screen upper left)",
+      do_run_northwest, MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "runnorth", "run north (screen up)", do_run_north,
+      MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "runnortheast", "run northeast (screen upper right)",
+      do_run_northeast, MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "runeast", "run east (screen right)", do_run_east,
+      MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "runsoutheast", "run southeast (screen lower right)",
+      do_run_southeast, MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "runsouth", "run south (screen down)", do_run_south,
+      MOVEMENTCMD | CMD_M_PREFIX, NULL },
+    { '\0', "runsouthwest", "run southwest (screen lower left)",
+      do_run_southwest, MOVEMENTCMD | CMD_M_PREFIX, NULL },
 
     /* internal commands: only used by game core, not available for user */
     { '\0', "clicklook", NULL, doclicklook, INTERNALCMD | MOUSECMD, NULL },
-    { '\0', "mouseaction", NULL, domouseaction, INTERNALCMD | MOUSECMD, NULL },
+    { '\0', "mouseaction", NULL, domouseaction, INTERNALCMD | MOUSECMD,
+      NULL },
     { '\0', "altdip", NULL, dip_into, INTERNALCMD, NULL },
     { '\0', "altadjust", NULL, adjust_split, INTERNALCMD, NULL },
     { '\0', "altunwield", NULL, remarm_swapwep, INTERNALCMD, NULL },
@@ -2040,18 +2006,18 @@ struct ext_func_tab extcmdlist[] = {
 
 /* mapping direction and move mode to extended command function */
 static int (*move_funcs[N_DIRS_Z][N_MOVEMODES])(void) = {
-    { do_move_west,      do_run_west,      do_rush_west },
+    { do_move_west, do_run_west, do_rush_west },
     { do_move_northwest, do_run_northwest, do_rush_northwest },
-    { do_move_north,     do_run_north,     do_rush_north },
+    { do_move_north, do_run_north, do_rush_north },
     { do_move_northeast, do_run_northeast, do_rush_northeast },
-    { do_move_east,      do_run_east,      do_rush_east },
+    { do_move_east, do_run_east, do_rush_east },
     { do_move_southeast, do_run_southeast, do_rush_southeast },
-    { do_move_south,     do_run_south,     do_rush_south },
+    { do_move_south, do_run_south, do_rush_south },
     { do_move_southwest, do_run_southwest, do_rush_southwest },
     /* misleading; rush and run for down or up are rejected by rhack()
        because dodown() and doup() lack the CMD_gGF_PREFIX flag */
-    { dodown,            dodown,           dodown },
-    { doup,              doup,             doup },
+    { dodown, dodown, dodown },
+    { doup, doup, doup },
 };
 
 /* used by dokeylist() and by key2extcmddesc() for dowhatdoes() */
@@ -2061,8 +2027,8 @@ static const struct {
     boolean numpad;
 } misc_keys[] = {
     { NHKF_ESC, "cancel current prompt or pending prefix", FALSE },
-    { NHKF_COUNT,
-      "Prefix: for digits when preceding a command with a count", TRUE },
+    { NHKF_COUNT, "Prefix: for digits when preceding a command with a count",
+      TRUE },
     { 0, (const char *) 0, FALSE }
 };
 
@@ -2108,8 +2074,7 @@ get_changed_key_binds(strbuf_t *sbuf)
         if (ec->key && gc.Cmd.commands[ec->key]
             && gc.Cmd.commands[ec->key] != ec) {
             Sprintf(buf, "BIND=%s:%s%s", key2txt(ec->key, buf2),
-                    gc.Cmd.commands[ec->key]->ef_txt,
-                    sbuf ? "\n" : "");
+                    gc.Cmd.commands[ec->key]->ef_txt, sbuf ? "\n" : "");
             if (sbuf)
                 strbuf_append(sbuf, buf);
             else
@@ -2162,21 +2127,21 @@ handler_rebind_keys_add(boolean keyfirst)
 
     any.a_int = -1;
     add_menu(win, &nul_glyphinfo, &any, '\0', 0, ATR_NONE, clr,
-             "nothing: unbind the key",
-             MENU_ITEMFLAGS_NONE);
+             "nothing: unbind the key", MENU_ITEMFLAGS_NONE);
 
     add_menu_str(win, "");
 
     for (i = 0; i < extcmdlist_length; i++) {
         ec = &extcmdlist[i];
 
-        if ((ec->flags & (MOVEMENTCMD|INTERNALCMD|CMD_NOT_AVAILABLE)) != 0)
+        if ((ec->flags & (MOVEMENTCMD | INTERNALCMD | CMD_NOT_AVAILABLE))
+            != 0)
             continue;
 
         any.a_int = (i + 1);
         Sprintf(buf, "%s: %s", ec->ef_txt, ec->ef_desc);
         add_menu(win, &nul_glyphinfo, &any, '\0', 0, ATR_NONE, clr, buf,
-             MENU_ITEMFLAGS_NONE);
+                 MENU_ITEMFLAGS_NONE);
     }
     if (key)
         Sprintf(buf, "Bind '%s' to what command?", key2txt(key, buf2));
@@ -2197,10 +2162,10 @@ handler_rebind_keys_add(boolean keyfirst)
             cmdstr = "nothing";
             goto bindit;
         } else {
-            ec = &extcmdlist[i-1];
+            ec = &extcmdlist[i - 1];
             cmdstr = ec->ef_txt;
         }
- bindit:
+    bindit:
         if (!key) {
             pline("Bind which key? ");
             key = pgetchar();
@@ -2216,8 +2181,8 @@ handler_rebind_keys_add(boolean keyfirst)
                 pline("Changed key '%s' from \"%s\" to \"%s\".",
                       key2txt(key, buf2), prevec->ef_txt, cmdstr);
             } else if (!prevec) {
-                pline("Bound key '%s' to \"%s\".",
-                      key2txt(key, buf2), cmdstr);
+                pline("Bound key '%s' to \"%s\".", key2txt(key, buf2),
+                      cmdstr);
             }
         } else {
             pline("Key binding failed?!");
@@ -2234,7 +2199,7 @@ handler_rebind_keys(void)
     menu_item *picks = (menu_item *) 0;
     int clr = NO_COLOR;
 
- redo_rebind:
+redo_rebind:
     win = create_nhwindow(NHW_MENU);
     start_menu(win, MENU_BEHAVE_STANDARD);
     any = cg.zeroany;
@@ -2284,19 +2249,17 @@ handler_change_autocompletions(void)
     for (i = 0; i < extcmdlist_length; i++) {
         ec = &extcmdlist[i];
 
-        if ((ec->flags & (INTERNALCMD|CMD_NOT_AVAILABLE)) != 0)
+        if ((ec->flags & (INTERNALCMD | CMD_NOT_AVAILABLE)) != 0)
             continue;
         if (strlen(ec->ef_txt) < 2)
             continue;
 
         any.a_int = (i + 1);
-        Sprintf(buf, "%c %s: %s",
-                (ec->flags & AUTOCOMP_ADJ) ? '*' : ' ',
+        Sprintf(buf, "%c %s: %s", (ec->flags & AUTOCOMP_ADJ) ? '*' : ' ',
                 ec->ef_txt, ec->ef_desc);
         add_menu(win, &nul_glyphinfo, &any, '\0', 0, ATR_NONE, clr, buf,
-                 (ec->flags & AUTOCOMPLETE)
-                 ? MENU_ITEMFLAGS_SELECTED :
-                 MENU_ITEMFLAGS_NONE);
+                 (ec->flags & AUTOCOMPLETE) ? MENU_ITEMFLAGS_SELECTED
+                                            : MENU_ITEMFLAGS_NONE);
     }
 
     end_menu(win, "Which commands autocomplete?");
@@ -2309,7 +2272,7 @@ handler_change_autocompletions(void)
 
             ec = &extcmdlist[i];
 
-            if ((ec->flags & (INTERNALCMD|CMD_NOT_AVAILABLE)) != 0)
+            if ((ec->flags & (INTERNALCMD | CMD_NOT_AVAILABLE)) != 0)
                 continue;
             if (strlen(ec->ef_txt) < 2)
                 continue;
@@ -2349,7 +2312,7 @@ extcmds_match(const char *findstr, int ecmflags, int **matchlist)
     boolean no1charcmd = (ecmflags & ECM_NO1CHARCMD) != 0;
 
     for (i = 0; extcmdlist[i].ef_txt; i++) {
-        if (extcmdlist[i].flags & (CMD_NOT_AVAILABLE|INTERNALCMD))
+        if (extcmdlist[i].flags & (CMD_NOT_AVAILABLE | INTERNALCMD))
             continue;
         if (!wizard && (extcmdlist[i].flags & WIZMODECMD))
             continue;
@@ -2422,12 +2385,13 @@ key2extcmddesc(uchar key)
            "prefix: request menu or modify command (#reqmenu)"
            with two-line "movement prefix:...\nnon-movement prefix:..." */
         if (!strncmpi(key2cmdbuf, "prefix:", 7) && !strcmpi(txt, "reqmenu"))
-            (void) strsubst(key2cmdbuf, "prefix:",
-                     /* relies on implicit concatenation of literal strings */
-                            "movement prefix:"
-                            " move without autopickup and without attacking"
-                            "\n"
-                            "non-movement prefix:"); /* and rest of buf */
+            (void) strsubst(
+                key2cmdbuf, "prefix:",
+                /* relies on implicit concatenation of literal strings */
+                "movement prefix:"
+                " move without autopickup and without attacking"
+                "\n"
+                "non-movement prefix:"); /* and rest of buf */
 
         /* another special case: 'txt' for '#' is "#" and showing that as
            "perform an extended command (##)" looks silly; strip "(##)" off */
@@ -2538,16 +2502,16 @@ commands_init(void)
 
     /* number_pad */
     (void) bind_key(C('l'), "redraw");
-    (void) bind_key('h',    "help");
-    (void) bind_key('j',    "jump");
-    (void) bind_key('k',    "kick");
-    (void) bind_key('l',    "loot");
+    (void) bind_key('h', "help");
+    (void) bind_key('j', "jump");
+    (void) bind_key('k', "kick");
+    (void) bind_key('l', "loot");
     (void) bind_key(C('n'), "annotate");
-    (void) bind_key('N',    "name");
-    (void) bind_key('u',    "untrap");
-    (void) bind_key('5',    "run");
+    (void) bind_key('N', "name");
+    (void) bind_key('u', "untrap");
+    (void) bind_key('5', "run");
     (void) bind_key(M('5'), "rush");
-    (void) bind_key('-',    "fight");
+    (void) bind_key('-', "fight");
 
     /* alt keys: */
     (void) bind_key(M('O'), "overview");
@@ -2576,8 +2540,8 @@ keylist_func_has_key(const struct ext_func_tab *extcmd,
 }
 
 staticfn int
-keylist_putcmds(winid datawin, boolean docount,
-                int incl_flags, int excl_flags,
+keylist_putcmds(winid datawin, boolean docount, int incl_flags,
+                int excl_flags,
                 boolean *keys_used) /* boolean keys_used[256] */
 {
     const struct ext_func_tab *extcmd;
@@ -2602,8 +2566,8 @@ keylist_putcmds(winid datawin, boolean docount,
                 count++;
                 continue;
             }
-            Sprintf(buf, "%-7s %-13s %s", key2txt(key, buf2),
-                    extcmd->ef_txt, extcmd->ef_desc);
+            Sprintf(buf, "%-7s %-13s %s", key2txt(key, buf2), extcmd->ef_txt,
+                    extcmd->ef_desc);
             putstr(datawin, 0, buf);
             keys_used[i] = TRUE;
         }
@@ -2678,7 +2642,7 @@ dokeylist(void)
     for (extcmd = extcmdlist; extcmd->ef_txt; ++extcmd)
         if (spkey_gap || !keylist_func_has_key(extcmd, keys_used)) {
             Sprintf(buf, "%7s %s", "",
-                               "(also commands with no key assignment)");
+                    "(also commands with no key assignment)");
             putstr(datawin, 0, buf);
             break;
         }
@@ -2691,7 +2655,8 @@ dokeylist(void)
     if (!iflags.num_pad) {
         putstr(datawin, 0, "");
         putstr(datawin, 0,
-     "Ctrl+<direction> will run in specified direction until something very");
+               "Ctrl+<direction> will run in specified direction until "
+               "something very");
         Sprintf(buf, "%7s %s", "", "interesting is seen.");
         putstr(datawin, 0, buf);
         Strcpy(buf, "Shift"); /* append the rest below */
@@ -2700,8 +2665,9 @@ dokeylist(void)
         putstr(datawin, 0, "");
         Strcpy(buf, "Meta"); /* append the rest next */
     }
-    Strcat(buf,
-          "+<direction> will run in specified direction until you encounter");
+    Strcat(
+        buf,
+        "+<direction> will run in specified direction until you encounter");
     putstr(datawin, 0, buf);
     Sprintf(buf, "%7s %s", "", "an obstacle.");
     putstr(datawin, 0, buf);
@@ -2713,8 +2679,7 @@ dokeylist(void)
             continue;
         j = misc_keys[i].nhkf;
         key = (uchar) gc.Cmd.spkeys[j];
-        if (key && !mov_seen[key]
-            && (pfx_seen[key] == j)) {
+        if (key && !mov_seen[key] && (pfx_seen[key] == j)) {
             Sprintf(buf, "%-7s %s", key2txt(key, buf2), misc_keys[i].desc);
             putstr(datawin, 0, buf);
         }
@@ -2757,24 +2722,25 @@ dokeylist(void)
     if (keylist_putcmds(datawin, TRUE, GENERALCMD, IGNORECMD, keys_used)) {
         putstr(datawin, 0, "");
         putstr(datawin, 0, "General commands:");
-        (void) keylist_putcmds(datawin, FALSE, GENERALCMD,
-                               IGNORECMD, keys_used);
-    }
-
-    if (keylist_putcmds(datawin, TRUE, 0, GENERALCMD | IGNORECMD, keys_used)) {
-        putstr(datawin, 0, "");
-        putstr(datawin, 0, "Game commands:");
-        (void) keylist_putcmds(datawin, FALSE, 0,
-                               GENERALCMD | IGNORECMD,
+        (void) keylist_putcmds(datawin, FALSE, GENERALCMD, IGNORECMD,
                                keys_used);
     }
 
-    if (wizard && keylist_putcmds(datawin, TRUE,
-                                  WIZMODECMD, INTERNALCMD, keys_used)) {
+    if (keylist_putcmds(datawin, TRUE, 0, GENERALCMD | IGNORECMD,
+                        keys_used)) {
+        putstr(datawin, 0, "");
+        putstr(datawin, 0, "Game commands:");
+        (void) keylist_putcmds(datawin, FALSE, 0, GENERALCMD | IGNORECMD,
+                               keys_used);
+    }
+
+    if (wizard
+        && keylist_putcmds(datawin, TRUE, WIZMODECMD, INTERNALCMD,
+                           keys_used)) {
         putstr(datawin, 0, "");
         putstr(datawin, 0, "Debug mode commands:");
-        (void) keylist_putcmds(datawin, FALSE,
-                               WIZMODECMD, INTERNALCMD, keys_used);
+        (void) keylist_putcmds(datawin, FALSE, WIZMODECMD, INTERNALCMD,
+                               keys_used);
     }
 
     display_nhwindow(datawin, FALSE);
@@ -2871,10 +2837,9 @@ ecname_from_fn(int (*fn)(void))
 
 /* return extended command name (without leading '#') for command (*fn)() */
 const char *
-cmdname_from_func(
-    int (*fn)(void),  /* function whose command name is wanted */
-    char outbuf[],    /* place to store the result */
-    boolean fullname) /* False: just enough to disambiguate */
+cmdname_from_func(int (*fn)(void), /* function whose command name is wanted */
+                  char outbuf[],   /* place to store the result */
+                  boolean fullname) /* False: just enough to disambiguate */
 {
     const struct ext_func_tab *extcmd, *cmdptr = 0;
     const char *res = 0;
@@ -2927,23 +2892,23 @@ static struct {
     uchar key;
     const char *name;
 } const spkeys_binds[] = {
-    { NHKF_ESC,              '\033', (char *) 0 }, /* no binding */
-    { NHKF_GETDIR_SELF,      '.', "getdir.self" },
-    { NHKF_GETDIR_SELF2,     's', "getdir.self2" },
-    { NHKF_GETDIR_HELP,      '?', "getdir.help" },
-    { NHKF_GETDIR_MOUSE,     '_', "getdir.mouse" },
-    { NHKF_COUNT,            'n', "count" },
-    { NHKF_GETPOS_SELF,      '@', "getpos.self" },
-    { NHKF_GETPOS_PICK,      '.', "getpos.pick" },
-    { NHKF_GETPOS_PICK_Q,    ',', "getpos.pick.quick" },
-    { NHKF_GETPOS_PICK_O,    ';', "getpos.pick.once" },
-    { NHKF_GETPOS_PICK_V,    ':', "getpos.pick.verbose" },
+    { NHKF_ESC, '\033', (char *) 0 }, /* no binding */
+    { NHKF_GETDIR_SELF, '.', "getdir.self" },
+    { NHKF_GETDIR_SELF2, 's', "getdir.self2" },
+    { NHKF_GETDIR_HELP, '?', "getdir.help" },
+    { NHKF_GETDIR_MOUSE, '_', "getdir.mouse" },
+    { NHKF_COUNT, 'n', "count" },
+    { NHKF_GETPOS_SELF, '@', "getpos.self" },
+    { NHKF_GETPOS_PICK, '.', "getpos.pick" },
+    { NHKF_GETPOS_PICK_Q, ',', "getpos.pick.quick" },
+    { NHKF_GETPOS_PICK_O, ';', "getpos.pick.once" },
+    { NHKF_GETPOS_PICK_V, ':', "getpos.pick.verbose" },
     { NHKF_GETPOS_SHOWVALID, '$', "getpos.valid" },
-    { NHKF_GETPOS_AUTODESC,  '#', "getpos.autodescribe" },
-    { NHKF_GETPOS_MON_NEXT,  'm', "getpos.mon.next" },
-    { NHKF_GETPOS_MON_PREV,  'M', "getpos.mon.prev" },
-    { NHKF_GETPOS_OBJ_NEXT,  'o', "getpos.obj.next" },
-    { NHKF_GETPOS_OBJ_PREV,  'O', "getpos.obj.prev" },
+    { NHKF_GETPOS_AUTODESC, '#', "getpos.autodescribe" },
+    { NHKF_GETPOS_MON_NEXT, 'm', "getpos.mon.next" },
+    { NHKF_GETPOS_MON_PREV, 'M', "getpos.mon.prev" },
+    { NHKF_GETPOS_OBJ_NEXT, 'o', "getpos.obj.next" },
+    { NHKF_GETPOS_OBJ_PREV, 'O', "getpos.obj.prev" },
     { NHKF_GETPOS_DOOR_NEXT, 'd', "getpos.door.next" },
     { NHKF_GETPOS_DOOR_PREV, 'D', "getpos.door.prev" },
     { NHKF_GETPOS_UNEX_NEXT, 'x', "getpos.unexplored.next" },
@@ -2952,10 +2917,10 @@ static struct {
     { NHKF_GETPOS_VALID_PREV, 'Z', "getpos.valid.prev" },
     { NHKF_GETPOS_INTERESTING_NEXT, 'a', "getpos.all.next" },
     { NHKF_GETPOS_INTERESTING_PREV, 'A', "getpos.all.prev" },
-    { NHKF_GETPOS_HELP,      '?', "getpos.help" },
+    { NHKF_GETPOS_HELP, '?', "getpos.help" },
     { NHKF_GETPOS_LIMITVIEW, '"', "getpos.filter" },
-    { NHKF_GETPOS_MOVESKIP,  '*', "getpos.moveskip" },
-    { NHKF_GETPOS_MENU,      '!', "getpos.menu" }
+    { NHKF_GETPOS_MOVESKIP, '*', "getpos.moveskip" },
+    { NHKF_GETPOS_MENU, '!', "getpos.menu" }
 };
 
 boolean
@@ -3006,7 +2971,6 @@ key2txt(uchar c, char *txt) /* sufficiently long buffer */
         Strcpy(txt, visctrl((char) c));
     return txt;
 }
-
 
 void
 parseautocomplete(char *autocomplete, boolean condition)
@@ -3069,8 +3033,7 @@ all_options_autocomplete(strbuf_t *sbuf)
     for (efp = extcmdlist; efp->ef_txt; efp++)
         if ((efp->flags & AUTOCOMP_ADJ) != 0) {
             Sprintf(buf, "AUTOCOMPLETE=%s%s\n",
-                    (efp->flags & AUTOCOMPLETE) ? "" : "!",
-                    efp->ef_txt);
+                    (efp->flags & AUTOCOMPLETE) ? "" : "!", efp->ef_txt);
             strbuf_append(sbuf, buf);
         }
 }
@@ -3111,8 +3074,7 @@ lock_mouse_buttons(boolean savebtns)
 void
 reset_commands(boolean initial)
 {
-    static const char sdir[] = "hykulnjb><",
-                      sdir_swap_yz[] = "hzkulnjb><",
+    static const char sdir[] = "hykulnjb><", sdir_swap_yz[] = "hzkulnjb><",
                       ndir[] = "47896321><",
                       ndir_phone_layout[] = "41236987><";
     static const int ylist[] = {
@@ -3137,8 +3099,8 @@ reset_commands(boolean initial)
         if (backed_dir_cmd) {
             for (dir = 0; dir < N_DIRS; dir++) {
                 for (mode = 0; mode < N_MOVEMODES; mode++) {
-                    gc.Cmd.commands[back_dir_key[dir][mode]]
-                        = back_dir_cmd[dir][mode];
+                    gc.Cmd.commands[back_dir_key[dir][mode]] =
+                        back_dir_cmd[dir][mode];
                 }
             }
         }
@@ -3160,9 +3122,9 @@ reset_commands(boolean initial)
                perform the swap (or reverse previous one) */
             for (i = 0; i < SIZE(ylist); i++) {
                 c = ylist[i] & 0xff;
-                cmdtmp = gc.Cmd.commands[c];                /* tmp = [y] */
+                cmdtmp = gc.Cmd.commands[c];                 /* tmp = [y] */
                 gc.Cmd.commands[c] = gc.Cmd.commands[c + 1]; /* [y] = [z] */
-                gc.Cmd.commands[c + 1] = cmdtmp;            /* [z] = tmp */
+                gc.Cmd.commands[c + 1] = cmdtmp;             /* [z] = tmp */
             }
         }
         /* MSDOS compatibility mode (only applicable for num_pad) */
@@ -3179,8 +3141,8 @@ reset_commands(boolean initial)
 #endif
             /* FIXME: NHKF_DOINV2 ought to be implemented instead of this */
             c = M('0') & 0xff;
-            gc.Cmd.commands[c] = gc.Cmd.pcHack_compat ? gc.Cmd.commands['I']
-                                                      : 0;
+            gc.Cmd.commands[c] =
+                gc.Cmd.pcHack_compat ? gc.Cmd.commands['I'] : 0;
         }
         /* phone keypad layout (only applicable for num_pad) */
         flagtemp = (iflags.num_pad_mode & 2) ? gc.Cmd.num_pad : FALSE;
@@ -3189,12 +3151,12 @@ reset_commands(boolean initial)
             ++updated;
             /* phone_layout has been toggled */
             for (i = 0; i < 3; i++) {
-                c = '1' + i;             /* 1,2,3 <-> 7,8,9 */
-                cmdtmp = gc.Cmd.commands[c];                 /* tmp = [1] */
+                c = '1' + i;                 /* 1,2,3 <-> 7,8,9 */
+                cmdtmp = gc.Cmd.commands[c]; /* tmp = [1] */
                 gc.Cmd.commands[c] = gc.Cmd.commands[c + 6]; /* [1] = [7] */
                 gc.Cmd.commands[c + 6] = cmdtmp;             /* [7] = tmp */
-                c = (M('1') & 0xff) + i; /* M-1,M-2,M-3 <-> M-7,M-8,M-9 */
-                cmdtmp = gc.Cmd.commands[c];                 /* tmp = [M-1] */
+                c = (M('1') & 0xff) + i;     /* M-1,M-2,M-3 <-> M-7,M-8,M-9 */
+                cmdtmp = gc.Cmd.commands[c]; /* tmp = [M-1] */
                 gc.Cmd.commands[c] = gc.Cmd.commands[c + 6]; /* [M-1]=[M-7] */
                 gc.Cmd.commands[c + 6] = cmdtmp;             /* [M-7] = tmp */
             }
@@ -3205,8 +3167,8 @@ reset_commands(boolean initial)
     if (updated)
         gc.Cmd.serialno++;
     gc.Cmd.dirchars = !gc.Cmd.num_pad
-                       ? (!gc.Cmd.swap_yz ? sdir : sdir_swap_yz)
-                       : (!gc.Cmd.phone_layout ? ndir : ndir_phone_layout);
+                          ? (!gc.Cmd.swap_yz ? sdir : sdir_swap_yz)
+                          : (!gc.Cmd.phone_layout ? ndir : ndir_phone_layout);
     gc.Cmd.alphadirchars = !gc.Cmd.num_pad ? gc.Cmd.dirchars : sdir;
 
     /* back up the commands & keys overwritten by new movement keys */
@@ -3215,15 +3177,19 @@ reset_commands(boolean initial)
             uchar di = (uchar) gc.Cmd.dirchars[dir];
 
             if (!gc.Cmd.num_pad) {
-                if (mode == MV_RUN) di = highc(di);
-                else if (mode == MV_RUSH) di = C(di);
+                if (mode == MV_RUN)
+                    di = highc(di);
+                else if (mode == MV_RUSH)
+                    di = C(di);
             } else {
-                if (mode == MV_RUN) di = M(di);
-                else if (mode == MV_RUSH) di = M(di);
+                if (mode == MV_RUN)
+                    di = M(di);
+                else if (mode == MV_RUSH)
+                    di = M(di);
             }
             back_dir_key[dir][mode] = di;
-            back_dir_cmd[dir][mode]
-                = (struct ext_func_tab *) gc.Cmd.commands[di];
+            back_dir_cmd[dir][mode] =
+                (struct ext_func_tab *) gc.Cmd.commands[di];
             gc.Cmd.commands[di] = (struct ext_func_tab *) 0;
         }
     }
@@ -3258,8 +3224,12 @@ update_rest_on_space(void)
        description get shown by help menu's "Info on what a given key does"
        (which runs the '&' command) and "Full list of keyboard commands" */
     static const struct ext_func_tab restonspace = {
-        ' ', "wait", "rest one move via 'rest_on_space' option",
-        donull, (IFBURIED | CMD_M_PREFIX), "waiting"
+        ' ',
+        "wait",
+        "rest one move via 'rest_on_space' option",
+        donull,
+        (IFBURIED | CMD_M_PREFIX),
+        "waiting"
     };
     static const struct ext_func_tab *unrestonspace = 0;
     const struct ext_func_tab *bound_f = gc.Cmd.commands[' '];
@@ -3318,14 +3288,12 @@ randomkey(void)
         break;
     case 10:
     case 11:
-    case 12:
-        {
-            int d = rn2(N_DIRS);
-            int m = rn2(7) ? MV_WALK : (!rn2(3) ? MV_RUSH : MV_RUN);
+    case 12: {
+        int d = rn2(N_DIRS);
+        int m = rn2(7) ? MV_WALK : (!rn2(3) ? MV_RUSH : MV_RUN);
 
-            c = cmd_from_dir(d, m);
-        }
-        break;
+        c = cmd_from_dir(d, m);
+    } break;
     case 13:
         c = (char) rn1('9' - '0' + 1, '0');
         break;
@@ -3395,7 +3363,7 @@ rhack(int key)
 
     iflags.menu_requested = FALSE;
     svc.context.nopick = 0;
- got_prefix_input:
+got_prefix_input:
 #ifdef SAFERHANGUP
     if (program_state.done_hup)
         end_of_input();
@@ -3418,8 +3386,7 @@ rhack(int key)
     }
 
     /* if there's no command, there's nothing to do except reset */
-    if (!key || key == (char) 0377
-        || key == gc.Cmd.spkeys[NHKF_ESC]) {
+    if (!key || key == (char) 0377 || key == gc.Cmd.spkeys[NHKF_ESC]) {
         if (key == gc.Cmd.spkeys[NHKF_ESC])
             /* don't perform next sanity check if player typed ESC for
                the current command, similar to handling for CMD_INSANE
@@ -3437,7 +3404,7 @@ rhack(int key)
         const struct ext_func_tab *tlist;
         int res;
 
- do_cmdq_extcmd:
+    do_cmdq_extcmd:
         if (cmdq_ec)
             tlist = cmdq_ec;
         else
@@ -3450,13 +3417,14 @@ rhack(int key)
                 reset_cmd_vars(TRUE);
                 res = ECMD_OK;
             } else if (prefix_seen && !(tlist->flags & PREFIXCMD)
-                       && !(tlist->flags & (was_m_prefix ? CMD_M_PREFIX
-                                                         : CMD_gGF_PREFIX))) {
+                       && !(tlist->flags
+                            & (was_m_prefix ? CMD_M_PREFIX
+                                            : CMD_gGF_PREFIX))) {
                 char pfxidx = cmd_from_func(prefix_seen->ef_funct);
                 const char *which = (pfxidx != 0) ? visctrl(pfxidx)
                                     : (prefix_seen->ef_funct == do_reqmenu)
-                                      ? "move-no-pickup or request-menu"
-                                      : prefix_seen->ef_txt;
+                                        ? "move-no-pickup or request-menu"
+                                        : prefix_seen->ef_txt;
 
                 /*
                  * We got a prefix previously and looped for another
@@ -3472,8 +3440,8 @@ rhack(int key)
                     boolean up = (ch == '<' || tlist->ef_funct == doup),
                             down = (ch == '>' || tlist->ef_funct == dodown);
 
-                    pline(
-                "The '%s' prefix should be followed by a movement command%s.",
+                    pline("The '%s' prefix should be followed by a movement "
+                          "command%s.",
                           which,
                           (up || down) ? " other than up or down" : "");
                 }
@@ -3534,7 +3502,8 @@ rhack(int key)
                     /* not a movement command, but a move prefix earlier? */
                     ; /* just do nothing */
                 } else if (((gd.domove_attempting
-                             & (DOMOVE_RUSH | DOMOVE_WALK)) != 0L)
+                             & (DOMOVE_RUSH | DOMOVE_WALK))
+                            != 0L)
                            && !svc.context.travel && !dxdy_moveok()) {
                     /* trying to move diagonally as a grid bug */
                     You_cant("get there from here...");
@@ -3684,11 +3653,8 @@ redraw_cmd(char c)
  * Returns non-zero if coordinates in cc are valid.
  */
 int
-get_adjacent_loc(
-    const char *prompt,
-    const char *emsg,
-    coordxy x, coordxy y,
-    coord *cc)
+get_adjacent_loc(const char *prompt, const char *emsg, coordxy x, coordxy y,
+                 coord *cc)
 {
     coordxy new_x, new_y;
     if (!getdir(prompt)) {
@@ -3722,8 +3688,8 @@ getdir(const char *s)
             if (!cmdq->dirz) {
                 dirsym = gc.Cmd.dirchars[xytod(cmdq->dirx, cmdq->diry)];
             } else {
-                dirsym = gc.Cmd.dirchars[(cmdq->dirz > 0) ? DIR_DOWN
-                                                          : DIR_UP];
+                dirsym =
+                    gc.Cmd.dirchars[(cmdq->dirz > 0) ? DIR_DOWN : DIR_UP];
             }
         } else if (cmdq->typ == CMDQ_KEY) {
             dirsym = cmdq->key;
@@ -3736,7 +3702,7 @@ getdir(const char *s)
         goto got_dirsym;
     }
 
- retry:
+retry:
     program_state.input_state = getdirInp;
     if (gi.in_doagain || *readchar_queue)
         dirsym = readchar();
@@ -3753,7 +3719,7 @@ getdir(const char *s)
     if (!gi.in_doagain)
         cmdq_add_key(CQ_REPEAT, dirsym);
 
- got_dirsym:
+got_dirsym:
     if (dirsym == gc.Cmd.spkeys[NHKF_GETDIR_SELF]
         || dirsym == gc.Cmd.spkeys[NHKF_GETDIR_SELF2]) {
         u.dx = u.dy = u.dz = 0;
@@ -3780,12 +3746,13 @@ getdir(const char *s)
          * locations relative to each other so ruin the memory aid of
          * "," being left of ".".)
          */
-        Sprintf(qbuf,
+        Sprintf(
+            qbuf,
             "desired location, then type '%s' for left click, '%s' for right",
-                /* visctrl() cycles through several static buffers for its
-                   return value so using two in the same expression is ok */
-                visctrl(gc.Cmd.spkeys[NHKF_GETPOS_PICK_Q]), /* ',' */
-                visctrl(gc.Cmd.spkeys[NHKF_GETPOS_PICK])); /* '.' */
+            /* visctrl() cycles through several static buffers for its
+               return value so using two in the same expression is ok */
+            visctrl(gc.Cmd.spkeys[NHKF_GETPOS_PICK_Q]), /* ',' */
+            visctrl(gc.Cmd.spkeys[NHKF_GETPOS_PICK]));  /* '.' */
         cc.x = u.ux, cc.y = u.uy; /* starting cursor location for getpos() */
         pos = getpos(&cc, TRUE, qbuf);
 
@@ -3820,7 +3787,7 @@ getdir(const char *s)
                    never happen; just show their default values */
                 impossible("getpos successful but not one of [.,;:] (%d)",
                            pos);
-                mod = 0; /* neither CLICK_1 nor CLICK_2 */
+                mod = 0;  /* neither CLICK_1 nor CLICK_2 */
                 pos = -1; /* return failure */
                 break;
             }
@@ -3834,10 +3801,10 @@ getdir(const char *s)
         if (!strchr(quitchars, dirsym)) {
             help_requested = (dirsym == gc.Cmd.spkeys[NHKF_GETDIR_HELP]);
             if (help_requested || iflags.cmdassist) {
-                did_help = help_dir((s && *s == '^') ? dirsym : '\0',
-                                    gc.Cmd.spkeys[NHKF_ESC],
-                                    help_requested ? (const char *) 0
-                                    : "Invalid direction key!");
+                did_help = help_dir(
+                    (s && *s == '^') ? dirsym : '\0', gc.Cmd.spkeys[NHKF_ESC],
+                    help_requested ? (const char *) 0
+                                   : "Invalid direction key!");
                 if (help_requested)
                     goto retry;
             }
@@ -3871,8 +3838,7 @@ show_direction_keys(
         putstr(win, 0, buf);
         putstr(win, 0, "             |   ");
         Sprintf(buf, "          %s- %c -%s",
-                visctrl(cmd_from_func(do_move_west)),
-                centerchar,
+                visctrl(cmd_from_func(do_move_west)), centerchar,
                 visctrl(cmd_from_func(do_move_east)));
         putstr(win, 0, buf);
         putstr(win, 0, "             |   ");
@@ -3887,8 +3853,7 @@ show_direction_keys(
         putstr(win, 0, buf);
         putstr(win, 0, "           \\ | / ");
         Sprintf(buf, "          %s- %c -%s",
-                visctrl(cmd_from_func(do_move_west)),
-                centerchar,
+                visctrl(cmd_from_func(do_move_west)), centerchar,
                 visctrl(cmd_from_func(do_move_east)));
         putstr(win, 0, buf);
         putstr(win, 0, "           / | \\ ");
@@ -3904,10 +3869,8 @@ show_direction_keys(
    an invalid direction after a prefix key ('F', 'g', 'm', &c), which
    might be bogus but could be up, down, or self when not applicable */
 staticfn boolean
-help_dir(
-    char sym,
-    uchar spkey, /* actual key; either prefix or ESC */
-    const char *msg)
+help_dir(char sym, uchar spkey, /* actual key; either prefix or ESC */
+         const char *msg)
 {
     static const char wiz_only_list[] = "EFGIVW";
     char ctrl;
@@ -3928,9 +3891,9 @@ help_dir(
     /* how = " at"; */ /* for "<action> at yourself"; not used for up/down */
 
     buf[0] = '\0';
-#if 0   /* Since prefix keys got 'promoted' to commands, feedback for
-         * invalid prefix is done in rhack() these days.
-         */
+#if 0 /* Since prefix keys got 'promoted' to commands, feedback for \
+       * invalid prefix is done in rhack() these days.              \
+       */
     /* for movement prefix followed by '.' or (numpad && 's') to mean 'self';
        note: '-' for hands (inventory form of 'self') is not handled here */
     if (prefixhandling
@@ -3978,27 +3941,30 @@ help_dir(
 
     if (!prefixhandling && (letter(sym) || sym == '[')) {
         /* '[': old 'cmdhelp' showed ESC as ^[ */
-        sym = highc(sym); /* @A-Z[ (note: letter() accepts '@') */
+        sym = highc(sym);       /* @A-Z[ (note: letter() accepts '@') */
         ctrl = (sym - 'A') + 1; /* 0-27 (note: 28-31 aren't applicable) */
         if ((explain = dowhatdoes_core(ctrl, buf2)) != 0
             && (!strchr(wiz_only_list, sym) || wizard)) {
             Sprintf(buf, "Are you trying to use ^%c%s?", sym,
-                    strchr(wiz_only_list, sym) ? ""
+                    strchr(wiz_only_list, sym)
+                        ? ""
                         : " as specified in the Guidebook");
             putstr(win, 0, buf);
             putstr(win, 0, "");
             putstr(win, 0, explain);
             putstr(win, 0, "");
-            putstr(win, 0,
-                  "To use that command, hold down the <Ctrl> key as a shift");
+            putstr(
+                win, 0,
+                "To use that command, hold down the <Ctrl> key as a shift");
             Sprintf(buf, "and press the <%c> key.", sym);
             putstr(win, 0, buf);
             putstr(win, 0, "");
         }
     }
 
-    Sprintf(buf, "Valid direction keys%s%s%s are:",
-            prefixhandling ? " to " : "", prefixhandling ? dothat : "",
+    Sprintf(buf,
+            "Valid direction keys%s%s%s are:", prefixhandling ? " to " : "",
+            prefixhandling ? dothat : "",
             NODIAG(u.umonnum) ? " in your current form" : "");
     putstr(win, 0, buf);
     show_direction_keys(win, !prefixhandling ? '.' : ' ', NODIAG(u.umonnum));
@@ -4014,7 +3980,7 @@ help_dir(
         if (!prefixhandling) {
             int selfi = gc.Cmd.num_pad ? NHKF_GETDIR_SELF2 : NHKF_GETDIR_SELF;
 
-            Sprintf(buf,   "       %4s  direct at yourself",
+            Sprintf(buf, "       %4s  direct at yourself",
                     visctrl(gc.Cmd.spkeys[selfi]));
             putstr(win, 0, buf);
         }
@@ -4189,22 +4155,21 @@ there_cmd_menu_self(winid win, coordxy x, coordxy y, int *act UNUSED)
     if (IS_THRONE(typ))
         mcmd_addmenu(win, MCMD_SIT, "Sit on the throne"), ++K;
     if (IS_ALTAR(typ))
-        mcmd_addmenu(win, MCMD_OFFER, "Sacrifice something on the altar"), ++K;
+        mcmd_addmenu(win, MCMD_OFFER, "Sacrifice something on the altar"),
+            ++K;
 
     if (stway && stway->up) {
-        Sprintf(buf, "Go up the %s",
-                stway->isladder ? "ladder" : "stairs");
+        Sprintf(buf, "Go up the %s", stway->isladder ? "ladder" : "stairs");
         mcmd_addmenu(win, MCMD_UP, buf), ++K;
     }
     if (stway && !stway->up) {
-        Sprintf(buf, "Go down the %s",
-                stway->isladder ? "ladder" : "stairs");
+        Sprintf(buf, "Go down the %s", stway->isladder ? "ladder" : "stairs");
         mcmd_addmenu(win, MCMD_DOWN, buf), ++K;
     }
     if (u.usteed) { /* another movement choice */
         Sprintf(buf, "Dismount %s",
-                x_monnam(u.usteed, ARTICLE_THE, (char *) 0,
-                         SUPPRESS_SADDLE, FALSE));
+                x_monnam(u.usteed, ARTICLE_THE, (char *) 0, SUPPRESS_SADDLE,
+                         FALSE));
         mcmd_addmenu(win, MCMD_DISMOUNT, buf), ++K;
     }
 
@@ -4235,7 +4200,6 @@ there_cmd_menu_self(winid win, coordxy x, coordxy y, int *act UNUSED)
         }
     }
 
-
     if (gi.invent) {
         mcmd_addmenu(win, MCMD_INVENTORY, "Inventory"), ++K;
         mcmd_addmenu(win, MCMD_DROP, "Drop items"), ++K;
@@ -4249,19 +4213,15 @@ there_cmd_menu_self(winid win, coordxy x, coordxy y, int *act UNUSED)
 
     if ((ttmp = t_at(x, y)) != 0 && ttmp->tseen) {
         if (ttmp->ttyp != VIBRATING_SQUARE)
-            mcmd_addmenu(win, MCMD_UNTRAP_HERE,
-                         "Attempt to disarm trap"), ++K;
+            mcmd_addmenu(win, MCMD_UNTRAP_HERE, "Attempt to disarm trap"),
+                ++K;
     }
     return K;
 }
 
 /* add entries to there_cmd_menu, when x,y is next to hero */
 staticfn int
-there_cmd_menu_next2u(
-    winid win,
-    coordxy x, coordxy y,
-    int mod,
-    int *act)
+there_cmd_menu_next2u(winid win, coordxy x, coordxy y, int mod, int *act)
 {
     int K = 0;
     char buf[BUFSZ];
@@ -4289,8 +4249,8 @@ there_cmd_menu_next2u(
             }
             /* unfortunately there's no tknown flag for doors (or chests)
                to remember whether a trap had been found */
-            mcmd_addmenu(win, MCMD_UNTRAP_DOOR,
-                         "Search the door for a trap"), ++K;
+            mcmd_addmenu(win, MCMD_UNTRAP_DOOR, "Search the door for a trap"),
+                ++K;
             /* [what about #force?] */
             mcmd_addmenu(win, MCMD_KICK_DOOR, "Kick the door"), ++K;
         } else if ((dm & D_ISOPEN) && (mod == CLICK_2)) {
@@ -4304,8 +4264,8 @@ there_cmd_menu_next2u(
     if ((ttmp = t_at(x, y)) != 0 && ttmp->tseen) {
         mcmd_addmenu(win, MCMD_LOOK_TRAP, "Examine trap"), ++K;
         if (ttmp->ttyp != VIBRATING_SQUARE)
-            mcmd_addmenu(win, MCMD_UNTRAP_TRAP,
-                                 "Attempt to disarm trap"), ++K;
+            mcmd_addmenu(win, MCMD_UNTRAP_TRAP, "Attempt to disarm trap"),
+                ++K;
         mcmd_addmenu(win, MCMD_MOVE_DIR, "Move on the trap"), ++K;
     }
 
@@ -4316,8 +4276,8 @@ there_cmd_menu_next2u(
     if (mtmp && !canspotmon(mtmp))
         mtmp = 0;
     if (mtmp && which_armor(mtmp, W_SADDLE)) {
-        char *mnam = x_monnam(mtmp, ARTICLE_THE, (char *) 0,
-                              SUPPRESS_SADDLE, FALSE);
+        char *mnam =
+            x_monnam(mtmp, ARTICLE_THE, (char *) 0, SUPPRESS_SADDLE, FALSE);
 
         if (!u.usteed) {
             Sprintf(buf, "Ride %s", mnam);
@@ -4338,8 +4298,7 @@ there_cmd_menu_next2u(
         Sprintf(buf, "Swap places with %s", mon_nam(mtmp));
         mcmd_addmenu(win, MCMD_MOVE_DIR, buf), ++K;
 
-        Sprintf(buf, "%s %s",
-                !has_mgivenname(mtmp) ? "Name" : "Rename",
+        Sprintf(buf, "%s %s", !has_mgivenname(mtmp) ? "Name" : "Rename",
                 mon_nam(mtmp));
         mcmd_addmenu(win, MCMD_NAME, buf), ++K;
     }
@@ -4362,8 +4321,7 @@ there_cmd_menu_far(winid win, coordxy x, coordxy y, int mod)
     int K = 0;
 
     if (mod == CLICK_1) {
-        if (linedup(u.ux, u.uy, x, y, 1)
-            && dist2(u.ux, u.uy, x, y) < 18*18)
+        if (linedup(u.ux, u.uy, x, y, 1) && dist2(u.ux, u.uy, x, y) < 18 * 18)
             mcmd_addmenu(win, MCMD_THROW_OBJ, "Throw something"), ++K;
 
         mcmd_addmenu(win, MCMD_TRAVEL, "Travel here"), ++K;
@@ -4372,11 +4330,8 @@ there_cmd_menu_far(winid win, coordxy x, coordxy y, int mod)
 }
 
 staticfn int
-there_cmd_menu_common(
-    winid win,
-    coordxy x, coordxy y,
-    int mod,
-    int *act UNUSED)
+there_cmd_menu_common(winid win, coordxy x, coordxy y, int mod,
+                      int *act UNUSED)
 {
     int K = 0;
 
@@ -4391,9 +4346,9 @@ there_cmd_menu_common(
 
 /* queue up command(s) to perform #therecmdmenu action */
 staticfn void
-act_on_act(
-    int act,                /* action */
-    coordxy dx, coordxy dy) /* delta to adjacent spot (farther sometimes) */
+act_on_act(int act, /* action */
+           coordxy dx,
+           coordxy dy) /* delta to adjacent spot (farther sometimes) */
 {
     struct obj *otmp;
     int dir;
@@ -4500,7 +4455,8 @@ act_on_act(
     case MCMD_NAME:
         cmdq_add_ec(CQ_CANNED, docallcmd);
         cmdq_add_key(CQ_CANNED, 'm'); /* name a monster */
-        cmdq_add_dir(CQ_CANNED, dx, dy, 0); /* getpos() uses u.ux+dx,u.uy+dy */
+        cmdq_add_dir(CQ_CANNED, dx, dy,
+                     0); /* getpos() uses u.ux+dx,u.uy+dy */
         break;
     case MCMD_QUAFF:
         cmdq_add_ec(CQ_CANNED, dodrink);
@@ -4644,8 +4600,8 @@ click_to_cmd(coordxy x, coordxy y, int mod)
     gc.clicklook_cc.x = x;
     gc.clicklook_cc.y = y;
 
-    if (gc.Cmd.mousebtn[mod-1])
-        cmdq_add_ec(CQ_CANNED, gc.Cmd.mousebtn[mod-1]->ef_funct);
+    if (gc.Cmd.mousebtn[mod - 1])
+        cmdq_add_ec(CQ_CANNED, gc.Cmd.mousebtn[mod - 1]->ef_funct);
 }
 
 staticfn int
@@ -4755,12 +4711,12 @@ get_count(
     long cnt = 0L, first = inkey ? (long) (inkey - '0') : 0L;
     boolean backspaced = FALSE, showzero = TRUE,
             /* should "Count: 123" go into message history? */
-            historicmsg = (gc_flags & GC_SAVEHIST) != 0,
+        historicmsg = (gc_flags & GC_SAVEHIST) != 0,
             /* put "Count: N" into mesg hist unless N is the same as the
                [first digit] value passed in via 'inkey' */
-            conditionalmsg = (gc_flags & GC_CONDHIST) != 0,
+        conditionalmsg = (gc_flags & GC_CONDHIST) != 0,
             /* normally "Count: 12" isn't echoed until the second digit */
-            echoalways = (gc_flags & GC_ECHOFIRST) != 0;
+        echoalways = (gc_flags & GC_ECHOFIRST) != 0;
     /* this should be done in port code so that we have erase_char
        and kill_char available; we can at least fake erase_char */
 #define STANDBY_erase_char '\177'
@@ -4850,8 +4806,8 @@ parse(void)
            and meta keystroke "n<count>M-<character>" */
         program_state.input_state = commandInp;
 
-        foo = get_count((char *) 0, '\0', LARGEST_INT,
-                        &gc.command_count, GC_NOFLAGS);
+        foo = get_count((char *) 0, '\0', LARGEST_INT, &gc.command_count,
+                        GC_NOFLAGS);
     }
     gl.last_command_count = gc.command_count;
 
@@ -4861,7 +4817,8 @@ parse(void)
         gl.last_command_count = 0;
     } else if (gi.in_doagain) {
         gc.command_count = gl.last_command_count;
-    } else if (foo && gc.Cmd.commands[foo & 0xff]
+    } else if (foo
+               && gc.Cmd.commands[foo & 0xff]
                /* these shouldn't go into the do-again buffer */
                && (gc.Cmd.commands[foo & 0xff]->ef_funct == do_repeat
                    || gc.Cmd.commands[foo & 0xff]->ef_funct == doprev_message
@@ -4890,9 +4847,8 @@ parse(void)
    the return value so we should be safe using `void' unconditionally */
 /*ARGUSED*/
 void
-hangup(
-    int sig_unused UNUSED)   /* called as signal() handler, so sent
-                              * at least one arg */
+hangup(int sig_unused UNUSED) /* called as signal() handler, so sent
+                               * at least one arg */
 {
     if (program_state.exiting)
         program_state.in_moveloop = 0;
@@ -4906,8 +4862,7 @@ hangup(
        must continue running longer before attempting a hangup save. */
     program_state.done_hup++;
     /* defer hangup iff game appears to be in progress */
-    if (program_state.in_moveloop
-        && program_state.something_worth_saving)
+    if (program_state.in_moveloop && program_state.something_worth_saving)
         return;
 #endif /* SAFERHANGUP */
     end_of_input();
@@ -4991,14 +4946,14 @@ readchar_core(coordxy *x, coordxy *y, int *mod)
             sym = '\033';
         else if (sym != '\033')
             sym |= 0200; /* force 8th bit on */
-#endif /*ALTMETA*/
+#endif                   /*ALTMETA*/
     } else if (sym == 0) {
         /* click event */
         gc.clicklook_cc.x = gc.clicklook_cc.y = -1;
         click_to_cmd(*x, *y, *mod);
     }
 
- readchar_done:
+readchar_done:
     /* next readchar() will be for an ordinary char unless parse()
        sets this back to non-zero */
     program_state.input_state = otherInp;
@@ -5128,8 +5083,8 @@ staticfn boolean
 yn_menuable_resp(const char *resp)
 {
     return iflags.query_menu && iflags.window_inited
-        && (resp == ynchars || resp == ynqchars || resp == ynaqchars
-            || resp == rightleftchars || resp == hidespinchars);
+           && (resp == ynchars || resp == ynqchars || resp == ynaqchars
+               || resp == rightleftchars || resp == hidespinchars);
 }
 
 staticfn void
@@ -5139,22 +5094,15 @@ yn_func_menu_opt(winid win, char key, const char *text, char def)
 
     any = cg.zeroany;
     any.a_char = key;
-    add_menu(win, &nul_glyphinfo, &any, key, 0,
-             ATR_NONE, NO_COLOR, text,
-             (def == key) ? MENU_ITEMFLAGS_SELECTED
-                          : MENU_ITEMFLAGS_NONE);
-
+    add_menu(win, &nul_glyphinfo, &any, key, 0, ATR_NONE, NO_COLOR, text,
+             (def == key) ? MENU_ITEMFLAGS_SELECTED : MENU_ITEMFLAGS_NONE);
 }
 
 /* use a menu to ask a specific response to a query.
    returns TRUE if the menu was shown to the user.
    puts the response char into res. */
 staticfn boolean
-yn_function_menu(
-    const char *query,
-    const char *resp,
-    char def,
-    char *res)
+yn_function_menu(const char *query, const char *resp, char def, char *res)
 {
     if (yn_menuable_resp(resp)) {
         winid win = create_nhwindow(NHW_MENU);
@@ -5202,11 +5150,7 @@ yn_function_menu(
  *   window port causing a buffer overflow there.
  */
 char
-yn_function(
-    const char *query,
-    const char *resp,
-    char def,
-    boolean addcmdq)
+yn_function(const char *query, const char *resp, char def, boolean addcmdq)
 {
     char res = '\033', qbuf[QBUFSZ];
     struct _cmd_queue cq, *cmdq;
@@ -5284,10 +5228,7 @@ yn_function(
 /* for paranoid_confirm:quit,die,attack,&c prompting; allows yes, n|no,
    or q|quit; result is one of 'y' or 'n' or 'q'; ESC yields 'q' */
 char
-paranoid_ynq(
-    boolean be_paranoid,
-    const char *prompt,
-    boolean accept_q)
+paranoid_ynq(boolean be_paranoid, const char *prompt, boolean accept_q)
 {
     char c = 'n'; /* default result */
 
@@ -5297,12 +5238,12 @@ paranoid_ynq(
     if (be_paranoid) {
         char pbuf[BUFSZ], qbuf[QBUFSZ], ans[BUFSZ];
         const char *promptprefix = "", /* empty for first iteration */
-            *responsetype = ParanoidConfirm ? (accept_q ? "[yes|no|quit]"
-                                               : "[yes|no]")
-                                            /* default of 'n' is shown for
-                                             * the !ParanoidConfirm cases */
-                                            : (accept_q ? "[yes|n|q] (n)"
-                                               : "[yes|n] (n)");
+            *responsetype =
+                ParanoidConfirm
+                    ? (accept_q ? "[yes|no|quit]" : "[yes|no]")
+                    /* default of 'n' is shown for
+                     * the !ParanoidConfirm cases */
+                    : (accept_q ? "[yes|n|q] (n)" : "[yes|n] (n)");
         int k, trylimit = 6; /* 1 normal, 5 more with "Yes or No:" prefix */
 
         copynchars(pbuf, prompt, BUFSZ - 1);
