@@ -457,10 +457,12 @@ moveloop_core(void)
      * is created beneath the hero's feet during the current turn. */
     boolean on_elbereth = (sengr_at("Elbereth", u.ux, u.uy, TRUE) != 0);
     if (on_elbereth != gv.last_elbereth_state) {
-        if (on_elbereth)
-            pline("You feel safer.");
-        else
-            pline("You feel vulnerable.");
+        if (flags.verbose) {
+            if (on_elbereth)
+                pline("You feel safer.");
+            else
+                pline("You feel vulnerable.");
+        }
         gv.last_elbereth_state = on_elbereth;
         /* Force a status update so the bar reflects the new state visually
          * without delay */
