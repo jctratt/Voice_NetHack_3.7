@@ -1,0 +1,22 @@
+# Elbereth Status Bar Condition for NetHack 3.7
+
+This branch implements a dedicated status line condition for Elbereth engravings, providing real-time feedback on the hero's position relative to protective wards.
+
+## Overview
+Standing on a valid Elbereth engraving (one that monsters actually fear) is a critical survival mechanic. This feature surfaces that information directly to the status bar, following NetHack 3.7's unified condition system.
+
+## Implementation Details
+- **Condition Mask**: Uses a new bitmask `BL_MASK_ELBERETH (0x40000000L)` in the `blconditions` system.
+- **Reliable Detection**: Uses the well-established `sengr_at()` function to ensure the status only activates for *magically significant* engravings (e.g. it correctly ignores headstones or non-"Elbereth" engravings).
+- **Responsive Display**: The status appears, disappears, or shortens (`Elbereth` -> `Elbth` -> `El`) dynamically as the engraving erodes or the hero moves.
+
+## Status Column
+By default, the condition appears in the status bar's condition group. It can be toggled or styled like any other 3.7 condition:
+```
+OPTIONS=condition:elbereth/red
+```
+
+## Contribution Principles
+- **Style**: Code follows NetHack 3.7 standards (using 3-space indentation and standard `sengr_at` calls).
+- **Minimal Impact**: Affects only `include/botl.h` and `src/botl.c`.
+- **Vanilla-Friendly**: Does not introduce any new global variables, save-file changes, or invasive gameplay hooks.
