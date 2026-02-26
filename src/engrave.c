@@ -7,35 +7,35 @@
 
 /* doengrave() data */
 struct _doengrave_ctx {
-    boolean dengr;    /* TRUE if we wipe out the current engraving */
-    boolean doblind;  /* TRUE if engraving blinds the player */
-    boolean doknown;  /* TRUE if we identify the stylus */
-    boolean eow;      /* TRUE if we are overwriting oep */
-    boolean jello;    /* TRUE if we are engraving in slime */
-    boolean ptext;    /* TRUE if we must prompt for engrave text */
-    boolean teleengr; /* TRUE if we move the old engraving */
-    boolean zapwand;  /* TRUE if we remove a wand charge */
+    boolean dengr;       /* TRUE if we wipe out the current engraving */
+    boolean doblind;     /* TRUE if engraving blinds the player */
+    boolean doknown;     /* TRUE if we identify the stylus */
+    boolean eow;         /* TRUE if we are overwriting oep */
+    boolean jello;       /* TRUE if we are engraving in slime */
+    boolean ptext;       /* TRUE if we must prompt for engrave text */
+    boolean teleengr;    /* TRUE if we move the old engraving */
+    boolean zapwand;     /* TRUE if we remove a wand charge */
     boolean disprefresh; /* TRUE if the display needs a refresh */
-    boolean frosted;  /* TRUE if engraving on ice */
-    boolean adding;   /* TRUE if adding to existing engraving */
+    boolean frosted;     /* TRUE if engraving on ice */
+    boolean adding;      /* TRUE if adding to existing engraving */
 
-    int ret;          /* doengrave return value */
-    int type;         /* Type of engraving made */
-    int oetype;       /* will be set to type of current engraving */
+    int ret;    /* doengrave return value */
+    int type;   /* Type of engraving made */
+    int oetype; /* will be set to type of current engraving */
 
     struct obj *otmp; /* Object selected with which to engrave */
-    struct engr* oep; /* The current engraving */
+    struct engr *oep; /* The current engraving */
 
-    char buf[BUFSZ];          /* Buffer for final/poly engraving text */
-    char ebuf[BUFSZ];         /* Buffer for initial engraving text */
-    char fbuf[BUFSZ];         /* Buffer for "your fingers" */
-    char qbuf[QBUFSZ];        /* Buffer for query text */
+    char buf[BUFSZ];            /* Buffer for final/poly engraving text */
+    char ebuf[BUFSZ];           /* Buffer for initial engraving text */
+    char fbuf[BUFSZ];           /* Buffer for "your fingers" */
+    char qbuf[QBUFSZ];          /* Buffer for query text */
     char post_engr_text[BUFSZ]; /* Text displayed after engraving prompt */
-    char *writer;      /* text of item used for writing */
-    const char *everb; /* Present tense of engraving type */
-    const char *eloc;  /* Where the engraving is (ie dust/floor/...) */
+    char *writer;               /* text of item used for writing */
+    const char *everb;          /* Present tense of engraving type */
+    const char *eloc; /* Where the engraving is (ie dust/floor/...) */
 
-    size_t len;          /* # of nonspace chars of new engraving text */
+    size_t len; /* # of nonspace chars of new engraving text */
 };
 
 staticfn int stylus_ok(struct obj *);
@@ -65,61 +65,26 @@ random_engraving(char *outbuf)
 static const struct {
     char wipefrom;
     const char *wipeto;
-} rubouts[] = { { 'A', "^" },
-                { 'B', "Pb[" },
-                { 'C', "(" },
-                { 'D', "|)[" },
-                { 'E', "|FL[_" },
-                { 'F', "|-" },
-                { 'G', "C(" },
-                { 'H', "|-" },
-                { 'I', "|" },
-                { 'K', "|<" },
-                { 'L', "|_" },
-                { 'M', "|" },
-                { 'N', "|\\" },
-                { 'O', "C(" },
-                { 'P', "F" },
-                { 'Q', "C(" },
-                { 'R', "PF" },
-                { 'T', "|" },
-                { 'U', "J" },
-                { 'V', "/\\" },
-                { 'W', "V/\\" },
-                { 'Z', "/" },
-                { 'b', "|" },
-                { 'd', "c|" },
-                { 'e', "c" },
-                { 'g', "c" },
-                { 'h', "n" },
-                { 'j', "i" },
-                { 'k', "|" },
-                { 'l', "|" },
-                { 'm', "nr" },
-                { 'n', "r" },
-                { 'o', "c" },
-                { 'q', "c" },
-                { 'w', "v" },
-                { 'y', "v" },
-                { ':', "." },
-                { ';', ",:" },
-                { ',', "." },
-                { '=', "-" },
-                { '+', "-|" },
-                { '*', "+" },
-                { '@', "0" },
-                { '0', "C(" },
-                { '1', "|" },
-                { '6', "o" },
-                { '7', "/" },
-                { '8', "3o" } };
+} rubouts[] = {
+    { 'A', "^" },     { 'B', "Pb[" }, { 'C', "(" },  { 'D', "|)[" },
+    { 'E', "|FL[_" }, { 'F', "|-" },  { 'G', "C(" }, { 'H', "|-" },
+    { 'I', "|" },     { 'K', "|<" },  { 'L', "|_" }, { 'M', "|" },
+    { 'N', "|\\" },   { 'O', "C(" },  { 'P', "F" },  { 'Q', "C(" },
+    { 'R', "PF" },    { 'T', "|" },   { 'U', "J" },  { 'V', "/\\" },
+    { 'W', "V/\\" },  { 'Z', "/" },   { 'b', "|" },  { 'd', "c|" },
+    { 'e', "c" },     { 'g', "c" },   { 'h', "n" },  { 'j', "i" },
+    { 'k', "|" },     { 'l', "|" },   { 'm', "nr" }, { 'n', "r" },
+    { 'o', "c" },     { 'q', "c" },   { 'w', "v" },  { 'y', "v" },
+    { ':', "." },     { ';', ",:" },  { ',', "." },  { '=', "-" },
+    { '+', "-|" },    { '*', "+" },   { '@', "0" },  { '0', "C(" },
+    { '1', "|" },     { '6', "o" },   { '7', "/" },  { '8', "3o" }
+};
 
 /* degrade some of the characters in a string */
 void
-wipeout_text(
-    char *engr,    /* engraving text */
-    int cnt,       /* number of chars to degrade */
-    unsigned seed) /* for semi-controlled randomization */
+wipeout_text(char *engr,    /* engraving text */
+             int cnt,       /* number of chars to degrade */
+             unsigned seed) /* for semi-controlled randomization */
 {
     char *s;
     int i, j, nxt, use_rubout;
@@ -188,7 +153,8 @@ can_reach_floor(boolean check_pit)
     struct trap *t;
 
     if (u.uswallow
-        || (u.ustuck && !sticks(gy.youmonst.data)
+        || (u.ustuck
+            && !sticks(gy.youmonst.data)
             /* assume that arms are pinned rather than that the hero
                has been lifted up above the floor [doesn't explain
                how hero can attack the creature holding him or her;
@@ -216,11 +182,10 @@ can_reach_floor(boolean check_pit)
 void
 cant_reach_floor(coordxy x, coordxy y, boolean up, boolean check_pit)
 {
-    You("can't reach the %s.",
-        up ? ceiling(x, y)
-           : (check_pit && can_reach_floor(FALSE))
-               ? "bottom of the pit"
-               : surface(x, y));
+    You("can't reach the %s.", up ? ceiling(x, y)
+                               : (check_pit && can_reach_floor(FALSE))
+                                   ? "bottom of the pit"
+                                   : surface(x, y));
 }
 
 struct engr *
@@ -295,17 +260,17 @@ engr_can_be_felt(struct engr *ep)
     boolean canfeel = FALSE;
 
     switch (ep->engr_type) {
-        case ENGRAVE:
-        case HEADSTONE:
-        case BURN:
-            canfeel = TRUE;
-            break;
-        case DUST:
-        case MARK:
-        case ENGR_BLOOD:
-        default:
-            canfeel = FALSE;
-            break;
+    case ENGRAVE:
+    case HEADSTONE:
+    case BURN:
+        canfeel = TRUE;
+        break;
+    case DUST:
+    case MARK:
+    case ENGR_BLOOD:
+    default:
+        canfeel = FALSE;
+        break;
     }
     return canfeel;
 }
@@ -388,11 +353,7 @@ read_engr_at(coordxy x, coordxy y)
 }
 
 void
-make_engr_at(
-    coordxy x, coordxy y,
-    const char *s,
-    long e_time,
-    int e_type)
+make_engr_at(coordxy x, coordxy y, const char *s, long e_time, int e_type)
 {
     int i;
     struct engr *ep;
@@ -402,7 +363,7 @@ make_engr_at(
         del_engr(ep);
 
     ep = newengr(smem * 3);
-    (void) memset((genericptr_t) ep, 0, (smem * 3) + sizeof (struct engr));
+    (void) memset((genericptr_t) ep, 0, (smem * 3) + sizeof(struct engr));
     ep->nxt_engr = head_engr;
     head_engr = ep;
     ep->engr_x = x;
@@ -410,7 +371,7 @@ make_engr_at(
     ep->engr_txt[actual_text] = (char *) (ep + 1);
     ep->engr_txt[remembered_text] = ep->engr_txt[actual_text] + smem;
     ep->engr_txt[pristine_text] = ep->engr_txt[remembered_text] + smem;
-    for(i = 0; i < text_states; ++i)
+    for (i = 0; i < text_states; ++i)
         Strcpy(ep->engr_txt[i], s);
     if (!strcmp(s, "Elbereth")) {
         /* engraving "Elbereth":  if done when making a level, it creates
@@ -546,8 +507,9 @@ doengrave_ctx_init(struct _doengrave_ctx *de)
     if (is_demon(gy.youmonst.data) || is_vampire(gy.youmonst.data))
         de->type = ENGR_BLOOD;
 
-    de->jello = (u.uswallow && !(is_animal(u.ustuck->data)
-                                 || is_whirly(u.ustuck->data)));
+    de->jello =
+        (u.uswallow
+         && !(is_animal(u.ustuck->data) || is_whirly(u.ustuck->data)));
     de->frosted = is_ice(u.ux, u.uy);
 }
 
@@ -614,8 +576,7 @@ doengrave_sfx_item_WAN(struct _doengrave_ctx *de)
     case WAN_MAGIC_MISSILE:
         de->ptext = TRUE;
         if (!Blind) {
-            Sprintf(de->post_engr_text,
-                    "The %s is riddled by bullet holes!",
+            Sprintf(de->post_engr_text, "The %s is riddled by bullet holes!",
                     surface(u.ux, u.uy));
         }
         break;
@@ -629,8 +590,7 @@ doengrave_sfx_item_WAN(struct _doengrave_ctx *de)
         break;
     case WAN_COLD:
         if (!Blind)
-            Strcpy(de->post_engr_text,
-                   "A few ice cubes drop from the wand.");
+            Strcpy(de->post_engr_text, "A few ice cubes drop from the wand.");
         if (!de->oep || (de->oep->engr_type != BURN))
             break;
         FALLTHROUGH;
@@ -662,18 +622,14 @@ doengrave_sfx_item_WAN(struct _doengrave_ctx *de)
             de->doknown = TRUE;
         }
         Strcpy(de->post_engr_text,
-               (Blind && !Deaf)
-               ? "You hear drilling!"    /* Deaf-aware */
-               : Blind
-                  ? "You feel tremors."
-                  : IS_GRAVE(levl[u.ux][u.uy].typ)
-                     ? "Chips fly out from the headstone."
-                     : de->frosted
-                        ? "Ice chips fly up from the ice surface!"
-                        : (svl.level.locations[u.ux][u.uy].typ
-                          == DRAWBRIDGE_DOWN)
-                           ? "Splinters fly up from the bridge."
-                           : "Gravel flies up from the floor.");
+               (Blind && !Deaf) ? "You hear drilling!" /* Deaf-aware */
+               : Blind          ? "You feel tremors."
+               : IS_GRAVE(levl[u.ux][u.uy].typ)
+                   ? "Chips fly out from the headstone."
+               : de->frosted ? "Ice chips fly up from the ice surface!"
+               : (svl.level.locations[u.ux][u.uy].typ == DRAWBRIDGE_DOWN)
+                   ? "Splinters fly up from the bridge."
+                   : "Gravel flies up from the floor.");
         break;
         /* type = BURN wands */
     case WAN_FIRE:
@@ -699,9 +655,9 @@ doengrave_sfx_item_WAN(struct _doengrave_ctx *de)
             Strcpy(de->post_engr_text, "Lightning arcs from the wand.");
             de->doblind = TRUE;
         } else {
-            Strcpy(de->post_engr_text, !Deaf
-                   ? "You hear crackling!"     /* Deaf-aware */
-                   : "Your hair stands up!");
+            Strcpy(de->post_engr_text,
+                   !Deaf ? "You hear crackling!" /* Deaf-aware */
+                         : "Your hair stands up!");
         }
         break;
         /* type = MARK wands */
@@ -795,8 +751,8 @@ doengrave_sfx_item(struct _doengrave_ctx *de)
             /* if non-blade or welded or too dull, engraving type stays set
                to DUST; feedback for that is only given for bladed weapons */
             if (welded(de->otmp))
-                pline("%s can only scratch the %s.",
-                      Yname2(de->otmp), surface(u.ux, u.uy));
+                pline("%s can only scratch the %s.", Yname2(de->otmp),
+                      surface(u.ux, u.uy));
             else if ((int) de->otmp->spe <= -3)
                 pline("%s too dull for engraving.",
                       Yobjnam2(de->otmp, "are"));
@@ -869,8 +825,8 @@ doengrave_ctx_verb(struct _doengrave_ctx *de)
 {
     switch (de->type) {
     default:
-        de->everb = de->adding ? "add to the weird writing on"
-                               : "write strangely on";
+        de->everb =
+            de->adding ? "add to the weird writing on" : "write strangely on";
         break;
     case DUST:
         de->everb = de->adding ? "add to the writing in" : "write in";
@@ -884,8 +840,8 @@ doengrave_ctx_verb(struct _doengrave_ctx *de)
         break;
     case BURN:
         de->everb = de->adding ? (de->frosted ? "add to the text melted into"
-                                  : "add to the text burned into")
-                       : (de->frosted ? "melt into" : "burn into");
+                                              : "add to the text burned into")
+                               : (de->frosted ? "melt into" : "burn into");
         break;
     case MARK:
         de->everb = de->adding ? "add to the graffiti on" : "scribble on";
@@ -927,7 +883,7 @@ doengrave_ctx_verb(struct _doengrave_ctx *de)
 int
 doengrave(void)
 {
-    char *sp;         /* Place holder for space count of engr text */
+    char *sp; /* Place holder for space count of engr text */
     struct _doengrave_ctx *de;
     int retval;
 
@@ -935,7 +891,7 @@ doengrave(void)
     if (!u_can_engrave())
         return ECMD_FAIL;
 
-    de = (struct _doengrave_ctx *) alloc(sizeof (struct _doengrave_ctx));
+    de = (struct _doengrave_ctx *) alloc(sizeof(struct _doengrave_ctx));
     doengrave_ctx_init(de);
 
     gm.multi = 0;              /* moves consumed */
@@ -946,7 +902,7 @@ doengrave(void)
      */
 
     de->otmp = getobj("write with", stylus_ok, GETOBJ_PROMPT);
-    if (!de->otmp) {/* otmp == &hands_obj if fingers */
+    if (!de->otmp) { /* otmp == &hands_obj if fingers */
         de->ret = ECMD_CANCEL;
         goto doengr_exit;
     }
@@ -1052,8 +1008,8 @@ doengrave(void)
         pline("%s %sturns to dust.", The(xname(de->otmp)),
               Blind ? "" : "glows violently, then ");
         if (!IS_GRAVE(levl[u.ux][u.uy].typ))
-            You(
-    "are not going to get anywhere trying to write in the %s with your dust.",
+            You("are not going to get anywhere trying to write in the %s "
+                "with your dust.",
                 de->frosted ? "frost" : "dust");
         useup(de->otmp);
         de->otmp = 0; /* wand is now gone */
@@ -1090,18 +1046,16 @@ doengrave(void)
         }
 
         if (c == 'n' || Blind) {
-            if (de->oep->engr_type == DUST
-                || de->oep->engr_type == ENGR_BLOOD
+            if (de->oep->engr_type == DUST || de->oep->engr_type == ENGR_BLOOD
                 || de->oep->engr_type == MARK) {
                 if (!Blind) {
                     You("wipe out the message that was %s here.",
                         (de->oep->engr_type == DUST)
-                            ? (de->frosted
-                                ? "written in the frost"
-                                : "written in the dust")
-                            : (de->oep->engr_type == ENGR_BLOOD)
-                                ? "scrawled in blood"
-                                : "written");
+                            ? (de->frosted ? "written in the frost"
+                                           : "written in the dust")
+                        : (de->oep->engr_type == ENGR_BLOOD)
+                            ? "scrawled in blood"
+                            : "written");
                     del_engr(de->oep);
                     de->oep = (struct engr *) 0;
                     de->disprefresh = TRUE;
@@ -1144,12 +1098,12 @@ doengrave(void)
             (de->type == ENGRAVE && de->otmp->quan > 1L) ? "1 of " : "",
             doname(de->otmp));
     else
-        You("%s the %s with your %s.",
-            de->everb, de->eloc, body_part(FINGERTIP));
+        You("%s the %s with your %s.", de->everb, de->eloc,
+            body_part(FINGERTIP));
 
     /* Prompt for engraving! */
-    Sprintf(de->qbuf, "What do you want to %s the %s here?",
-            de->everb, de->eloc);
+    Sprintf(de->qbuf, "What do you want to %s the %s here?", de->everb,
+            de->eloc);
     getlin(de->qbuf, de->ebuf);
     /* convert tabs to spaces and condense consecutive spaces to one */
     mungspaces(de->ebuf);
@@ -1181,6 +1135,10 @@ doengrave(void)
 
     /* Mix up engraving if surface or state of mind is unsound.
        Note: this won't add or remove any spaces. */
+#ifdef VOICE_ENABLED
+    char ebuf_copy[BUFSZ];
+    Strcpy(ebuf_copy, de->ebuf);
+#endif
     for (sp = de->ebuf; *sp; sp++) {
         if (*sp == ' ')
             continue;
@@ -1190,6 +1148,11 @@ doengrave(void)
             *sp = ' ' + rnd(96 - 2); /* ASCII '!' thru '~'
                                         (excludes ' ' and DEL) */
     }
+#ifdef VOICE_ENABLED
+    if (strstri(ebuf_copy, "Elbereth") && !strstri(de->ebuf, "Elbereth")) {
+        handle_voice_output("Your hands were too shaky.");
+    }
+#endif
 
     /* Previous engraving is overwritten */
     if (de->eow) {
@@ -1218,7 +1181,7 @@ doengrave(void)
 
     /* Engraving will always take at least one action via being run as an
        occupation, so do not count this setup as taking time. */
- doengr_exit:
+doengr_exit:
     if (de->disprefresh)
         newsym(u.ux, u.uy);
     retval = de->ret;
@@ -1231,10 +1194,10 @@ staticfn int
 engrave(void)
 {
     struct engr *oep;
-    char buf[BUFSZ]; /* holds the post-this-action engr text, including
-                      * anything already there */
+    char buf[BUFSZ];        /* holds the post-this-action engr text, including
+                             * anything already there */
     const char *finishverb; /* "You finish [foo]." */
-    struct obj * stylus; /* shorthand for svc.context.engraving.stylus */
+    struct obj *stylus;     /* shorthand for svc.context.engraving.stylus */
     boolean firsttime = (svc.context.engraving.actionct == 0);
     int rate = 10; /* # characters that can be engraved in this action */
     boolean truncate = FALSE;
@@ -1326,7 +1289,8 @@ engrave(void)
          * engrave "Elbereth" all at once.
          * However, you can engrave "Elb", then "ere", then "th", by taking
          * advantage of the rounding down. */
-        if (svc.context.engraving.actionct % 2 == 1) { /* 1st,3rd,... action */
+        if (svc.context.engraving.actionct % 2
+            == 1) { /* 1st,3rd,... action */
             /* deduct a point on 1st, 3rd, 5th, ... turns, unless this is the
              * last character being engraved (a rather convoluted way to round
              * down), but always deduct a point on the 1st turn to prevent
@@ -1378,15 +1342,16 @@ engrave(void)
         break;
     case DUST:
         finishverb = is_ice(u.ux, u.uy) ? "writing in the frost"
-                     : "writing in the dust";
+                                        : "writing in the dust";
         break;
     case HEADSTONE:
     case ENGRAVE:
         finishverb = "engraving";
         break;
     case BURN:
-        finishverb = is_ice(u.ux, u.uy) ? "melting your message into the ice"
-                     : "burning your message into the floor";
+        finishverb = is_ice(u.ux, u.uy)
+                         ? "melting your message into the ice"
+                         : "burning your message into the floor";
         break;
     case MARK:
         finishverb = "defacing the dungeon";
@@ -1436,7 +1401,7 @@ engrave(void)
             newsym(svc.context.engraving.pos.x, svc.context.engraving.pos.y);
         }
         return 1; /* not yet finished this turn */
-    } else { /* finished engraving */
+    } else {      /* finished engraving */
         /* actions that happen after the engraving is finished go here */
 
         if (truncate) {
@@ -1519,13 +1484,13 @@ save_engravings(NHFILE *nhfp)
 
     for (ep = head_engr; ep; ep = ep2) {
         ep2 = ep->nxt_engr;
-        if (ep->engr_alloc
-            && ep->engr_txt[actual_text][0] && perform_bwrite(nhfp)) {
+        if (ep->engr_alloc && ep->engr_txt[actual_text][0]
+            && perform_bwrite(nhfp)) {
             if (nhfp->structlevel) {
-                bwrite(nhfp->fd, (genericptr_t) &(ep->engr_alloc),
+                bwrite(nhfp->fd, (genericptr_t) & (ep->engr_alloc),
                        sizeof ep->engr_alloc);
                 bwrite(nhfp->fd, (genericptr_t) ep,
-                       sizeof (struct engr) + ep->engr_alloc);
+                       sizeof(struct engr) + ep->engr_alloc);
             }
         }
         if (release_data(nhfp))
@@ -1549,21 +1514,21 @@ rest_engravings(NHFILE *nhfp)
     head_engr = 0;
     while (1) {
         if (nhfp->structlevel)
-            mread(nhfp->fd, (genericptr_t) &lth, sizeof (unsigned));
+            mread(nhfp->fd, (genericptr_t) &lth, sizeof(unsigned));
 
         if (lth == 0)
             return;
         ep = newengr(lth);
         if (nhfp->structlevel) {
-            mread(nhfp->fd, (genericptr_t) ep, sizeof (struct engr) + lth);
+            mread(nhfp->fd, (genericptr_t) ep, sizeof(struct engr) + lth);
         }
         ep->nxt_engr = head_engr;
         head_engr = ep;
         ep->engr_txt[actual_text] = (char *) (ep + 1); /* Andreas Bormann */
-        ep->engr_txt[remembered_text] = ep->engr_txt[actual_text]
-                                      + ep->engr_szeach;
-        ep->engr_txt[pristine_text] = ep->engr_txt[remembered_text]
-                                    + ep->engr_szeach;
+        ep->engr_txt[remembered_text] =
+            ep->engr_txt[actual_text] + ep->engr_szeach;
+        ep->engr_txt[pristine_text] =
+            ep->engr_txt[remembered_text] + ep->engr_szeach;
         while (ep->engr_txt[actual_text][0] == ' ')
             ep->engr_txt[actual_text]++;
         while (ep->engr_txt[remembered_text][0] == ' ')
@@ -1579,15 +1544,11 @@ DISABLE_WARNING_FORMAT_NONLITERAL
 
 /* to support '#stats' wizard-mode command */
 void
-engr_stats(
-    const char *hdrfmt,
-    char *hdrbuf,
-    long *count,
-    long *size)
+engr_stats(const char *hdrfmt, char *hdrbuf, long *count, long *size)
 {
     struct engr *ep;
 
-    Sprintf(hdrbuf, hdrfmt, (long) sizeof (struct engr));
+    Sprintf(hdrbuf, hdrfmt, (long) sizeof(struct engr));
     *count = *size = 0L;
     for (ep = head_engr; ep; ep = ep->nxt_engr) {
         ++*count;
@@ -1633,7 +1594,7 @@ rloc_engr(struct engr *ep)
 
     ep->engr_x = tx;
     ep->engr_y = ty;
-    newsym(tx, ty);  /* caller took care of the old location */
+    newsym(tx, ty); /* caller took care of the old location */
 }
 
 /* Create a headstone at the given location.
@@ -1697,24 +1658,24 @@ feel_engraving(struct engr *ep)
 }
 
 static const char blind_writing[][21] = {
-    {0x44, 0x66, 0x6d, 0x69, 0x62, 0x65, 0x22, 0x45, 0x7b, 0x71,
-     0x65, 0x6d, 0x72, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
-    {0x51, 0x67, 0x60, 0x7a, 0x7f, 0x21, 0x40, 0x71, 0x6b, 0x71,
-     0x6f, 0x67, 0x63, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
-    {0x49, 0x6d, 0x73, 0x69, 0x62, 0x65, 0x22, 0x4c, 0x61, 0x7c,
-     0x6d, 0x67, 0x24, 0x42, 0x7f, 0x69, 0x6c, 0x77, 0x67, 0x7e, 0x00},
-    {0x4b, 0x6d, 0x6c, 0x66, 0x30, 0x4c, 0x6b, 0x68, 0x7c, 0x7f,
-     0x6f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
-    {0x51, 0x67, 0x70, 0x7a, 0x7f, 0x6f, 0x67, 0x68, 0x64, 0x71,
-     0x21, 0x4f, 0x6b, 0x6d, 0x7e, 0x72, 0x00, 0x00, 0x00, 0x00, 0x00},
-    {0x4c, 0x63, 0x76, 0x61, 0x71, 0x21, 0x48, 0x6b, 0x7b, 0x75,
-     0x67, 0x63, 0x24, 0x45, 0x65, 0x6b, 0x6b, 0x65, 0x00, 0x00, 0x00},
-    {0x4c, 0x67, 0x68, 0x6b, 0x78, 0x68, 0x6d, 0x76, 0x7a, 0x75,
-     0x21, 0x4f, 0x71, 0x7a, 0x75, 0x6f, 0x77, 0x00, 0x00, 0x00, 0x00},
-    {0x44, 0x66, 0x6d, 0x7c, 0x78, 0x21, 0x50, 0x65, 0x66, 0x65,
-     0x6c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
-    {0x44, 0x66, 0x73, 0x69, 0x62, 0x65, 0x22, 0x56, 0x7d, 0x63,
-     0x69, 0x76, 0x6b, 0x66, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00},
+    { 0x44, 0x66, 0x6d, 0x69, 0x62, 0x65, 0x22, 0x45, 0x7b, 0x71, 0x65,
+      0x6d, 0x72, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
+    { 0x51, 0x67, 0x60, 0x7a, 0x7f, 0x21, 0x40, 0x71, 0x6b, 0x71, 0x6f,
+      0x67, 0x63, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
+    { 0x49, 0x6d, 0x73, 0x69, 0x62, 0x65, 0x22, 0x4c, 0x61, 0x7c, 0x6d,
+      0x67, 0x24, 0x42, 0x7f, 0x69, 0x6c, 0x77, 0x67, 0x7e, 0x00 },
+    { 0x4b, 0x6d, 0x6c, 0x66, 0x30, 0x4c, 0x6b, 0x68, 0x7c, 0x7f, 0x6f,
+      0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
+    { 0x51, 0x67, 0x70, 0x7a, 0x7f, 0x6f, 0x67, 0x68, 0x64, 0x71, 0x21,
+      0x4f, 0x6b, 0x6d, 0x7e, 0x72, 0x00, 0x00, 0x00, 0x00, 0x00 },
+    { 0x4c, 0x63, 0x76, 0x61, 0x71, 0x21, 0x48, 0x6b, 0x7b, 0x75, 0x67,
+      0x63, 0x24, 0x45, 0x65, 0x6b, 0x6b, 0x65, 0x00, 0x00, 0x00 },
+    { 0x4c, 0x67, 0x68, 0x6b, 0x78, 0x68, 0x6d, 0x76, 0x7a, 0x75, 0x21,
+      0x4f, 0x71, 0x7a, 0x75, 0x6f, 0x77, 0x00, 0x00, 0x00, 0x00 },
+    { 0x44, 0x66, 0x6d, 0x7c, 0x78, 0x21, 0x50, 0x65, 0x66, 0x65, 0x6c,
+      0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
+    { 0x44, 0x66, 0x73, 0x69, 0x62, 0x65, 0x22, 0x56, 0x7d, 0x63, 0x69,
+      0x76, 0x6b, 0x66, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
 };
 
 staticfn const char *
